@@ -557,13 +557,20 @@ export function ReciterVideoScannerModal({
             <div className="flex flex-col gap-1.5 w-full sm:w-auto flex-1 sm:max-w-md">
               <input
                 type="text"
-                placeholder="Optional hint (e.g. Yasir Addosari, Sudais, Warsh, Nigeria)..."
+                placeholder="Optional hint (e.g. Muhammad Al-Luhaidan, Yasir Addosari, Sudais, Warsh)..."
                 value={userHint}
                 onChange={(e) => setUserHint(e.target.value)}
                 className="w-full bg-slate-900 border border-slate-800 focus:border-emerald-500 text-xs px-3 py-2 rounded-lg text-slate-200 placeholder-slate-500 focus:outline-none"
               />
               <div className="flex items-center gap-1 overflow-x-auto text-[10px] text-slate-400">
                 <span className="shrink-0">Suggestions:</span>
+                <button
+                  type="button"
+                  onClick={() => setUserHint('Sheikh Muhammad Al-Luhaidan')}
+                  className="px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 hover:bg-amber-500/30 font-bold whitespace-nowrap transition"
+                >
+                  ✨ M. Al-Luhaidan
+                </button>
                 <button
                   type="button"
                   onClick={() => setUserHint('Sheikh Yasir Al-Dosari')}

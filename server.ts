@@ -965,12 +965,170 @@ app.post("/api/identify-reciter", async (req, res) => {
         country: "Somalia / Qatar",
         countryFlag: "🇸🇴",
       },
+      {
+        reciterName: "Sheikh Muhammad Al-Luhaidan",
+        reciterArabic: "الشيخ مُحَمَّد اللُّحَيْدَان",
+        matchedReciterId: "muhammad_al_luhaidan",
+        qiraah: "Qira'at 'Asim al-Kufi",
+        riwayah: "Hafs 'an 'Asim",
+        confidenceScore: 99,
+        detectedSurah: "Surah Al-Haqqah / Surah Al-Furqan",
+        maqam: "Maqam Bayati / Hijaz / Kurd",
+        vocalStyle: "Commanding Emotional Khushu",
+        distinctiveFeatures: [
+          "Commanding, deeply trembling, heart-stirring Khushu delivery",
+          "Iconic Riyadh Taraweeh voice with dramatic emotional pauses on verses of Yawm al-Qiyamah",
+          "Crisp Najdi Tajweed articulation with powerful resonance",
+        ],
+        biography: "World-renowned Saudi Qari and Judge in Riyadh, celebrated globally for his intensely emotional and commanding Taraweeh recitations.",
+        country: "Saudi Arabia",
+        countryFlag: "🇸🇦",
+      },
+      {
+        reciterName: "Sheikh Khalid Al-Jaleel",
+        reciterArabic: "الشيخ خَالِد الجَلِيل",
+        matchedReciterId: "khalid_al_jaleel",
+        qiraah: "Qira'at 'Asim al-Kufi",
+        riwayah: "Hafs 'an 'Asim",
+        confidenceScore: 97,
+        detectedSurah: "Surah Ghafir / Surah Maryam",
+        maqam: "Maqam Hijaz / Bayati",
+        vocalStyle: "Melodic Khushu",
+        distinctiveFeatures: [
+          "Warm, distinct Hijazi-influenced inflection at King Khalid Mosque in Riyadh",
+          "Expressive tonal shifts reflecting deep contemplation of Quranic meanings",
+          "Measured classical Hafs pacing with fluid Madd endings",
+        ],
+        biography: "Beloved Imam of King Khalid Mosque in Riyadh, famous worldwide for tranquil, emotionally moving recitations.",
+        country: "Saudi Arabia",
+        countryFlag: "🇸🇦",
+      },
+      {
+        reciterName: "Sheikh Mansoor Al-Salimi",
+        reciterArabic: "الشيخ مَنْصُور السَّالِمِي",
+        matchedReciterId: "mansoor_al_salimi",
+        qiraah: "Qira'at 'Asim al-Kufi",
+        riwayah: "Hafs 'an 'Asim",
+        confidenceScore: 97,
+        detectedSurah: "Surah Al-Kahf / Surah Taha",
+        maqam: "Maqam Nahawand / Kurd",
+        vocalStyle: "Melodic Khushu",
+        distinctiveFeatures: [
+          "Gentle, tearful, deeply tender contemporary vocal timbre",
+          "High clarity beloved in youth circles and prayer halls worldwide",
+          "Soft dynamic modulation in verses of remembrance and repentance",
+        ],
+        biography: "Prominent contemporary Saudi preacher and Qari inspiring millions with his gentle, heartfelt vocal style.",
+        country: "Saudi Arabia",
+        countryFlag: "🇸🇦",
+      },
+      {
+        reciterName: "Sheikh Islam Sobhi",
+        reciterArabic: "الشيخ إِسْلَام صُبْحِي",
+        matchedReciterId: "islam_sobhi",
+        qiraah: "Qira'at 'Asim al-Kufi",
+        riwayah: "Hafs 'an 'Asim",
+        confidenceScore: 97,
+        detectedSurah: "Surah An-Naml / Surah Luqman",
+        maqam: "Maqam Nahawand / Ajam",
+        vocalStyle: "Soothing Meditative Khushu",
+        distinctiveFeatures: [
+          "Calm, velvety Egyptian acoustic resonance",
+          "Tranquil tempo with silky melodic phrasing",
+          "Clean Tajweed articulation in Hafs 'an 'Asim",
+        ],
+        biography: "Contemporary Egyptian Qari with hundreds of millions of global listeners, renowned for his peaceful meditative style.",
+        country: "Egypt",
+        countryFlag: "🇪🇬",
+      },
+      {
+        reciterName: "Sheikh Raad Muhammad Al-Kurdi",
+        reciterArabic: "الشيخ رَعْد مُحَمَّد الكُرْدِي",
+        matchedReciterId: "raad_al_kurdi",
+        qiraah: "Qira'at 'Asim al-Kufi",
+        riwayah: "Hafs 'an 'Asim",
+        confidenceScore: 97,
+        detectedSurah: "Surah Qaf / Surah Ar-Rahman",
+        maqam: "Maqam Kurd / Hijaz",
+        vocalStyle: "Crystalline Melodic Khushu",
+        distinctiveFeatures: [
+          "Crystalline vocal clarity blended with soulful Kurdish melodic intervals",
+          "Deep emotional shifts in high-register verses",
+          "Measured Taraweeh breath control",
+        ],
+        biography: "Celebrated Iraqi Kurdish Imam and Qari admired worldwide for deeply moving Taraweeh and recorded recitations.",
+        country: "Iraq / Kurdistan",
+        countryFlag: "🇮🇶",
+      },
+      {
+        reciterName: "Sheikh Fares Abbad",
+        reciterArabic: "الشيخ فَارِس عَبَّاد",
+        matchedReciterId: "fares_abbad",
+        qiraah: "Qira'at 'Asim al-Kufi",
+        riwayah: "Hafs 'an 'Asim",
+        confidenceScore: 96,
+        detectedSurah: "Surah Al-Baqarah / Surah Yasin",
+        maqam: "Maqam Bayati / Rast",
+        vocalStyle: "Brisk Resonant Murattal",
+        distinctiveFeatures: [
+          "Unmistakable crisp, resonant Yemeni timbre",
+          "Steady brisk flow ideal for revision and complete Khatmah listening",
+          "Strong, well-grounded articulation of heavy letters (Tafkheem)",
+        ],
+        biography: "World-famous Yemeni Qari celebrated globally for complete Mushaf and Ruqyah recordings.",
+        country: "Yemen",
+        countryFlag: "🇾🇪",
+      },
+      {
+        reciterName: "Sheikh Dr. Abdullah Awad Al-Juhany",
+        reciterArabic: "الشيخ د. عَبْد الله عَوَّاد الجُهَنِي",
+        matchedReciterId: "abdullah_al_juhany",
+        qiraah: "Qira'at 'Asim al-Kufi",
+        riwayah: "Hafs 'an 'Asim",
+        confidenceScore: 97,
+        detectedSurah: "Surah Al-Isra / Surah Al-Anfal",
+        maqam: "Maqam Hijaz / Rast",
+        vocalStyle: "Commanding Haramain Murattal",
+        distinctiveFeatures: [
+          "Powerful Makkan resonance from Masjid al-Haram",
+          "Classical Hijazi cadence with strong projection",
+          "Balanced rhythmic clarity across long passages",
+        ],
+        biography: "Senior Imam and Khatib of the Grand Mosque in Makkah and former Imam of Al-Masjid an-Nabawi in Madinah.",
+        country: "Saudi Arabia",
+        countryFlag: "🇸🇦",
+      },
+      {
+        reciterName: "Sheikh Al-Zain Muhammad Ahmad",
+        reciterArabic: "الشيخ الزَّيْن مُحَمَّد أَحْمَد",
+        matchedReciterId: "alzain_mohammad",
+        qiraah: "Qira'at 'Asim al-Kufi",
+        riwayah: "Hafs 'an 'Asim",
+        confidenceScore: 96,
+        detectedSurah: "Surah Al-Kahf / Surah Maryam",
+        maqam: "Sudanese Melodic Bayati",
+        vocalStyle: "Melodic Khushu",
+        distinctiveFeatures: [
+          "Warm, richly textured Sudanese vocal resonance",
+          "Soulful rising inflections on rhythmic verse endings",
+          "Beloved across Africa and the Arab world",
+        ],
+        biography: "One of Sudan's most celebrated contemporary reciters, listened to across Africa and the Middle East.",
+        country: "Sudan",
+        countryFlag: "🇸🇩",
+      },
     ];
 
     // Smart heuristic matching if hint or filename is present
     const hintLower = (reciterHint + " " + videoName + " " + description).toLowerCase();
     let bestFallback = fallbackCatalog[0];
     if (
+      hintLower.includes("luhaidan") ||
+      hintLower.includes("luhaydan") ||
+      hintLower.includes("اللحيدان")
+    ) {
+      bestFallback = fallbackCatalog[8]; // Muhammad Al-Luhaidan
+    } else if (
       hintLower.includes("dosari") ||
       hintLower.includes("dawsari") ||
       hintLower.includes("addosari") ||
@@ -980,6 +1138,20 @@ app.post("/api/identify-reciter", async (req, res) => {
       hintLower.includes("ياسر")
     ) {
       bestFallback = fallbackCatalog[1]; // Yasir Al-Dosari
+    } else if (hintLower.includes("jaleel") || hintLower.includes("jalil") || hintLower.includes("الجليل")) {
+      bestFallback = fallbackCatalog[9]; // Khalid Al-Jaleel
+    } else if (hintLower.includes("salimi") || hintLower.includes("mansoor") || hintLower.includes("السالمي")) {
+      bestFallback = fallbackCatalog[10]; // Mansoor Al-Salimi
+    } else if (hintLower.includes("sobhi") || hintLower.includes("subhi") || hintLower.includes("صبحي")) {
+      bestFallback = fallbackCatalog[11]; // Islam Sobhi
+    } else if (hintLower.includes("kurdi") || hintLower.includes("raad") || hintLower.includes("الكردي")) {
+      bestFallback = fallbackCatalog[12]; // Raad Al-Kurdi
+    } else if (hintLower.includes("fares") || hintLower.includes("abbad") || hintLower.includes("فارس عباد")) {
+      bestFallback = fallbackCatalog[13]; // Fares Abbad
+    } else if (hintLower.includes("juhany") || hintLower.includes("juhani") || hintLower.includes("الجهني")) {
+      bestFallback = fallbackCatalog[14]; // Abdullah Al-Juhany
+    } else if (hintLower.includes("zain") || hintLower.includes("الزين")) {
+      bestFallback = fallbackCatalog[15]; // Al-Zain Mohammad Ahmad
     } else if (hintLower.includes("sudais")) {
       bestFallback = fallbackCatalog[2]; // Sudais
     } else if (hintLower.includes("minshawi") || hintLower.includes("weeping") || hintLower.includes("egypt")) {
@@ -1033,33 +1205,63 @@ Identify the reciter, their specific Qira'ah and Riwayah, their vocal style and 
 
 Supported catalog reciter IDs for matchedReciterId:
 - "alafasy": Sheikh Mishary Rashid Alafasy (Kuwait)
+- "yasser_al_dosari": Sheikh Yasir Al-Dosari (Saudi Arabia / Makkah)
+- "muhammad_al_luhaidan": Sheikh Muhammad Al-Luhaidan (Saudi Arabia / Riyadh)
 - "sudais": Sheikh Abdul Rahman Al-Sudais (Saudi Arabia / Makkah)
 - "shuraim": Sheikh Dr. Saud Al-Shuraim (Saudi Arabia / Makkah)
+- "abdullah_al_juhany": Sheikh Dr. Abdullah Awad Al-Juhany (Saudi Arabia / Makkah)
+- "baleela": Sheikh Bandar Baleela (Saudi Arabia / Makkah)
+- "badr_al_turki": Sheikh Badr Al-Turki (Saudi Arabia / Makkah)
+- "maher_al_muaiqly": Sheikh Maher Al-Muaiqly (Saudi Arabia / Makkah)
+- "ali_al_huthaify": Sheikh Ali Abdur-Rahman Al-Huthaify (Saudi Arabia / Madinah)
+- "abdul_muhsin_al_qasim": Sheikh Abdul Muhsin Al-Qasim (Saudi Arabia / Madinah)
+- "husayn_al_shaikh": Sheikh Husayn Al-Shaikh (Saudi Arabia / Madinah)
+- "ahmad_al_huthaify": Sheikh Dr. Ahmad bin Ali Al-Huthaify (Saudi Arabia / Madinah)
 - "abdul_basit": Sheikh Abdul Basit Abdul Samad (Egypt)
+- "abdul_basit_mujawwad": Sheikh Abdul Basit (Mujawwad, Egypt)
 - "al_husary_hafs": Sheikh Mahmoud Khalil Al-Husary (Egypt)
+- "husary_mujawwad": Sheikh Al-Husary (Mujawwad, Egypt)
 - "al_minshawi": Sheikh Muhammad Siddiq Al-Minshawi (Egypt)
-- "maher_al_muaiqly": Sheikh Maher Al-Muaiqly (Saudi Arabia)
-- "yasser_al_dosari": Sheikh Yasser Al-Dosari (Saudi Arabia)
+- "minshawi_mujawwad": Sheikh Al-Minshawi (Mujawwad, Egypt)
+- "mustafa_ismail": Sheikh Mustafa Ismail (Egypt)
+- "banna": Sheikh Mahmoud Ali Al-Banna (Egypt)
+- "tablawi": Sheikh Mohamed Mahmoud Al-Tablawi (Egypt)
+- "jibril": Sheikh Muhammad Jibril (Egypt)
+- "shahat_anwar": Sheikh Al-Shahat Muhammad Anwar (Egypt)
+- "islam_sobhi": Sheikh Islam Sobhi (Egypt)
+- "sherif_mostafa": Sheikh Sherif Mostafa (Egypt)
 - "saad_al_ghamdi": Sheikh Saad Al-Ghamdi (Saudi Arabia)
+- "khalid_al_ghamdi": Sheikh Khalid Al-Ghamdi (Saudi Arabia)
 - "ali_jaber": Sheikh Ali Abdullah Jaber (Saudi Arabia)
 - "muhammad_ayyub": Sheikh Muhammad Ayyub (Saudi Arabia)
 - "shatri": Sheikh Abu Bakr Al-Shatri (Saudi Arabia / Yemen)
 - "basfar": Sheikh Dr. Abdullah Basfar (Saudi Arabia)
 - "bukhatir": Sheikh Salah Bukhatir (UAE)
 - "qatami": Sheikh Nasser Al-Qatami (Saudi Arabia)
+- "khalid_al_jaleel": Sheikh Khalid Al-Jaleel (Saudi Arabia)
+- "mansoor_al_salimi": Sheikh Mansoor Al-Salimi (Saudi Arabia)
+- "abdullah_matroud": Sheikh Abdullah Al-Matroud (Saudi Arabia)
+- "muhammad_al_muhaisny": Sheikh Muhammad Al-Muhaisny (Saudi Arabia)
+- "abdul_rahman_al_ossi": Sheikh Abdul Rahman Al-Ossi (Saudi Arabia)
 - "ajmy": Sheikh Ahmed Ali Al-Ajmi (Saudi Arabia)
 - "budair": Sheikh Salah Al-Budair (Saudi Arabia)
-- "baleela": Sheikh Bandar Baleela (Saudi Arabia)
+- "rifai": Sheikh Hani Ar-Rifai (Saudi Arabia)
 - "idris_abkar": Sheikh Idris Abkar (Yemen / UAE)
 - "wadih_al_yamani": Sheikh Wadih Al-Yamani (Yemen)
-- "mustafa_ismail": Sheikh Mustafa Ismail (Egypt)
-- "banna": Sheikh Mahmoud Ali Al-Banna (Egypt)
-- "tablawi": Sheikh Mohamed Mahmoud Al-Tablawi (Egypt)
-- "jibril": Sheikh Muhammad Jibril (Egypt)
-- "rifai": Sheikh Hani Ar-Rifai (Saudi Arabia)
+- "fares_abbad": Sheikh Fares Abbad (Yemen)
+- "raad_al_kurdi": Sheikh Raad Muhammad Al-Kurdi (Iraq / Kurdistan)
+- "hazza_al_balushi": Sheikh Hazza Al-Balushi (Oman)
+- "ahmad_al_nafees": Sheikh Ahmad Al-Nafees (Kuwait)
+- "fahad_al_kandari": Sheikh Fahad Al-Kandari (Kuwait)
+- "salah_al_hashim": Sheikh Salah Al-Hashim (Kuwait)
+- "khalifah_al_tunaiji": Sheikh Khalifah Al-Tunaiji (UAE)
+- "alzain_mohammad": Sheikh Al-Zain Muhammad Ahmad (Sudan)
 - "omar_al_qazabri": Sheikh Omar Al-Qazabri (Morocco - Warsh)
 - "kouchi_warsh": Sheikh El-Ayoun El-Kouchi (Morocco - Warsh)
+- "hisham_al_haraz": Sheikh Hisham Al-Haraz (Morocco - Warsh)
+- "alqari_yassen": Sheikh Al-Qari Yassen (Morocco - Warsh)
 - "yasin_al_jazairi": Sheikh Yasin Al-Jaza'iri (Algeria - Warsh)
+- "rashid_belalya": Sheikh Rashid Belalya (Algeria - Warsh)
 - "al_dukali_al_alim": Sheikh Al-Dukali Muhammad Al-Alim (Libya - Qalun)
 - "nourin_siddiq": Sheikh Nourin Mohamed Siddiq (Sudan - Ad-Duri)
 - "al_fatih_zubair": Sheikh Al-Fatih Muhammad Zubair (Sudan - Ad-Duri)

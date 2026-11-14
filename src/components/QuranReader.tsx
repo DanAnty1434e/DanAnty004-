@@ -149,6 +149,7 @@ export function QuranReader({ onClose, onAskAITutor, onEarnXp }: QuranReaderProp
   });
 
   const [isVoiceModalOpen, setIsVoiceModalOpen] = useState<boolean>(false);
+  const [voiceModalInitialTab, setVoiceModalInitialTab] = useState<'qiraat' | 'riwayat' | 'voices' | 'guide'>('voices');
   const [isRecordStudioOpen, setIsRecordStudioOpen] = useState<boolean>(false);
   const [isVideoScannerOpen, setIsVideoScannerOpen] = useState<boolean>(false);
   const [qiraahQuickSearch, setQiraahQuickSearch] = useState<string>('');
@@ -546,7 +547,10 @@ export function QuranReader({ onClose, onAskAITutor, onEarnXp }: QuranReaderProp
 
             {/* Quick Qira'ah, Riwayah & Voice Button */}
             <button
-              onClick={() => setIsVoiceModalOpen(true)}
+              onClick={() => {
+                setVoiceModalInitialTab('qiraat');
+                setIsVoiceModalOpen(true);
+              }}
               className="px-3 py-1.5 rounded-xl text-xs font-bold bg-emerald-700/50 hover:bg-emerald-600/70 text-emerald-100 border border-emerald-500/50 flex items-center gap-1.5 transition shadow-sm"
               title="Search and change Qira'ah, Riwayah and Reciter Voice"
             >
@@ -608,7 +612,10 @@ export function QuranReader({ onClose, onAskAITutor, onEarnXp }: QuranReaderProp
 
           {/* All Reciters Directory Tab */}
           <button
-            onClick={() => setIsVoiceModalOpen(true)}
+            onClick={() => {
+              setVoiceModalInitialTab('voices');
+              setIsVoiceModalOpen(true);
+            }}
             className="px-3 py-2 rounded-xl font-bold flex items-center gap-1.5 whitespace-nowrap bg-slate-850 hover:bg-slate-800 border border-slate-700/80 text-amber-300 transition shadow-sm"
           >
             <Globe className="w-3.5 h-3.5 text-amber-400" />
@@ -669,18 +676,6 @@ export function QuranReader({ onClose, onAskAITutor, onEarnXp }: QuranReaderProp
           >
             <Layers className="w-3.5 h-3.5" />
             <span>Salah & Wudu (الصلاة والوضوء)</span>
-          </button>
-
-          <button
-            onClick={() => setActiveTab('tajweed-riwayat')}
-            className={`px-3 py-2 rounded-xl font-bold flex items-center gap-1.5 whitespace-nowrap transition ${
-              activeTab === 'tajweed-riwayat'
-                ? 'bg-emerald-600 text-white shadow-md'
-                : 'text-slate-300 hover:text-white hover:bg-slate-800/60'
-            }`}
-          >
-            <Sliders className="w-3.5 h-3.5" />
-            <span>Tajweed & 10 Qira'at (التجويد والقراءات)</span>
           </button>
 
           <button
@@ -750,6 +745,26 @@ export function QuranReader({ onClose, onAskAITutor, onEarnXp }: QuranReaderProp
                 </div>
 
                 <div className="flex items-center gap-2 w-full lg:w-auto flex-wrap justify-between lg:justify-end">
+                  {/* Sheikh Muhammad Al-Luhaidan Featured Quick Switcher Pill */}
+                  <button
+                    onClick={() => {
+                      handleSelectReciter('muhammad_al_luhaidan');
+                      handleSelectRiwayah('hafs');
+                      handleSelectQiraah('asim');
+                    }}
+                    className={`px-3 py-1.5 rounded-xl text-xs font-bold border flex items-center gap-1.5 transition shadow-sm ${
+                      activeReciterId === 'muhammad_al_luhaidan'
+                        ? 'bg-gradient-to-r from-amber-500 to-amber-400 text-slate-950 border-amber-300 font-black shadow-md ring-2 ring-amber-400/40'
+                        : 'bg-amber-950/70 hover:bg-amber-900 text-amber-200 border-amber-500/50 hover:border-amber-400'
+                    }`}
+                    title="Switch immediately to Sheikh Muhammad Al-Luhaidan (محمد اللحيدان)"
+                  >
+                    <span>✨</span>
+                    <span className="font-semibold">M. Al-Luhaidan</span>
+                    <span className="font-['Amiri',serif] text-xs">(اللحيدان)</span>
+                    {activeReciterId === 'muhammad_al_luhaidan' && <Check className="w-3.5 h-3.5 text-slate-950 font-black" />}
+                  </button>
+
                   {/* Sheikh Yasir Al-Dosari Featured Quick Switcher Pill */}
                   <button
                     onClick={() => {
@@ -757,7 +772,7 @@ export function QuranReader({ onClose, onAskAITutor, onEarnXp }: QuranReaderProp
                       handleSelectRiwayah('hafs');
                       handleSelectQiraah('asim');
                     }}
-                    className={`px-3.5 py-1.5 rounded-xl text-xs font-bold border flex items-center gap-1.5 transition shadow-sm ${
+                    className={`px-3 py-1.5 rounded-xl text-xs font-bold border flex items-center gap-1.5 transition shadow-sm ${
                       activeReciterId === 'yasser_al_dosari'
                         ? 'bg-gradient-to-r from-amber-500 to-amber-400 text-slate-950 border-amber-300 font-black shadow-md ring-2 ring-amber-400/40'
                         : 'bg-amber-950/70 hover:bg-amber-900 text-amber-200 border-amber-500/50 hover:border-amber-400'
@@ -783,7 +798,10 @@ export function QuranReader({ onClose, onAskAITutor, onEarnXp }: QuranReaderProp
 
                   {/* All Reciters Directory */}
                   <button
-                    onClick={() => setIsVoiceModalOpen(true)}
+                    onClick={() => {
+                      setVoiceModalInitialTab('voices');
+                      setIsVoiceModalOpen(true);
+                    }}
                     className="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-750 border border-slate-700 text-amber-300 text-xs font-bold flex items-center gap-1.5 transition shrink-0"
                   >
                     <Globe className="w-3.5 h-3.5 text-amber-400" />
@@ -805,7 +823,7 @@ export function QuranReader({ onClose, onAskAITutor, onEarnXp }: QuranReaderProp
                     type="text"
                     value={qiraahQuickSearch}
                     onChange={(e) => setQiraahQuickSearch(e.target.value)}
-                    placeholder="Search any Qira'ah, Riwayah, Imam, City, or Reciter (e.g. Yasir Addosari, Warsh, Nafi', Qalun, Hamzah, Kufa)..."
+                    placeholder="Search any Qira'ah, Riwayah, Imam, City, or Reciter (e.g. Muhammad Al-Luhaidan, Yasir Addosari, Khalid Al-Jaleel, Warsh, Nafi')..."
                     className="w-full pl-9 sm:pl-36 pr-9 py-2.5 rounded-xl bg-slate-950/90 border-2 border-emerald-500/50 hover:border-emerald-400 focus:border-emerald-400 text-white placeholder-slate-400 text-xs sm:text-sm font-medium shadow-inner focus:outline-none focus:ring-2 focus:ring-emerald-400/40 transition"
                   />
                   {qiraahQuickSearch && (
@@ -824,6 +842,23 @@ export function QuranReader({ onClose, onAskAITutor, onEarnXp }: QuranReaderProp
                   <span className="text-slate-400 text-[11px] font-semibold whitespace-nowrap shrink-0">
                     Quick filters:
                   </span>
+
+                  {/* Muhammad Al-Luhaidan Quick Filter Chip */}
+                  <button
+                    onClick={() => {
+                      setQiraahQuickSearch('muhammad al-luhaidan');
+                      handleSelectReciter('muhammad_al_luhaidan');
+                      handleSelectRiwayah('hafs');
+                      handleSelectQiraah('asim');
+                    }}
+                    className={`px-2.5 py-1 rounded-lg border whitespace-nowrap transition flex items-center gap-1 shrink-0 ${
+                      qiraahQuickSearch.toLowerCase().includes('luhaidan') || activeReciterId === 'muhammad_al_luhaidan'
+                        ? 'bg-amber-500 text-slate-950 border-amber-300 font-black shadow-sm'
+                        : 'bg-amber-950/50 text-amber-300 border-amber-600/40 hover:bg-amber-900/60'
+                    }`}
+                  >
+                    <span>🎙️ Muhammad Al-Luhaidan (محمد اللحيدان)</span>
+                  </button>
 
                   {/* Yasir Addosari Quick Filter Chip */}
                   <button
@@ -1116,7 +1151,10 @@ export function QuranReader({ onClose, onAskAITutor, onEarnXp }: QuranReaderProp
                   <div className="text-[11px] text-slate-400 flex items-center gap-1.5">
                     <span>Active Reciter Voice:</span>
                     <button
-                      onClick={() => setIsVoiceModalOpen(true)}
+                      onClick={() => {
+                        setVoiceModalInitialTab('voices');
+                        setIsVoiceModalOpen(true);
+                      }}
                       className="text-amber-300 font-bold hover:underline flex items-center gap-1"
                     >
                       <span>{currentReciter.nameEnglish}</span>
@@ -2725,6 +2763,7 @@ export function QuranReader({ onClose, onAskAITutor, onEarnXp }: QuranReaderProp
         onToggleApplyToAllSubjects={handleToggleApplyAll}
         onOpenRecordStudio={() => setIsRecordStudioOpen(true)}
         onOpenVideoScanner={() => setIsVideoScannerOpen(true)}
+        initialTab={voiceModalInitialTab}
       />
 
       {/* AI Multimodal Reciter Video Scanner Modal */}
@@ -2753,7 +2792,12 @@ export function QuranReader({ onClose, onAskAITutor, onEarnXp }: QuranReaderProp
       />
 
       {/* Persistent Global Audio Player Bar */}
-      <IslamicGlobalAudioPlayer onOpenVoiceModal={() => setIsVoiceModalOpen(true)} />
+      <IslamicGlobalAudioPlayer
+        onOpenVoiceModal={() => {
+          setVoiceModalInitialTab('voices');
+          setIsVoiceModalOpen(true);
+        }}
+      />
     </div>
   );
 }

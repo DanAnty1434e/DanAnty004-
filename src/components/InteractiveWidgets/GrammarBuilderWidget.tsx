@@ -20,6 +20,7 @@ export function GrammarBuilderWidget({
   const [available, setAvailable] = useState<string[]>(() => [...data.tokens].sort(() => 0.5 - Math.random()));
   const [selected, setSelected] = useState<string[]>([]);
   const [isSubmitted, setIsSubmitted] = useState(false);
+  const [showSolution, setShowSolution] = useState(false);
 
   const handleSelect = (word: string) => {
     setSelected([...selected, word]);
@@ -37,6 +38,7 @@ export function GrammarBuilderWidget({
     setAvailable([...data.tokens].sort(() => 0.5 - Math.random()));
     setSelected([]);
     setIsSubmitted(false);
+    setShowSolution(false);
   };
 
   const constructed = selected.join(' ');
@@ -105,27 +107,34 @@ export function GrammarBuilderWidget({
 
       {/* Check Answer */}
       {selected.length === data.tokens.length && (
-        <div className="mt-3 p-3 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between">
-          <div className="flex items-center space-x-2">
-            {isCorrect ? (
-              <div className="flex items-center text-xs font-bold text-emerald-700 space-x-1.5">
-                <CheckCircle2 className="w-4 h-4 text-emerald-600" />
-                <span>Excellent! Grammatically sound syntax!</span>
-              </div>
-            ) : (
-              <div className="text-xs font-medium text-amber-700">
-                Almost there! Check the order of Subject, Verb, and Modifiers.
-              </div>
-            )}
+        <div className="mt-3 p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+          <div className="flex items-center justify-between">
+            <div className="flex items-center space-x-2">
+              {isCorrect ? (
+                <div className="flex items-center text-xs font-bold text-emerald-700 space-x-1.5">
+                  <CheckCircle2 className="w-4 h-4 text-emerald-600" />
+                  <span>Excellent! Grammatically sound syntax!</span>
+                </div>
+              ) : (
+                <div className="text-xs font-medium text-amber-700">
+                  Almost there! Check the order of Subject, Verb, and Modifiers.
+                </div>
+              )}
+            </div>
+            <button
+              id="grammar-hint-btn"
+              onClick={() => setShowSolution((prev) => !prev)}
+              className="text-xs text-slate-500 hover:text-slate-800 underline flex items-center gap-1"
+            >
+              <HelpCircle className="w-3.5 h-3.5" />
+              <span>{showSolution ? 'Hide Solution' : 'Show Solution'}</span>
+            </button>
           </div>
-          <button
-            id="grammar-hint-btn"
-            onClick={() => alert(`Target Sentence: "${data.targetSentence}"`)}
-            className="text-xs text-slate-500 hover:text-slate-800 underline flex items-center gap-1"
-          >
-            <HelpCircle className="w-3.5 h-3.5" />
-            <span>Show Solution</span>
-          </button>
+          {showSolution && (
+            <div className="p-2.5 rounded-lg bg-emerald-50 border border-emerald-200 text-xs text-emerald-900 font-medium">
+              Target Sentence: <span className="font-bold">&ldquo;{data.targetSentence}&rdquo;</span>
+            </div>
+          )}
         </div>
       )}
     </div>

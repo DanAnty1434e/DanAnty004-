@@ -596,9 +596,15 @@ export function getAyahAudioUrl(surahNumber: number, ayahNumber: number, reciter
   if (reciterId) {
     try {
       const reciter = getReciterVoiceMeta(reciterId);
-      if (reciter && reciter.audioServerAyah) {
-        const url = reciter.audioServerAyah(surahNumber, ayahNumber);
-        if (url) return url;
+      if (reciter) {
+        if (reciter.audioServerAyah) {
+          const url = reciter.audioServerAyah(surahNumber, ayahNumber);
+          if (url) return url;
+        }
+        if (reciter.audioServerSurah) {
+          const surahUrl = reciter.audioServerSurah(surahNumber);
+          if (surahUrl) return surahUrl;
+        }
       }
     } catch {}
   }

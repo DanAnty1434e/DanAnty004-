@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import {
   X,
   Volume2,
@@ -47,6 +47,7 @@ interface RiwayahVoiceSelectorModalProps {
   onToggleApplyToAllSubjects: (enabled: boolean) => void;
   onOpenRecordStudio?: () => void;
   onOpenVideoScanner?: () => void;
+  initialTab?: 'qiraat' | 'riwayat' | 'voices' | 'guide';
 }
 
 export function RiwayahVoiceSelectorModal({
@@ -62,8 +63,9 @@ export function RiwayahVoiceSelectorModal({
   onToggleApplyToAllSubjects,
   onOpenRecordStudio,
   onOpenVideoScanner,
+  initialTab = 'voices',
 }: RiwayahVoiceSelectorModalProps) {
-  const [selectedTab, setSelectedTab] = useState<'qiraat' | 'riwayat' | 'voices' | 'guide'>('qiraat');
+  const [selectedTab, setSelectedTab] = useState<'qiraat' | 'riwayat' | 'voices' | 'guide'>(initialTab);
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [qiraahCategoryFilter, setQiraahCategoryFilter] = useState<'all' | 'shatibiyyah' | 'durrah'>('all');
   const [reciterRegionFilter, setReciterRegionFilter] = useState<'all' | 'haramain' | 'egypt' | 'warsh' | 'duri' | 'nigeria' | 'qiraat'>('all');
@@ -71,12 +73,15 @@ export function RiwayahVoiceSelectorModal({
   const [playingReciterId, setPlayingReciterId] = useState<string | null>(null);
   const [appliedNotification, setAppliedNotification] = useState<string | null>(null);
 
-  if (!isOpen) return null;
-
-  const currentRiwayah = getRiwayahById(activeRiwayahId);
-  const currentQiraah = activeQiraahId ? getQiraahById(activeQiraahId) : getQiraahForRiwayah(activeRiwayahId);
-  const allReciters = getAllRecitersIncludingUserVoices();
-  const currentReciter = allReciters.find((r) => r.id === activeReciterId) || allReciters[0];
+  useEffect(() => {
+    if (isOpen && initialTab) {
+      setSelectedTab(initialTab);
+    }
+    if (!isOpen && previewAudio) {
+      previewAudio.pause();
+      setPlayingReciterId(null);
+    }
+  }, [isOpen, initialTab]);
 
   // Perform multi-dimensional search
   const searchResults = useMemo(() => {
@@ -103,13 +108,15 @@ export function RiwayahVoiceSelectorModal({
       if (reciterRegionFilter === 'all') return true;
       if (reciterRegionFilter === 'haramain') {
         return (
-          ['sudais', 'shuraim', 'maher_al_muaiqly', 'yasser_al_dosari', 'ali_jaber', 'muhammad_ayyub', 'ali_al_huthaify', 'budair', 'baleela', 'khalid_al_ghamdi', 'saad_al_ghamdi', 'shatri', 'qatami', 'ajmy'].includes(r.id) ||
           r.country.includes('Saudi') ||
-          r.country.includes('Emirates')
+          r.country.includes('Kuwait') ||
+          r.country.includes('Emirates') ||
+          r.country.includes('Oman') ||
+          r.country.includes('Yemen')
         );
       }
       if (reciterRegionFilter === 'egypt') {
-        return ['abdul_basit', 'al_husary_hafs', 'al_minshawi', 'mustafa_ismail', 'banna', 'tablawi', 'jibril'].includes(r.id) || r.country === 'Egypt';
+        return r.country.includes('Egypt') || r.country.includes('Iraq') || r.country.includes('Syria');
       }
       if (reciterRegionFilter === 'warsh') {
         return r.riwayahId === 'warsh' || r.country === 'Morocco' || r.country === 'Algeria';
@@ -121,14 +128,18 @@ export function RiwayahVoiceSelectorModal({
         return r.country === 'Nigeria' || r.id.includes('_ng');
       }
       if (reciterRegionFilter === 'qiraat') {
-        return (
-          ['soufi_sousi', 'soufi_shubah', 'soufi_khalaf_hamzah', 'soufi_khallad', 'soufi_bazzi', 'soufi_ruways', 'soufi_duri_kisai', 'tareq_daawob_wardan', 'tareq_daawob_jammaz', 'tareq_daawob_hisham', 'tareq_daawob_ishaq', 'muftah_sultany_dhakwan', 'muftah_sultany_qunbul', 'muftah_sultany_rawh', 'muftah_sultany_abulharith', 'muftah_sultany_idris'].includes(r.id) ||
-          r.qiraahId !== 'asim'
-        );
+        return r.qiraahId !== 'asim' || r.riwayahId !== 'hafs';
       }
       return true;
     });
   }, [searchResults.matchingReciters, reciterRegionFilter]);
+
+  if (!isOpen) return null;
+
+  const currentRiwayah = getRiwayahById(activeRiwayahId);
+  const currentQiraah = activeQiraahId ? getQiraahById(activeQiraahId) : getQiraahForRiwayah(activeRiwayahId);
+  const allReciters = getAllRecitersIncludingUserVoices();
+  const currentReciter = allReciters.find((r) => r.id === activeReciterId) || allReciters[0];
 
   const handleTestReciterAudio = (reciter: ReciterVoiceMeta) => {
     if (playingReciterId === reciter.id && previewAudio) {
@@ -288,7 +299,7 @@ export function RiwayahVoiceSelectorModal({
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search any Qira'ah, Riwayah, Imam, Rawi, City, or Reciter (e.g. Yasir Addosari, Warsh, Nafi', Hamzah, Sudan)..."
+              placeholder="Search any Qira'ah, Riwayah, Imam, or Reciter (e.g. Muhammad Al-Luhaidan, Yasir Addosari, Alafasy, Warsh, Sudais)..."
               className="w-full pl-9 pr-8 py-2 rounded-xl bg-slate-800/90 border border-slate-700 text-white placeholder-slate-400 text-xs focus:outline-none focus:border-emerald-500 transition"
             />
             {searchQuery && (
@@ -305,6 +316,18 @@ export function RiwayahVoiceSelectorModal({
           {/* Quick Filter Presets */}
           <div className="flex items-center gap-1.5 overflow-x-auto pb-0.5 text-xs font-bold scrollbar-thin">
             <span className="text-[11px] text-slate-400 font-semibold shrink-0">Quick picks:</span>
+            <button
+              type="button"
+              onClick={() => {
+                setSearchQuery('luhaidan');
+                setSelectedTab('voices');
+                const luhaidan = allReciters.find((r) => r.id === 'muhammad_al_luhaidan');
+                if (luhaidan) handleApplyReciter(luhaidan);
+              }}
+              className="px-2.5 py-0.5 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-500/40 text-[11px] font-bold whitespace-nowrap transition flex items-center gap-1 shrink-0"
+            >
+              <span>🎙️ Sheikh Muhammad Al-Luhaidan (محمد اللحيدان)</span>
+            </button>
             <button
               type="button"
               onClick={() => {
@@ -731,7 +754,7 @@ export function RiwayahVoiceSelectorModal({
                       : 'bg-slate-800 text-slate-300 hover:bg-slate-750'
                   }`}
                 >
-                  🇸🇦 Haramain Imams
+                  🇸🇦 Haramain & Gulf Imams
                 </button>
                 <button
                   type="button"
@@ -742,7 +765,7 @@ export function RiwayahVoiceSelectorModal({
                       : 'bg-slate-800 text-slate-300 hover:bg-slate-750'
                   }`}
                 >
-                  🇪🇬 Egyptian Golden Era
+                  🇪🇬 Egypt & Levant Masters
                 </button>
                 <button
                   type="button"

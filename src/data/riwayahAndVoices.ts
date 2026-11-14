@@ -746,6 +746,36 @@ export const ALL_RECITERS: ReciterVoiceMeta[] = [
     },
   },
   {
+    id: 'muhammad_al_luhaidan',
+    nameArabic: 'الشيخ مُحَمَّد اللُّحَيْدَان',
+    nameEnglish: 'Sheikh Muhammad Al-Luhaidan (محمد اللحيدان)',
+    riwayahId: 'hafs',
+    qiraahId: 'asim',
+    country: 'Saudi Arabia',
+    countryFlag: '🇸🇦',
+    style: 'Melodic Khushu',
+    bio: 'World-renowned Saudi Qari and Judge in Riyadh. Celebrated globally for his commanding, deeply emotional, quivering Khushu recitation style and unforgettable Taraweeh recitations of Surahs Al-Haqqah, Al-Furqan, and Al-Mulk.',
+    aliases: [
+      'luhaidan',
+      'al-luhaidan',
+      'al luhaidan',
+      'luhaidanall',
+      'muhammad al luhaidan',
+      'muhammad al-luhaidan',
+      'mohammad al-luhaidan',
+      'mohammed al-luhaidan',
+      'muhammad luhaidan',
+      'al-luhaydan',
+      'luhaydan',
+      'اللحيدان',
+      'محمد اللحيدان',
+    ],
+    audioServerSurah: (surahNum: number) => {
+      const padded = surahNum.toString().padStart(3, '0');
+      return `https://server8.mp3quran.net/lhdan/${padded}.mp3`;
+    },
+  },
+  {
     id: 'abdul_basit',
     nameArabic: 'الشيخ عَبْد البَاسِط عَبْد الصَّمَد',
     nameEnglish: 'Sheikh Abdul Basit Abdul Samad',
@@ -1205,8 +1235,698 @@ export const ALL_RECITERS: ReciterVoiceMeta[] = [
       return `https://everyayah.com/data/Hani_Rifai_192kbps/${s}${a}.mp3`;
     },
   },
+  {
+    id: 'khalid_al_jaleel',
+    nameArabic: 'الشيخ خَالِد الجَلِيل',
+    nameEnglish: 'Sheikh Khalid Al-Jaleel',
+    riwayahId: 'hafs',
+    qiraahId: 'asim',
+    country: 'Saudi Arabia',
+    countryFlag: '🇸🇦',
+    style: 'Melodic Khushu',
+    bio: 'Imam of King Khalid Mosque in Riyadh. Widely admired for his distinct Hijazi and Bayati melodic inflection that brings deep spiritual tranquility.',
+    aliases: ['khalid al jaleel', 'al-jalil', 'jaleel', 'خالد الجليل'],
+    audioServerSurah: (surahNum: number) => {
+      const padded = surahNum.toString().padStart(3, '0');
+      return `https://server10.mp3quran.net/jleel/${padded}.mp3`;
+    },
+  },
+  {
+    id: 'mansoor_al_salimi',
+    nameArabic: 'الشيخ مَنْصُور السَّالِمِي',
+    nameEnglish: 'Sheikh Mansoor Al-Salimi',
+    riwayahId: 'hafs',
+    qiraahId: 'asim',
+    country: 'Saudi Arabia',
+    countryFlag: '🇸🇦',
+    style: 'Melodic Khushu',
+    bio: 'Beloved contemporary Saudi preacher and reciter whose gentle, tearful, and uplifting recitations inspire millions of youth worldwide.',
+    aliases: ['mansour al salimi', 'salimi', 'al-salimi', 'منصور السالمي'],
+    audioServerSurah: (surahNum: number) => {
+      const padded = surahNum.toString().padStart(3, '0');
+      return `https://server14.mp3quran.net/mansor/${padded}.mp3`;
+    },
+  },
+  {
+    id: 'islam_sobhi',
+    nameArabic: 'الشيخ إِسْلَام صُبْحِي',
+    nameEnglish: 'Sheikh Islam Sobhi',
+    riwayahId: 'hafs',
+    qiraahId: 'asim',
+    country: 'Egypt',
+    countryFlag: '🇪🇬',
+    style: 'Melodic Khushu',
+    bio: 'Young Egyptian reciter with hundreds of millions of listeners worldwide, famous for a soothing, meditative vocal tone and serene Nahawand cadence.',
+    aliases: ['islam subhi', 'sobhi', 'إسلام صبحي'],
+    audioServerSurah: (surahNum: number) => {
+      const padded = surahNum.toString().padStart(3, '0');
+      return `https://server14.mp3quran.net/islam/Rewayat-Hafs-A-n-Assem/${padded}.mp3`;
+    },
+  },
+  {
+    id: 'raad_al_kurdi',
+    nameArabic: 'الشيخ رَعْد مُحَمَّد الكُرْدِي',
+    nameEnglish: 'Sheikh Raad Muhammad Al-Kurdi',
+    riwayahId: 'hafs',
+    qiraahId: 'asim',
+    country: 'Iraq / Kurdistan',
+    countryFlag: '🇮🇶',
+    style: 'Melodic Khushu',
+    bio: 'Celebrated Iraqi Kurdish Imam and Qari known globally for his crystalline vocal clarity, soulful Kurdish/Hijaz melodies, and emotional Taraweeh recitations.',
+    aliases: ['raad al kurdi', 'kurdi', 'raad mohammad', 'رعد الكردي'],
+    audioServerSurah: (surahNum: number) => {
+      const padded = surahNum.toString().padStart(3, '0');
+      return `https://server6.mp3quran.net/kurdi/${padded}.mp3`;
+    },
+  },
+  {
+    id: 'hazza_al_balushi',
+    nameArabic: 'الشيخ هَزَّاع البَلُوشِي',
+    nameEnglish: 'Sheikh Hazza Al-Balushi',
+    riwayahId: 'hafs',
+    qiraahId: 'asim',
+    country: 'Oman',
+    countryFlag: '🇴🇲',
+    style: 'Melodic Khushu',
+    bio: 'Renowned Omani reciter loved globally for his calm, deeply peaceful, and heartfelt vocal style.',
+    aliases: ['hazza al balushi', 'balushi', 'هزاع البلوشي'],
+    audioServerSurah: (surahNum: number) => {
+      const padded = surahNum.toString().padStart(3, '0');
+      return `https://server11.mp3quran.net/hazza/${padded}.mp3`;
+    },
+  },
+  {
+    id: 'fares_abbad',
+    nameArabic: 'الشيخ فَارِس عَبَّاد',
+    nameEnglish: 'Sheikh Fares Abbad',
+    riwayahId: 'hafs',
+    qiraahId: 'asim',
+    country: 'Yemen',
+    countryFlag: '🇾🇪',
+    style: 'Murattal',
+    bio: 'World-famous Yemeni Qari celebrated for his crystal-clear articulation, brisk resonant flow, and beloved complete Ruqyah and Mushaf recordings.',
+    aliases: ['faris abbad', 'fares', 'فارس عباد'],
+    audioServerSurah: (surahNum: number) => {
+      const padded = surahNum.toString().padStart(3, '0');
+      return `https://server8.mp3quran.net/frs_a/${padded}.mp3`;
+    },
+    audioServerAyah: (surahNum: number, ayahNum: number) => {
+      const s = surahNum.toString().padStart(3, '0');
+      const a = ayahNum.toString().padStart(3, '0');
+      return `https://everyayah.com/data/Fares_Abbad_64kbps/${s}${a}.mp3`;
+    },
+  },
+  {
+    id: 'abdullah_al_juhany',
+    nameArabic: 'الشيخ د. عَبْد الله عَوَّاد الجُهَنِي',
+    nameEnglish: 'Sheikh Dr. Abdullah Awad Al-Juhany',
+    riwayahId: 'hafs',
+    qiraahId: 'asim',
+    country: 'Saudi Arabia',
+    countryFlag: '🇸🇦',
+    style: 'Murattal',
+    bio: 'Senior Imam and Khatib of the Grand Mosque (Masjid al-Haram) in Makkah since 1428 AH. Known for powerful, commanding Makkan voice projection.',
+    aliases: ['juhany', 'al-juhani', 'abdullah al juhany', 'الجهني'],
+    audioServerSurah: (surahNum: number) => {
+      const padded = surahNum.toString().padStart(3, '0');
+      return `https://server13.mp3quran.net/jhn/${padded}.mp3`;
+    },
+    audioServerAyah: (surahNum: number, ayahNum: number) => {
+      const s = surahNum.toString().padStart(3, '0');
+      const a = ayahNum.toString().padStart(3, '0');
+      return `https://everyayah.com/data/Abdullaah_3awwaad_Al-Juhaynee_128kbps/${s}${a}.mp3`;
+    },
+  },
+  {
+    id: 'khalid_al_ghamdi',
+    nameArabic: 'الشيخ خَالِد الغَامِدِي',
+    nameEnglish: 'Sheikh Khalid Al-Ghamdi',
+    riwayahId: 'hafs',
+    qiraahId: 'asim',
+    country: 'Saudi Arabia',
+    countryFlag: '🇸🇦',
+    style: 'Melodic Khushu',
+    bio: 'Former Imam of the Grand Mosque in Makkah and scholar of Qira\'at at Umm al-Qura University, known for his soaring spiritual tone.',
+    aliases: ['khalid al ghamdi', 'خالد الغامدي'],
+    audioServerSurah: (surahNum: number) => {
+      const padded = surahNum.toString().padStart(3, '0');
+      return `https://server6.mp3quran.net/ghamdi/${padded}.mp3`;
+    },
+  },
+  {
+    id: 'abdul_muhsin_al_qasim',
+    nameArabic: 'الشيخ عَبْد المُحْسِن القَاسِم',
+    nameEnglish: 'Sheikh Abdul Muhsin Al-Qasim',
+    riwayahId: 'hafs',
+    qiraahId: 'asim',
+    country: 'Saudi Arabia',
+    countryFlag: '🇸🇦',
+    style: 'Murattal',
+    bio: 'Senior Judge, Imam, and Khatib of the Prophet\'s Mosque (Al-Masjid an-Nabawi) in Madinah al-Munawwarah.',
+    aliases: ['muhsin al qasim', 'qasim', 'عبد المحسن القاسم'],
+    audioServerSurah: (surahNum: number) => {
+      const padded = surahNum.toString().padStart(3, '0');
+      return `https://server8.mp3quran.net/qasm/${padded}.mp3`;
+    },
+    audioServerAyah: (surahNum: number, ayahNum: number) => {
+      const s = surahNum.toString().padStart(3, '0');
+      const a = ayahNum.toString().padStart(3, '0');
+      return `https://everyayah.com/data/Muhsin_Al_Qasim_192kbps/${s}${a}.mp3`;
+    },
+  },
+  {
+    id: 'husayn_al_shaikh',
+    nameArabic: 'الشيخ حُسَيْن آل الشَّيْخ',
+    nameEnglish: 'Sheikh Husayn Al-Shaikh',
+    riwayahId: 'hafs',
+    qiraahId: 'asim',
+    country: 'Saudi Arabia',
+    countryFlag: '🇸🇦',
+    style: 'Murattal',
+    bio: 'Imam and Khatib of the Prophet\'s Mosque (Al-Masjid an-Nabawi) in Madinah, noted for serene, dignified Madani style.',
+    aliases: ['hussain al shaikh', 'al ash-shaykh', 'حسين آل الشيخ'],
+    audioServerSurah: (surahNum: number) => {
+      const padded = surahNum.toString().padStart(3, '0');
+      return `https://server11.mp3quran.net/alshaik/${padded}.mp3`;
+    },
+  },
+  {
+    id: 'ahmad_al_huthaify',
+    nameArabic: 'الشيخ د. أَحْمَد بْن عَلِي الحُذَيْفِي',
+    nameEnglish: 'Sheikh Dr. Ahmad bin Ali Al-Huthaify',
+    riwayahId: 'hafs',
+    qiraahId: 'asim',
+    country: 'Saudi Arabia',
+    countryFlag: '🇸🇦',
+    style: 'Murattal',
+    bio: 'Imam of Al-Masjid an-Nabawi in Madinah and son of senior Imam Sheikh Ali Al-Huthaify, carrying forward the serene Madinah recitation heritage.',
+    aliases: ['ahmed al hudhaify', 'ahmad hudhaify', 'أحمد الحذيفي'],
+    audioServerSurah: (surahNum: number) => {
+      const padded = surahNum.toString().padStart(3, '0');
+      return `https://server8.mp3quran.net/ahmad_huth/${padded}.mp3`;
+    },
+  },
+  {
+    id: 'badr_al_turki',
+    nameArabic: 'الشيخ بَدْر التُّرْكِي',
+    nameEnglish: 'Sheikh Badr Al-Turki',
+    riwayahId: 'hafs',
+    qiraahId: 'asim',
+    country: 'Saudi Arabia',
+    countryFlag: '🇸🇦',
+    style: 'Melodic Khushu',
+    bio: 'Imam of the Grand Mosque (Masjid al-Haram) in Makkah al-Mukarramah, admired for his captivating emotional warmth.',
+    aliases: ['bader al turki', 'badr turki', 'بدر التركي'],
+    audioServerSurah: (surahNum: number) => {
+      const padded = surahNum.toString().padStart(3, '0');
+      return `https://server10.mp3quran.net/bader/Rewayat-Hafs-A-n-Assem/${padded}.mp3`;
+    },
+  },
+  {
+    id: 'abdullah_matroud',
+    nameArabic: 'الشيخ عَبْد الله المَطْرُود',
+    nameEnglish: 'Sheikh Abdullah Al-Matroud',
+    riwayahId: 'hafs',
+    qiraahId: 'asim',
+    country: 'Saudi Arabia',
+    countryFlag: '🇸🇦',
+    style: 'Melodic Khushu',
+    bio: 'Iconic Saudi reciter and Imam in Riyadh, known for his uniquely gentle, sorrowful, and contemplative Najdi vocal style.',
+    aliases: ['matrood', 'al-matroud', 'عبد الله المطرود'],
+    audioServerSurah: (surahNum: number) => {
+      const padded = surahNum.toString().padStart(3, '0');
+      return `https://server8.mp3quran.net/mtrod/${padded}.mp3`;
+    },
+    audioServerAyah: (surahNum: number, ayahNum: number) => {
+      const s = surahNum.toString().padStart(3, '0');
+      const a = ayahNum.toString().padStart(3, '0');
+      return `https://everyayah.com/data/Abdullah_Matroud_128kbps/${s}${a}.mp3`;
+    },
+  },
+  {
+    id: 'ahmad_al_nafees',
+    nameArabic: 'الشيخ أَحْمَد النَّفِيس',
+    nameEnglish: 'Sheikh Ahmad Al-Nafees',
+    riwayahId: 'hafs',
+    qiraahId: 'asim',
+    country: 'Kuwait',
+    countryFlag: '🇰🇼',
+    style: 'Melodic Khushu',
+    bio: 'Acclaimed Kuwaiti reciter with a crystal-clear, comforting harmonic range popular across the Gulf and globally.',
+    aliases: ['ahmad nafees', 'al-nafis', 'أحمد النفيس'],
+    audioServerSurah: (surahNum: number) => {
+      const padded = surahNum.toString().padStart(3, '0');
+      return `https://server16.mp3quran.net/nufais/Rewayat-Hafs-A-n-Assem/${padded}.mp3`;
+    },
+  },
+  {
+    id: 'sherif_mostafa',
+    nameArabic: 'الشيخ شَرِيف مُصْطَفَى',
+    nameEnglish: 'Sheikh Sherif Mostafa',
+    riwayahId: 'hafs',
+    qiraahId: 'asim',
+    country: 'Egypt',
+    countryFlag: '🇪🇬',
+    style: 'Melodic Khushu',
+    bio: 'Contemporary Egyptian Qari loved across social media and global congregations for his remarkably calm, healing voice.',
+    aliases: ['sharif mustafa', 'sherif mustafa', 'شريف مصطفى'],
+    audioServerSurah: (surahNum: number) => {
+      const padded = surahNum.toString().padStart(3, '0');
+      return `https://server16.mp3quran.net/sharif/${padded}.mp3`;
+    },
+  },
+  {
+    id: 'tawfiq_as_sayegh',
+    nameArabic: 'الشيخ تَوْفِيق الصَّايِغ',
+    nameEnglish: 'Sheikh Tawfiq As-Sayegh',
+    riwayahId: 'hafs',
+    qiraahId: 'asim',
+    country: 'Saudi Arabia / Eritrea',
+    countryFlag: '🇸🇦',
+    style: 'Murattal',
+    bio: 'Renowned Jeddah-based Imam and reciter famous for his warm, deeply earnest and spiritually moving recitation.',
+    aliases: ['tawfeeq as sayegh', 'sayegh', 'توفيق الصايغ'],
+    audioServerSurah: (surahNum: number) => {
+      const padded = surahNum.toString().padStart(3, '0');
+      return `https://server6.mp3quran.net/twfeeq/${padded}.mp3`;
+    },
+  },
+  {
+    id: 'muhammad_al_muhaisny',
+    nameArabic: 'الشيخ مُحَمَّد المُحَيْسِنِي',
+    nameEnglish: 'Sheikh Muhammad Al-Muhaisny',
+    riwayahId: 'hafs',
+    qiraahId: 'asim',
+    country: 'Saudi Arabia',
+    countryFlag: '🇸🇦',
+    style: 'Melodic Khushu',
+    bio: 'Beloved veteran Imam of Makkah and Riyadh known for heart-wrenching weeping Qunut and Taraweeh prayers.',
+    aliases: ['muhaisny', 'mohaisni', 'محمد المحيسني'],
+    audioServerSurah: (surahNum: number) => {
+      const padded = surahNum.toString().padStart(3, '0');
+      return `https://server11.mp3quran.net/mhsny/${padded}.mp3`;
+    },
+  },
+  {
+    id: 'ibrahim_akhdar',
+    nameArabic: 'الشيخ إِبْرَاهِيم الأَخْضَر',
+    nameEnglish: 'Sheikh Ibrahim Al-Akhdar',
+    riwayahId: 'hafs',
+    qiraahId: 'asim',
+    country: 'Saudi Arabia',
+    countryFlag: '🇸🇦',
+    style: 'Educational',
+    bio: 'Sheikh of Reciters in Madinah al-Munawwarah and former Imam of Al-Masjid an-Nabawi, teacher of generations of Huffaz.',
+    aliases: ['akhdar', 'ibrahim al akhdar', 'إبراهيم الأخضر'],
+    audioServerSurah: (surahNum: number) => {
+      const padded = surahNum.toString().padStart(3, '0');
+      return `https://server6.mp3quran.net/akdr/${padded}.mp3`;
+    },
+    audioServerAyah: (surahNum: number, ayahNum: number) => {
+      const s = surahNum.toString().padStart(3, '0');
+      const a = ayahNum.toString().padStart(3, '0');
+      return `https://everyayah.com/data/Ibrahim_Akhdar_32kbps/${s}${a}.mp3`;
+    },
+  },
+  {
+    id: 'abdullah_khayyat',
+    nameArabic: 'الشيخ عَبْد الله خَيَّاط',
+    nameEnglish: 'Sheikh Abdullah Khayyat',
+    riwayahId: 'hafs',
+    qiraahId: 'asim',
+    country: 'Saudi Arabia',
+    countryFlag: '🇸🇦',
+    style: 'Murattal',
+    bio: 'Historic Senior Imam of Masjid al-Haram in Makkah, revered for his dignified classical Makkan recitation.',
+    aliases: ['khayyat', 'عبد الله خياط'],
+    audioServerSurah: (surahNum: number) => {
+      const padded = surahNum.toString().padStart(3, '0');
+      return `https://server12.mp3quran.net/kyat/${padded}.mp3`;
+    },
+  },
+  {
+    id: 'khalifah_al_tunaiji',
+    nameArabic: 'الشيخ خَلِيفَة الطُّنَيْجِي',
+    nameEnglish: 'Sheikh Khalifah Al-Tunaiji',
+    riwayahId: 'hafs',
+    qiraahId: 'asim',
+    country: 'United Arab Emirates',
+    countryFlag: '🇦🇪',
+    style: 'Educational',
+    bio: 'Acclaimed Emirati Qari known for flawless Tajweed instruction and his Mushaf Al-Muallim teaching recordings.',
+    aliases: ['tunaiji', 'al-tunaiji', 'خليفة الطنيجي'],
+    audioServerSurah: (surahNum: number) => {
+      const padded = surahNum.toString().padStart(3, '0');
+      return `https://server12.mp3quran.net/tnjy/${padded}.mp3`;
+    },
+    audioServerAyah: (surahNum: number, ayahNum: number) => {
+      const s = surahNum.toString().padStart(3, '0');
+      const a = ayahNum.toString().padStart(3, '0');
+      return `https://everyayah.com/data/khalefa_al_tunaiji_64kbps/${s}${a}.mp3`;
+    },
+  },
+  {
+    id: 'adel_rayyan',
+    nameArabic: 'الشيخ عَادِل رَيَّان',
+    nameEnglish: 'Sheikh Adel Rayyan',
+    riwayahId: 'hafs',
+    qiraahId: 'asim',
+    country: 'Saudi Arabia',
+    countryFlag: '🇸🇦',
+    style: 'Melodic Khushu',
+    bio: 'Distinguished Saudi Imam from Jeddah admired for his deep bass resonance and poised Khushu.',
+    aliases: ['adil rayyan', 'rayyan', 'عادل ريان'],
+    audioServerSurah: (surahNum: number) => {
+      const padded = surahNum.toString().padStart(3, '0');
+      return `https://server8.mp3quran.net/ryan/${padded}.mp3`;
+    },
+  },
+  {
+    id: 'abdul_wadood_haneef',
+    nameArabic: 'الشيخ عَبْد الوَدُود حَنِيف',
+    nameEnglish: 'Sheikh Abdul Wadood Haneef',
+    riwayahId: 'hafs',
+    qiraahId: 'asim',
+    country: 'Saudi Arabia',
+    countryFlag: '🇸🇦',
+    style: 'Melodic Khushu',
+    bio: 'Former Imam of the Prophet\'s Mosque (Al-Masjid an-Nabawi) in Madinah, noted for serene contemplation.',
+    aliases: ['haneef', 'abdul wadood', 'عبد الودود حنيف'],
+    audioServerSurah: (surahNum: number) => {
+      const padded = surahNum.toString().padStart(3, '0');
+      return `https://server8.mp3quran.net/wdod/${padded}.mp3`;
+    },
+  },
+  {
+    id: 'abdul_aziz_al_ahmad',
+    nameArabic: 'الشيخ عَبْد العَزِيز الأَحْمَد',
+    nameEnglish: 'Sheikh Abdul Aziz Al-Ahmad',
+    riwayahId: 'hafs',
+    qiraahId: 'asim',
+    country: 'Saudi Arabia',
+    countryFlag: '🇸🇦',
+    style: 'Murattal',
+    bio: 'Renowned Saudi Qari and Islamic psychologist known for crisp, comforting, and disciplined recitation.',
+    aliases: ['abdulaziz al ahmad', 'عبد العزيز الأحمد'],
+    audioServerSurah: (surahNum: number) => {
+      const padded = surahNum.toString().padStart(3, '0');
+      return `https://server11.mp3quran.net/a_ahmed/${padded}.mp3`;
+    },
+  },
+  {
+    id: 'khalid_al_qahtani',
+    nameArabic: 'الشيخ خَالِد القَحْطَانِي',
+    nameEnglish: 'Sheikh Khalid Al-Qahtani',
+    riwayahId: 'hafs',
+    qiraahId: 'asim',
+    country: 'Saudi Arabia',
+    countryFlag: '🇸🇦',
+    style: 'Melodic Khushu',
+    bio: 'Imam in Dammam beloved throughout the Gulf for his heartfelt, melodious prayers.',
+    aliases: ['qahtani', 'khalid al qahtani', 'خالد القحطاني'],
+    audioServerSurah: (surahNum: number) => {
+      const padded = surahNum.toString().padStart(3, '0');
+      return `https://server10.mp3quran.net/qht/${padded}.mp3`;
+    },
+  },
+  {
+    id: 'fahad_al_kandari',
+    nameArabic: 'الشيخ فَهْد الكَنْدَرِي',
+    nameEnglish: 'Sheikh Fahad Al-Kandari',
+    riwayahId: 'hafs',
+    qiraahId: 'asim',
+    country: 'Kuwait',
+    countryFlag: '🇰🇼',
+    style: 'Melodic Khushu',
+    bio: 'Acclaimed Kuwaiti Qari and host of "Traveller with the Quran", celebrated for warm emotional eloquence.',
+    aliases: ['kandari', 'fahd al kandari', 'فهد الكندري'],
+    audioServerSurah: (surahNum: number) => {
+      const padded = surahNum.toString().padStart(3, '0');
+      return `https://server11.mp3quran.net/kndri/${padded}.mp3`;
+    },
+  },
+  {
+    id: 'salah_al_hashim',
+    nameArabic: 'الشيخ صَلَاح الهَاشِم',
+    nameEnglish: 'Sheikh Salah Al-Hashim',
+    riwayahId: 'hafs',
+    qiraahId: 'asim',
+    country: 'Kuwait',
+    countryFlag: '🇰🇼',
+    style: 'Melodic Khushu',
+    bio: 'Kuwaiti Imam famous for leading prayers at the Grand Mosque of Kuwait in varied authentic Maqamat.',
+    aliases: ['hashim', 'salah al hashim', 'صلاح الهاشم'],
+    audioServerSurah: (surahNum: number) => {
+      const padded = surahNum.toString().padStart(3, '0');
+      return `https://server12.mp3quran.net/salah_hashim_m/${padded}.mp3`;
+    },
+  },
+  {
+    id: 'abdul_rahman_al_ossi',
+    nameArabic: 'الشيخ عَبْد الرَّحْمَن العَوْسِي',
+    nameEnglish: 'Sheikh Abdul Rahman Al-Ossi',
+    riwayahId: 'hafs',
+    qiraahId: 'asim',
+    country: 'Saudi Arabia',
+    countryFlag: '🇸🇦',
+    style: 'Melodic Khushu',
+    bio: 'Popular Imam in Khobar known for his vibrant, heartfelt Hijazi melody and clarity.',
+    aliases: ['ossi', 'al-awsi', 'al ossi', 'عبد الرحمن العوسي'],
+    audioServerSurah: (surahNum: number) => {
+      const padded = surahNum.toString().padStart(3, '0');
+      return `https://server6.mp3quran.net/aloosi/${padded}.mp3`;
+    },
+  },
+  {
+    id: 'haitham_al_dukhin',
+    nameArabic: 'الشيخ هَيْثَم الدُّخَيْن',
+    nameEnglish: 'Sheikh Haitham Al-Dukhin',
+    riwayahId: 'hafs',
+    qiraahId: 'asim',
+    country: 'Saudi Arabia / Iraq',
+    countryFlag: '🇸🇦',
+    style: 'Melodic Khushu',
+    bio: 'Contemporary reciter admired across the Muslim world for deeply tranquil, soulful recitations.',
+    aliases: ['haitham', 'dukhin', 'هيثم الدخين'],
+    audioServerSurah: (surahNum: number) => {
+      const padded = surahNum.toString().padStart(3, '0');
+      return `https://server16.mp3quran.net/h_dukhin/Rewayat-Hafs-A-n-Assem/${padded}.mp3`;
+    },
+  },
+  {
+    id: 'yahya_hawwa',
+    nameArabic: 'الشيخ يَحْيَى حَوَّى',
+    nameEnglish: 'Sheikh Yahya Hawwa',
+    riwayahId: 'hafs',
+    qiraahId: 'asim',
+    country: 'Syria / Jordan',
+    countryFlag: '🇸🇾',
+    style: 'Melodic Khushu',
+    bio: 'Celebrated Levantine reciter known for his soothing Shami maqam and luminous melodic tone.',
+    aliases: ['hawwa', 'yahya', 'يحيى حوى'],
+    audioServerSurah: (surahNum: number) => {
+      const padded = surahNum.toString().padStart(3, '0');
+      return `https://server12.mp3quran.net/yahya/${padded}.mp3`;
+    },
+  },
+  {
+    id: 'akram_al_alaqmi',
+    nameArabic: 'الشيخ أَكْرَم العَلَاقْمِي',
+    nameEnglish: 'Sheikh Akram Al-Alaqmi',
+    riwayahId: 'hafs',
+    qiraahId: 'asim',
+    country: 'Egypt',
+    countryFlag: '🇪🇬',
+    style: 'Murattal',
+    bio: 'Distinguished Egyptian Qari recognized for precise articulation and tranquil Murattal pacing.',
+    aliases: ['alaqmi', 'akram', 'أكرم العلاقمي'],
+    audioServerSurah: (surahNum: number) => {
+      const padded = surahNum.toString().padStart(3, '0');
+      return `https://server9.mp3quran.net/akrm/${padded}.mp3`;
+    },
+    audioServerAyah: (surahNum: number, ayahNum: number) => {
+      const s = surahNum.toString().padStart(3, '0');
+      const a = ayahNum.toString().padStart(3, '0');
+      return `https://everyayah.com/data/Akram_AlAlaqimy_128kbps/${s}${a}.mp3`;
+    },
+  },
+  {
+    id: 'hassan_saleh',
+    nameArabic: 'الشيخ حَسَن صَالِح',
+    nameEnglish: 'Sheikh Hassan Saleh',
+    riwayahId: 'hafs',
+    qiraahId: 'asim',
+    country: 'Egypt / USA',
+    countryFlag: '🇪🇬',
+    style: 'Melodic Khushu',
+    bio: 'Renowned Al-Azhar graduate and master of the 10 Qira\'at leading congregations in the West with a deeply resonant Egyptian voice.',
+    aliases: ['hassan saleh', 'hasan salih', 'حسن صالح'],
+    audioServerSurah: (surahNum: number) => {
+      const padded = surahNum.toString().padStart(3, '0');
+      return `https://server16.mp3quran.net/h_saleh/Rewayat-Hafs-A-n-Assem/${padded}.mp3`;
+    },
+  },
+  {
+    id: 'abdul_basit_mujawwad',
+    nameArabic: 'الشيخ عَبْد البَاسِط عَبْد الصَّمَد (مُجَوَّد)',
+    nameEnglish: 'Sheikh Abdul Basit (Mujawwad)',
+    riwayahId: 'hafs',
+    qiraahId: 'asim',
+    country: 'Egypt',
+    countryFlag: '🇪🇬',
+    style: 'Mujawwad',
+    bio: 'The legendary Mujawwad recordings of Sheikh Abdul Basit, famed for breathtaking high octaves and marathon single-breath phrasing.',
+    aliases: ['abdul basit mujawwad', 'عبد الباسط مجود'],
+    audioServerSurah: (surahNum: number) => {
+      const padded = surahNum.toString().padStart(3, '0');
+      return `https://server7.mp3quran.net/basit/Almusshaf-Al-Mojawwad/${padded}.mp3`;
+    },
+    audioServerAyah: (surahNum: number, ayahNum: number) => {
+      const s = surahNum.toString().padStart(3, '0');
+      const a = ayahNum.toString().padStart(3, '0');
+      return `https://everyayah.com/data/Abdul_Basit_Mujawwad_128kbps/${s}${a}.mp3`;
+    },
+  },
+  {
+    id: 'minshawi_mujawwad',
+    nameArabic: 'الشيخ مُحَمَّد صِدِّيق المِنْشَاوِي (مُجَوَّد)',
+    nameEnglish: 'Sheikh Al-Minshawi (Mujawwad)',
+    riwayahId: 'hafs',
+    qiraahId: 'asim',
+    country: 'Egypt',
+    countryFlag: '🇪🇬',
+    style: 'Mujawwad',
+    bio: 'Classical Mujawwad masterpiece recordings by The Weeping Voice of Egypt, overflowing with spiritual emotion.',
+    aliases: ['minshawi mujawwad', 'المنشاوي مجود'],
+    audioServerSurah: (surahNum: number) => {
+      const padded = surahNum.toString().padStart(3, '0');
+      return `https://server10.mp3quran.net/minsh/Almusshaf-Al-Mojawwad/${padded}.mp3`;
+    },
+    audioServerAyah: (surahNum: number, ayahNum: number) => {
+      const s = surahNum.toString().padStart(3, '0');
+      const a = ayahNum.toString().padStart(3, '0');
+      return `https://everyayah.com/data/Minshawy_Mujawwad_192kbps/${s}${a}.mp3`;
+    },
+  },
+  {
+    id: 'husary_mujawwad',
+    nameArabic: 'الشيخ مَحْمُود خَلِيل الحُصَرِي (مُجَوَّد)',
+    nameEnglish: 'Sheikh Al-Husary (Mujawwad)',
+    riwayahId: 'hafs',
+    qiraahId: 'asim',
+    country: 'Egypt',
+    countryFlag: '🇪🇬',
+    style: 'Mujawwad',
+    bio: 'Majestic Mujawwad recording by the Grand Sheikh of Egyptian Reciters, uniting scholarly Tajweed perfection with solemn melodic beauty.',
+    aliases: ['husary mujawwad', 'الحصري مجود'],
+    audioServerSurah: (surahNum: number) => {
+      const padded = surahNum.toString().padStart(3, '0');
+      return `https://server13.mp3quran.net/husr/Almusshaf-Al-Mojawwad/${padded}.mp3`;
+    },
+    audioServerAyah: (surahNum: number, ayahNum: number) => {
+      const s = surahNum.toString().padStart(3, '0');
+      const a = ayahNum.toString().padStart(3, '0');
+      return `https://everyayah.com/data/Husary_Mujawwad_128kbps/${s}${a}.mp3`;
+    },
+  },
+  {
+    id: 'shahat_anwar',
+    nameArabic: 'الشيخ الشَّحَّات مُحَمَّد أَنْوَر',
+    nameEnglish: 'Sheikh Al-Shahat Muhammad Anwar',
+    riwayahId: 'hafs',
+    qiraahId: 'asim',
+    country: 'Egypt',
+    countryFlag: '🇪🇬',
+    style: 'Mujawwad',
+    bio: 'Iconic Egyptian Qari famed across the Middle East for majestic Maqam transitions and timeless public gatherings.',
+    aliases: ['shahat', 'anwar', 'الشحات محمد أنور'],
+    audioServerSurah: (surahNum: number) => {
+      const padded = surahNum.toString().padStart(3, '0');
+      return `https://server11.mp3quran.net/shahat/${padded}.mp3`;
+    },
+  },
+  {
+    id: 'alzain_mohammad',
+    nameArabic: 'الشيخ الزَّيْن مُحَمَّد أَحْمَد',
+    nameEnglish: 'Sheikh Al-Zain Muhammad Ahmad',
+    riwayahId: 'hafs',
+    qiraahId: 'asim',
+    country: 'Sudan',
+    countryFlag: '🇸🇩',
+    style: 'Melodic Khushu',
+    bio: 'One of the most famous Sudanese reciters in the world, beloved for his heartfelt, melodious, and uniquely resonant voice.',
+    aliases: ['zain mohammad', 'al-zain', 'al zain', 'الزين محمد أحمد'],
+    audioServerSurah: (surahNum: number) => {
+      const padded = surahNum.toString().padStart(3, '0');
+      return `https://server9.mp3quran.net/alzain/${padded}.mp3`;
+    },
+  },
 
   // Warsh Reciters (North & West Africa)
+  {
+    id: 'hisham_al_haraz',
+    nameArabic: 'الشيخ هِشَام الهَرَّاز (وَرْش)',
+    nameEnglish: 'Sheikh Hisham Al-Haraz (Warsh)',
+    riwayahId: 'warsh',
+    qiraahId: 'nafi',
+    country: 'Morocco',
+    countryFlag: '🇲🇦',
+    style: 'Melodic Khushu',
+    bio: 'Popular contemporary Moroccan Qari renowned for sweet, comforting delivery in Riwayah Warsh an Nafi.',
+    aliases: ['haraz', 'hisham haraz', 'هشام الهراز'],
+    audioServerSurah: (surahNum: number) => {
+      const padded = surahNum.toString().padStart(3, '0');
+      return `https://server16.mp3quran.net/H-Alharaz/Rewayat-Warsh-A-n-Nafi/${padded}.mp3`;
+    },
+  },
+  {
+    id: 'alqari_yassen',
+    nameArabic: 'الشيخ القَارِئ يَاسِين (وَرْش)',
+    nameEnglish: 'Sheikh Al-Qari Yassen (Warsh)',
+    riwayahId: 'warsh',
+    qiraahId: 'nafi',
+    country: 'Morocco',
+    countryFlag: '🇲🇦',
+    style: 'Melodic Khushu',
+    bio: 'Beloved Moroccan master reciter in Riwayah Warsh, celebrated for serene Andalusian cadence.',
+    aliases: ['qari yassen', 'yassen warsh', 'القارئ ياسين'],
+    audioServerSurah: (surahNum: number) => {
+      const padded = surahNum.toString().padStart(3, '0');
+      return `https://server11.mp3quran.net/qari/${padded}.mp3`;
+    },
+  },
+  {
+    id: 'rashid_belalya',
+    nameArabic: 'الشيخ رَشِيد بَلْعَالِيَة (وَرْش)',
+    nameEnglish: 'Sheikh Rashid Belalya (Warsh)',
+    riwayahId: 'warsh',
+    qiraahId: 'nafi',
+    country: 'Algeria',
+    countryFlag: '🇩🇿',
+    style: 'Murattal',
+    bio: 'Distinguished Algerian reciter preserving the classical Maghrebi Warsh tradition with crystal precision.',
+    aliases: ['belalya', 'rashid', 'رشيد بلعالية'],
+    audioServerSurah: (surahNum: number) => {
+      const padded = surahNum.toString().padStart(3, '0');
+      return `https://server6.mp3quran.net/bl3/${padded}.mp3`;
+    },
+  },
+  {
+    id: 'ibrahim_al_dosari_warsh',
+    nameArabic: 'الشيخ إِبْرَاهِيم الدَّوْسَرِي (وَرْش)',
+    nameEnglish: 'Sheikh Ibrahim Al-Dosari (Warsh)',
+    riwayahId: 'warsh',
+    qiraahId: 'nafi',
+    country: 'Saudi Arabia',
+    countryFlag: '🇸🇦',
+    style: 'Educational',
+    bio: 'Renowned scholar of the Ten Qira\'at and Professor at Imam Muhammad ibn Saud University in Riyadh, presenting Warsh with crisp Najdi clarity.',
+    aliases: ['ibrahim al dosari', 'ibrahim dosari warsh', 'إبراهيم الدوسري'],
+    audioServerSurah: (surahNum: number) => {
+      const padded = surahNum.toString().padStart(3, '0');
+      return `https://server10.mp3quran.net/ibrahim_dosri/Rewayat-Warsh-A-n-Nafi/${padded}.mp3`;
+    },
+  },
   {
     id: 'omar_al_qazabri',
     nameArabic: 'الشيخ عُمَر القَزَابْرِي (وَرْش)',
@@ -1762,6 +2482,18 @@ export function getReciterById(id: string): ReciterVoiceMeta {
   ) {
     const dosari = ALL_RECITERS.find((r) => r.id === 'yasser_al_dosari');
     if (dosari) return dosari;
+  }
+
+  // Direct alias check for Sheikh Muhammad Al-Luhaidan
+  if (
+    id === 'muhammad_al_luhaidan' ||
+    id === 'muhammad_luhaidan' ||
+    id === 'mohammad_al_luhaidan' ||
+    id === 'luhaidan' ||
+    id === 'al_luhaidan'
+  ) {
+    const luhaidan = ALL_RECITERS.find((r) => r.id === 'muhammad_al_luhaidan');
+    if (luhaidan) return luhaidan;
   }
 
   // Check built-in reciters first

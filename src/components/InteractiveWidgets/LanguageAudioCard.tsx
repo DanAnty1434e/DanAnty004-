@@ -28,12 +28,14 @@ export function LanguageAudioCard({
   const [isSpeaking, setIsSpeaking] = useState(false);
   const [slowRate, setSlowRate] = useState(false);
   const [practiced, setPracticed] = useState<number[]>([]);
+  const [audioNotice, setAudioNotice] = useState<string | null>(null);
 
   const current = cards[activeIdx] || cards[0];
 
   const speakPhrase = (text: string, lang: string) => {
+    setAudioNotice(null);
     if (!('speechSynthesis' in window)) {
-      alert('Speech synthesis is not supported in this browser.');
+      setAudioNotice('Speech synthesis is not supported in this browser.');
       return;
     }
 
@@ -118,7 +120,7 @@ export function LanguageAudioCard({
           &ldquo;{current.translation}&rdquo;
         </p>
 
-        <div className="flex justify-center items-center gap-3">
+        <div className="flex flex-col justify-center items-center gap-2">
           <button
             id="speak-phrase-btn"
             onClick={() => speakPhrase(current.phrase, current.lang)}
@@ -132,6 +134,11 @@ export function LanguageAudioCard({
             {isSpeaking ? <Volume2 className="w-4 h-4 animate-spin" /> : <Volume2 className="w-4 h-4" />}
             <span>{isSpeaking ? 'Speaking...' : 'Listen to Native Audio'}</span>
           </button>
+          {audioNotice && (
+            <p className="text-xs text-amber-700 bg-amber-50 border border-amber-200 px-3 py-1 rounded-lg">
+              {audioNotice}
+            </p>
+          )}
         </div>
       </div>
     </div>
