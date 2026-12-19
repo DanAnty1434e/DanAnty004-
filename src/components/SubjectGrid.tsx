@@ -48,6 +48,7 @@ import {
   ChristmasHangingOrnaments,
   ChristmasCornerHolly,
 } from './ChristmasDecorations';
+import { CHRISTMAS_ICON_SVG } from '../utils/christmasBadge';
 
 interface SubjectGridProps {
   progress: UserProgress;
@@ -181,7 +182,7 @@ export function SubjectGrid({
 
             <div className="flex items-center gap-4">
               <img
-                src="/icon.svg"
+                src={CHRISTMAS_ICON_SVG}
                 alt="Dan anty004 Christmas Edition Icon"
                 className="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl shadow-xl border-2 border-amber-300/80 shrink-0"
               />

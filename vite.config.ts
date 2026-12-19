@@ -16,7 +16,7 @@ export default defineConfig(() => {
           id: '/',
           name: 'Dan anty004',
           short_name: 'Dan anty004',
-          description: 'Dan anty004 Universal Academy & Quran Reader — All Subjects, 10 Canonical Qiraat, Personal Voice Studio, CBT & Exam Prep.',
+          description: 'Dan anty004 Universal Academy & Quran Reader — Christmas Edition with All Subjects, 10 Canonical Qiraat, Personal Voice Studio, CBT & Exam Prep.',
           theme_color: '#991b1b',
           background_color: '#5c0f0f',
           display: 'standalone',
@@ -26,25 +26,25 @@ export default defineConfig(() => {
           categories: ['education', 'books', 'utilities'],
           icons: [
             {
-              src: '/pwa-192x192.png',
+              src: '/pwa-192x192.png?v=2026-red-v2',
               sizes: '192x192',
               type: 'image/png',
               purpose: 'any',
             },
             {
-              src: '/pwa-512x512.png',
+              src: '/pwa-512x512.png?v=2026-red-v2',
               sizes: '512x512',
               type: 'image/png',
               purpose: 'any',
             },
             {
-              src: '/icon-1080x1080.png',
+              src: '/icon-1080x1080.png?v=2026-red-v2',
               sizes: '1080x1080',
               type: 'image/png',
               purpose: 'any',
             },
             {
-              src: '/pwa-maskable-512x512.png',
+              src: '/pwa-maskable-512x512.png?v=2026-red-v2',
               sizes: '512x512',
               type: 'image/png',
               purpose: 'maskable',
@@ -52,6 +52,9 @@ export default defineConfig(() => {
           ],
         },
         workbox: {
+          skipWaiting: true,
+          clientsClaim: true,
+          cleanupOutdatedCaches: true,
           globPatterns: ['**/*.{js,css,html,ico,png,svg,woff,woff2}'],
           runtimeCaching: [
             {

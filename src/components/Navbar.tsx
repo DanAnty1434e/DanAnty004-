@@ -36,6 +36,7 @@ import { UserProgress, SubjectId, NetworkStatus, AppView, CLASS_LEVELS } from '.
 import { CURRICULUM_DATA } from '../data/curriculum';
 import { getLiveNetworkStatus, formatBytes, getSavedDataStats } from '../utils/networkManager';
 import { usePWAInstall } from '../hooks/usePWAInstall';
+import { CHRISTMAS_ICON_SVG } from '../utils/christmasBadge';
 
 interface NavbarProps {
   progress: UserProgress;
@@ -125,7 +126,7 @@ export function Navbar({
               title="Dan anty004 Christmas Edition - Home"
             >
               <div className="relative w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-gradient-to-br from-[#dc2626] to-[#7f1d1d] border-2 border-amber-300 flex items-center justify-center p-0.5 text-white shadow-sm group-hover:scale-105 transition-transform overflow-visible">
-                <img src="/icon.svg" alt="Dan anty004 Christmas Icon" className="w-full h-full object-contain drop-shadow" />
+                <img src={CHRISTMAS_ICON_SVG} alt="Dan anty004 Christmas Icon" className="w-full h-full object-contain drop-shadow" />
                 {badgeCount > 0 && (
                   <span className="absolute -top-1 -right-1 min-w-[16px] h-4 px-0.5 bg-[#15803d] border border-white text-white text-[8px] font-black rounded-full flex items-center justify-center shadow">
                     {badgeCount}

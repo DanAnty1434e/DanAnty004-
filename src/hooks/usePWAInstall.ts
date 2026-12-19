@@ -1,4 +1,5 @@
 import { useEffect, useState, useCallback } from 'react';
+import { syncChristmasBadgeAssets, syncOsAppBadge } from '../utils/christmasBadge';
 
 interface BeforeInstallPromptEvent extends Event {
   prompt: () => Promise<void>;
@@ -36,14 +37,16 @@ export function usePWAInstall() {
     const hasBadging = 'setAppBadge' in navigator && 'clearAppBadge' in navigator;
     setBadgingSupported(hasBadging);
 
-    // Initial sync of badge if supported
-    if (hasBadging && badgeCount > 0) {
-      try {
-        (navigator as any).setAppBadge(badgeCount).catch(() => {});
-      } catch {
-        // Safe fallback
+    // Automatically refresh favicon, touch icon, theme color, SW & OS app badge
+    syncChristmasBadgeAssets();
+    syncOsAppBadge(badgeCount);
+
+    const handleVisibilityChange = () => {
+      if (document.visibilityState === 'visible') {
+        syncChristmasBadgeAssets();
+        syncOsAppBadge(badgeCount);
       }
-    }
+    };
 
     const handleBeforeInstallPrompt = (e: Event) => {
       e.preventDefault();
@@ -53,14 +56,18 @@ export function usePWAInstall() {
     const handleAppInstalled = () => {
       setIsInstalled(true);
       setDeferredPrompt(null);
+      syncChristmasBadgeAssets();
+      syncOsAppBadge(badgeCount);
     };
 
     window.addEventListener('beforeinstallprompt', handleBeforeInstallPrompt);
     window.addEventListener('appinstalled', handleAppInstalled);
+    document.addEventListener('visibilitychange', handleVisibilityChange);
 
     return () => {
       window.removeEventListener('beforeinstallprompt', handleBeforeInstallPrompt);
       window.removeEventListener('appinstalled', handleAppInstalled);
+      document.removeEventListener('visibilitychange', handleVisibilityChange);
     };
   }, [badgeCount]);
 

@@ -19,6 +19,7 @@ import {
 } from 'lucide-react';
 import { ClassLevel, CLASS_LEVELS } from '../types';
 import { ChristmasLightGarland, ChristmasCornerHolly } from './ChristmasDecorations';
+import { CHRISTMAS_ICON_SVG } from '../utils/christmasBadge';
 
 interface WelcomeAboutModalProps {
   isOpen: boolean;
@@ -63,7 +64,7 @@ export function WelcomeAboutModal({
           <div className="relative z-10 flex items-start justify-between gap-4 pt-2">
             <div className="space-y-2">
               <div className="flex items-center gap-2 text-xs text-amber-200 font-semibold">
-                <img src="/icon.svg" alt="Dan anty004 Christmas Icon" className="w-6 h-6 rounded-md shadow-xs border border-amber-300/60" />
+                <img src={CHRISTMAS_ICON_SVG} alt="Dan anty004 Christmas Icon" className="w-6 h-6 rounded-md shadow-xs border border-amber-300/60" />
                 <span>Dan anty004</span>
                 <span aria-hidden="true" className="text-white/40">·</span>
                 <span>Christmas Edition</span>

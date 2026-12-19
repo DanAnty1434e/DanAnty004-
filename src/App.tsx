@@ -51,6 +51,11 @@ import { Sparkles, Trophy, X, Zap, WifiOff, Coins, Snowflake } from 'lucide-reac
 import { getLiveNetworkStatus } from './utils/networkManager';
 import { ExamAttemptRecord } from './types';
 import { ChristmasSnowfall, ChristmasHollyIcon } from './components/ChristmasDecorations';
+import {
+  CHRISTMAS_ICON_SVG,
+  syncChristmasBadgeAssets,
+  consumeBadgeUpgradeNotice,
+} from './utils/christmasBadge';
 
 export default function App() {
   const [progress, setProgress] = useState<UserProgress>(getSavedProgress);
@@ -103,6 +108,19 @@ export default function App() {
     const handleOffline = () => setIsOfflineNotice(true);
     window.addEventListener('online', handleOnline);
     window.addEventListener('offline', handleOffline);
+
+    // Automatically switch & refresh to the Red Christmas Edition badge
+    const upgraded = syncChristmasBadgeAssets() || consumeBadgeUpgradeNotice();
+    if (upgraded) {
+      setToastBadge('Red Christmas Badge Activated');
+      const timer = setTimeout(() => setToastBadge(null), 4500);
+      return () => {
+        clearTimeout(timer);
+        window.removeEventListener('online', handleOnline);
+        window.removeEventListener('offline', handleOffline);
+      };
+    }
+
     return () => {
       window.removeEventListener('online', handleOnline);
       window.removeEventListener('offline', handleOffline);
@@ -783,7 +801,7 @@ export default function App() {
         <div className="w-full h-1.5 christmas-candy-bar absolute top-0 left-0" aria-hidden="true" />
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="flex items-center space-x-2.5 flex-wrap">
-            <img src="/icon.svg" alt="Dan anty004 Christmas Edition Icon" className="w-7 h-7 object-contain rounded-lg shadow-xs" />
+            <img src={CHRISTMAS_ICON_SVG} alt="Dan anty004 Christmas Edition Icon" className="w-7 h-7 object-contain rounded-lg shadow-xs" />
             <span className="font-extrabold text-sm text-[#991b1b] font-['Outfit',sans-serif]">
               Dan anty<span className="text-[#15803d]">004</span>
             </span>

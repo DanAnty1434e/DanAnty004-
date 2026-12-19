@@ -27,6 +27,7 @@ import {
 } from 'lucide-react';
 import { usePWAInstall } from '../hooks/usePWAInstall';
 import { ChristmasLightGarland, ChristmasCornerHolly } from './ChristmasDecorations';
+import { CHRISTMAS_ICON_SVG, CHRISTMAS_ICON_1080 } from '../utils/christmasBadge';
 
 interface PhonePinBadgeModalProps {
   isOpen: boolean;
@@ -123,7 +124,7 @@ export function PhonePinBadgeModal({ isOpen, onClose }: PhonePinBadgeModalProps)
           <ChristmasCornerHolly className="w-12 h-12 absolute -bottom-2 -right-2 -rotate-90 opacity-75 pointer-events-none" />
           <div className="relative z-10 flex items-center gap-3">
             <div className="w-12 h-12 rounded-2xl bg-[#5c0f0f] border-2 border-amber-300/90 flex items-center justify-center shadow-inner overflow-hidden p-0.5">
-              <img src="/icon.svg" alt="Dan anty004 Christmas Edition Icon" className="w-full h-full object-contain drop-shadow" />
+              <img src={CHRISTMAS_ICON_SVG} alt="Dan anty004 Christmas Edition Icon" className="w-full h-full object-contain drop-shadow" />
             </div>
             <div>
               <div className="flex items-center gap-2 flex-wrap">
@@ -377,7 +378,7 @@ export function PhonePinBadgeModal({ isOpen, onClose }: PhonePinBadgeModalProps)
                       {/* CENTER HERO: Dan anty004 Christmas Edition Icon */}
                       <div className="flex flex-col items-center gap-1.5 transform hover:scale-105 transition cursor-pointer">
                         <div className="relative w-16 h-16 rounded-2xl bg-gradient-to-br from-[#dc2626] to-[#5c0f0f] border-2 border-amber-300 shadow-xl shadow-black/50 flex items-center justify-center p-0.5 overflow-visible">
-                          <img src="/icon.svg" alt="Dan anty004 Christmas Icon" className="w-full h-full object-contain rounded-xl" />
+                          <img src={CHRISTMAS_ICON_SVG} alt="Dan anty004 Christmas Icon" className="w-full h-full object-contain rounded-xl" />
                           
                           {/* Live Dynamic Badge Counter */}
                           {testCount > 0 && (
@@ -422,7 +423,7 @@ export function PhonePinBadgeModal({ isOpen, onClose }: PhonePinBadgeModalProps)
                   </button>
                 ) : (
                   <a
-                    href="/icon-1080x1080.png"
+                    href={CHRISTMAS_ICON_1080}
                     download="dan-anty004-christmas-badge-1080x1080.png"
                     className="w-full py-2.5 px-4 bg-[#991b1b] hover:bg-[#15803d] text-white font-bold rounded-xl flex items-center justify-center gap-2 shadow-lg transition transform active:scale-95"
                   >

@@ -165,6 +165,20 @@ export function getSavedProgress(): UserProgress {
       examAttempts: parsed.examAttempts || DEFAULT_PROGRESS.examAttempts || [],
       dailyCompletionHistory: parsed.dailyCompletionHistory || DEFAULT_PROGRESS.dailyCompletionHistory || [],
     };
+
+    const { newBadges, totalBonusXp } = checkAllEligibleBadges(loaded);
+    if (newBadges.length > 0) {
+      const updatedXp = loaded.xp + totalBonusXp;
+      const synced: UserProgress = {
+        ...loaded,
+        xp: updatedXp,
+        level: Math.floor(updatedXp / 150) + 1,
+        badges: [...new Set([...loaded.badges, ...newBadges])],
+      };
+      saveUserProgress(synced);
+      return synced;
+    }
+
     return loaded;
   } catch (e) {
     console.error('Failed to load user progress:', e);
