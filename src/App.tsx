@@ -479,7 +479,7 @@ export default function App() {
               <Trophy className="w-5 h-5" />
             </div>
             <div>
-              <div className="text-[10px] font-bold uppercase tracking-wider text-amber-300">Badge Unlocked</div>
+              <div className="text-[10px] font-bold uppercase tracking-wider text-amber-300">Christmas Badge Unlocked</div>
               <div className="text-sm font-bold">{toastBadge}</div>
             </div>
             <button

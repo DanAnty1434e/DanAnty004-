@@ -17,6 +17,8 @@ import {
   ShieldCheck,
   Compass,
   Crown,
+  Gift,
+  Snowflake,
 } from 'lucide-react';
 import { UserProgress, SubjectId, UserInterestsProfile } from '../types';
 import { CURRICULUM_DATA } from '../data/curriculum';
@@ -24,6 +26,7 @@ import { ALL_BADGES } from '../data/badges';
 import { AIRecommendationsSection } from './AIRecommendationsSection';
 import { GamificationLeaderboard } from './GamificationLeaderboard';
 import { WeeklyXpChart } from './WeeklyXpChart';
+import { ChristmasHollyIcon } from './ChristmasDecorations';
 
 interface ProgressDashboardProps {
   progress: UserProgress;
@@ -65,12 +68,12 @@ export function ProgressDashboard({
       <div className="p-6 sm:p-8 rounded-3xl bg-white border border-slate-200 shadow-sm space-y-5">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
-            <div className="inline-flex items-center space-x-1.5 px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-bold uppercase tracking-wider mb-2">
-              <UserCheck className="w-3.5 h-3.5 text-indigo-600" />
-              <span>{isEducatorMode ? 'Parent & Educator Progress Analytics' : 'Student Learning Hub'}</span>
+            <div className="inline-flex items-center space-x-1.5 text-red-700 text-xs font-bold uppercase tracking-wider mb-1.5">
+              <ChristmasHollyIcon className="w-4 h-4" />
+              <span>{isEducatorMode ? 'Christmas Edition · Educator Report' : 'Christmas Edition · Student Hub'}</span>
             </div>
-            <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 font-['Outfit',sans-serif]">
-              {isEducatorMode ? 'Comprehensive Student Mastery Report' : 'Your Learning Journey & Milestones'}
+            <h1 className="text-2xl sm:text-3xl font-extrabold text-[#0f3d2e] font-['Outfit',sans-serif]">
+              {isEducatorMode ? 'Comprehensive Student Mastery Report' : 'Your Holiday Learning Journey & Badges'}
             </h1>
             <p className="text-xs sm:text-sm text-slate-500">
               Personalized AI paths, multi-disciplinary competency, and competitive league rankings.
@@ -96,8 +99,8 @@ export function ProgressDashboard({
             onClick={() => setDashboardTab('overview')}
             className={`flex items-center space-x-2 px-4 py-2 rounded-xl text-xs font-bold transition ${
               dashboardTab === 'overview'
-                ? 'bg-slate-900 text-white shadow-xs'
-                : 'bg-slate-50 text-slate-600 hover:bg-slate-100'
+                ? 'bg-[#0f3d2e] text-white shadow-xs'
+                : 'bg-slate-50 text-slate-600 hover:bg-emerald-50 hover:text-[#0f3d2e]'
             }`}
           >
             <TrendingUp className="w-3.5 h-3.5" />
@@ -108,25 +111,24 @@ export function ProgressDashboard({
             onClick={() => setDashboardTab('recommendations')}
             className={`flex items-center space-x-2 px-4 py-2 rounded-xl text-xs font-bold transition ${
               dashboardTab === 'recommendations'
-                ? 'bg-indigo-600 text-white shadow-xs'
-                : 'bg-slate-50 text-slate-600 hover:bg-slate-100'
+                ? 'bg-red-700 text-white shadow-xs'
+                : 'bg-slate-50 text-slate-600 hover:bg-red-50 hover:text-red-800'
             }`}
           >
             <Sparkles className="w-3.5 h-3.5" />
             <span>AI Recommendations</span>
-            <span className="px-1.5 py-0.2 rounded-md bg-indigo-500/30 text-[10px] uppercase font-mono">Gemini</span>
           </button>
 
           <button
             onClick={() => setDashboardTab('leaderboard')}
             className={`flex items-center space-x-2 px-4 py-2 rounded-xl text-xs font-bold transition ${
               dashboardTab === 'leaderboard'
-                ? 'bg-amber-500 text-slate-950 shadow-xs'
-                : 'bg-slate-50 text-slate-600 hover:bg-slate-100'
+                ? 'bg-amber-400 text-slate-950 shadow-xs'
+                : 'bg-slate-50 text-slate-600 hover:bg-amber-50 hover:text-amber-900'
             }`}
           >
             <Crown className="w-3.5 h-3.5" />
-            <span>Leaderboard & League</span>
+            <span>Christmas Badges &amp; League</span>
           </button>
         </div>
 
@@ -164,7 +166,7 @@ export function ProgressDashboard({
           <div className="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-1">
             <div className="flex items-center justify-between text-xs text-slate-600 font-bold uppercase tracking-wider text-[10px]">
               <span>Avg. Quiz Score</span>
-              <Award className="w-4 h-4 text-indigo-600" />
+              <Award className="w-4 h-4 text-red-700" />
             </div>
             <div className="text-2xl font-extrabold text-slate-900 font-['Outfit',sans-serif]">
               {averageScore > 0 ? `${averageScore}%` : 'N/A'}
@@ -178,7 +180,7 @@ export function ProgressDashboard({
           <div className="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-1">
             <div className="flex items-center justify-between text-xs text-slate-600 font-bold uppercase tracking-wider text-[10px]">
               <span>Engaged Time</span>
-              <Clock className="w-4 h-4 text-indigo-600" />
+              <Clock className="w-4 h-4 text-[#0f3d2e]" />
             </div>
             <div className="text-2xl font-extrabold text-slate-900 font-['Outfit',sans-serif]">
               {hoursSpent} hrs
@@ -198,14 +200,14 @@ export function ProgressDashboard({
           className="space-y-8"
         >
           {/* Quick AI Suggestion Preview Strip */}
-          <div className="p-5 rounded-3xl bg-linear-to-r from-indigo-900 to-slate-900 text-white flex flex-col sm:flex-row items-center justify-between gap-4 shadow-sm">
+          <div className="p-5 rounded-3xl bg-gradient-to-r from-[#0f3d2e] via-[#14532d] to-[#7f1d1d] text-white flex flex-col sm:flex-row items-center justify-between gap-4 shadow-sm border border-amber-300/20">
             <div className="flex items-center space-x-3.5">
-              <div className="p-3 rounded-2xl bg-indigo-500/20 border border-indigo-400/30 text-indigo-300">
-                <Sparkles className="w-5 h-5 text-indigo-300" />
+              <div className="p-3 rounded-2xl bg-white/10 border border-amber-300/30 text-amber-300">
+                <Snowflake className="w-5 h-5" />
               </div>
               <div className="space-y-0.5">
-                <span className="text-xs font-bold uppercase tracking-wider text-indigo-300">
-                  AI Recommended Next Step
+                <span className="text-xs font-bold uppercase tracking-wider text-amber-200">
+                  Holiday Recommended Next Step
                 </span>
                 <h3 className="text-sm sm:text-base font-bold text-white">
                   Discover customized learning suggestions tailored to your quiz results
@@ -215,9 +217,9 @@ export function ProgressDashboard({
 
             <button
               onClick={() => setDashboardTab('recommendations')}
-              className="px-4 py-2 bg-indigo-500 hover:bg-indigo-400 text-white text-xs font-bold rounded-xl transition shadow-sm whitespace-nowrap"
+              className="px-4 py-2 bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-extrabold rounded-xl transition shadow-sm whitespace-nowrap"
             >
-              Explore AI Recommendations
+              Explore Recommendations
             </button>
           </div>
 
@@ -235,7 +237,7 @@ export function ProgressDashboard({
                   Breakdown of beginner, intermediate, and advanced curriculum completion.
                 </p>
               </div>
-              <span className="text-xs font-bold text-indigo-600 bg-indigo-50 px-3 py-1 rounded-lg">
+              <span className="text-xs font-bold text-[#0f3d2e] bg-emerald-50 border border-emerald-200 px-3 py-1 rounded-lg">
                 {overallProgressPercent}% Total Mastery
               </span>
             </div>
@@ -251,7 +253,7 @@ export function ProgressDashboard({
                     <div className="flex justify-between items-center text-xs">
                       <button
                         onClick={() => onSelectSubject(subject.id)}
-                        className="font-bold text-slate-900 hover:text-indigo-600 flex items-center gap-1.5 transition-colors"
+                        className="font-bold text-slate-900 hover:text-red-700 flex items-center gap-1.5 transition-colors"
                       >
                         <span>{subject.title}</span>
                         <ChevronRight className="w-3.5 h-3.5 text-slate-400" />
@@ -262,7 +264,7 @@ export function ProgressDashboard({
                     </div>
                     <div className="w-full h-2 bg-slate-200/80 rounded-full overflow-hidden">
                       <div
-                        className="h-full bg-indigo-600 rounded-full transition-all duration-500"
+                        className="h-full bg-gradient-to-r from-[#0f3d2e] via-red-700 to-amber-500 rounded-full transition-all duration-500"
                         style={{ width: `${pct}%` }}
                       />
                     </div>
@@ -273,21 +275,22 @@ export function ProgressDashboard({
           </div>
 
           {/* Badges & Achievements Showcase */}
-          <div className="p-6 sm:p-8 rounded-3xl bg-white border border-slate-200 shadow-sm space-y-6">
-            <div className="flex justify-between items-center">
+          <div className="p-6 sm:p-8 rounded-3xl bg-white border border-emerald-200/80 shadow-sm space-y-6">
+            <div className="flex flex-wrap justify-between items-center gap-2">
               <div>
-                <h2 className="text-lg font-bold text-slate-900 font-['Outfit',sans-serif]">
-                  Earned Badges & Academic Honors
+                <h2 className="text-lg font-bold text-[#0f3d2e] font-['Outfit',sans-serif] flex items-center gap-2">
+                  <ChristmasHollyIcon className="w-5 h-5" />
+                  <span>Christmas Badges &amp; Holiday Honors</span>
                 </h2>
                 <p className="text-xs text-slate-500">
-                  {progress.badges.length} of {ALL_BADGES.length} Badges Acquired
+                  {progress.badges.length} of {ALL_BADGES.length} Christmas Badges Unwrapped
                 </p>
               </div>
               <button
                 onClick={() => setDashboardTab('leaderboard')}
-                className="text-xs font-bold text-indigo-600 hover:underline"
+                className="text-xs font-bold text-red-700 hover:underline"
               >
-                View Full Showcase & Rankings &rarr;
+                View All Christmas Badges &rarr;
               </button>
             </div>
 
@@ -298,23 +301,23 @@ export function ProgressDashboard({
                 return (
                   <div
                     key={badge.id}
-                    className={`p-4 rounded-2xl border transition-colors flex flex-col justify-between space-y-3 ${
+                    className={`p-4 rounded-2xl border-2 transition-colors flex flex-col justify-between space-y-3 ${
                       isUnlocked
-                        ? 'bg-white border-slate-300 shadow-xs'
-                        : 'bg-slate-50/50 border-slate-200 opacity-60'
+                        ? 'bg-white border-amber-300 shadow-xs'
+                        : 'bg-slate-50/70 border-slate-200 opacity-70'
                     }`}
                   >
                     <div className="flex items-start justify-between">
                       <div className={`p-2.5 rounded-xl ${
-                        isUnlocked ? 'bg-indigo-50 text-indigo-600' : 'bg-slate-200 text-slate-400'
+                        isUnlocked ? 'bg-gradient-to-br from-[#0f3d2e] to-red-700 text-amber-300' : 'bg-emerald-50 text-emerald-700/70'
                       }`}>
-                        <Trophy className="w-5 h-5" />
+                        <Gift className="w-5 h-5" />
                       </div>
 
                       <span className={`text-[10px] font-bold px-2 py-0.5 rounded-lg ${
-                        isUnlocked ? 'bg-emerald-50 text-emerald-700 border border-emerald-200/60' : 'bg-slate-100 text-slate-500'
+                        isUnlocked ? 'bg-red-50 text-red-800 border border-red-200' : 'bg-slate-100 text-slate-500'
                       }`}>
-                        {isUnlocked ? 'Unlocked' : 'Locked'}
+                        {isUnlocked ? 'Unwrapped' : 'Wrapped'}
                       </span>
                     </div>
 
@@ -369,7 +372,7 @@ export function ProgressDashboard({
                         {matchedLesson && (
                           <button
                             onClick={() => onSelectLesson(matchedLesson.id)}
-                            className="text-indigo-600 hover:text-indigo-800 font-semibold"
+                            className="text-red-700 hover:text-[#0f3d2e] font-semibold"
                           >
                             Review
                           </button>

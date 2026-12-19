@@ -24,12 +24,18 @@ import {
   Terminal,
   Languages,
   Sliders,
+  TreePine,
+  Snowflake,
+  Gift,
+  Star,
+  Bell,
 } from 'lucide-react';
 import { UserProgress, BadgeCategory, BadgeTier, LeagueTier, Badge } from '../types';
 import { ALL_BADGES } from '../data/badges';
 import { generateLiveLeaderboard } from '../data/leaderboard';
 import { getLeagueForXp, getLevelProgress } from '../utils/storage';
 import { playChimeSound } from '../utils/voiceAssistant';
+import { ChristmasLightGarland, ChristmasHollyIcon } from './ChristmasDecorations';
 
 interface GamificationLeaderboardProps {
   progress: UserProgress;
@@ -54,15 +60,20 @@ const BADGE_ICONS: Record<string, React.ElementType> = {
   Terminal,
   Languages,
   Sliders,
-  Brain: Sparkles,
+  Brain: Star,
+  TreePine,
+  Snowflake,
+  Gift,
+  Star,
+  Bell,
 };
 
 const LEAGUE_INFO: Record<LeagueTier, { minXp: number; nextLeague: string; color: string; bg: string; badge: string }> = {
-  Bronze: { minXp: 0, nextLeague: 'Silver (250 XP)', color: 'text-amber-700', bg: 'bg-amber-100', badge: '🥉 Bronze Division' },
-  Silver: { minXp: 250, nextLeague: 'Gold (600 XP)', color: 'text-slate-700', bg: 'bg-slate-200', badge: '🥈 Silver Division' },
-  Gold: { minXp: 600, nextLeague: 'Diamond (1200 XP)', color: 'text-amber-600', bg: 'bg-amber-100', badge: '🥇 Gold Elite' },
-  Diamond: { minXp: 1200, nextLeague: 'Master (2000 XP)', color: 'text-cyan-700', bg: 'bg-cyan-100', badge: '💎 Diamond Premier' },
-  Master: { minXp: 2000, nextLeague: 'Max League', color: 'text-purple-700', bg: 'bg-purple-100', badge: '👑 Master Champions League' },
+  Bronze: { minXp: 0, nextLeague: 'Frost Silver (250 XP)', color: 'text-amber-800', bg: 'bg-amber-100', badge: '🎄 Holly Bronze' },
+  Silver: { minXp: 250, nextLeague: 'Tinsel Gold (600 XP)', color: 'text-slate-700', bg: 'bg-slate-200', badge: '❄️ Frost Silver' },
+  Gold: { minXp: 600, nextLeague: 'Starlight Diamond (1200 XP)', color: 'text-amber-700', bg: 'bg-amber-100', badge: '⭐ Tinsel Gold' },
+  Diamond: { minXp: 1200, nextLeague: 'North Star Master (2000 XP)', color: 'text-[#0f3d2e]', bg: 'bg-emerald-100', badge: '🎁 Starlight Diamond' },
+  Master: { minXp: 2000, nextLeague: 'Max Christmas League', color: 'text-red-800', bg: 'bg-red-100', badge: '👑 North Star Master' },
 };
 
 export function GamificationLeaderboard({ progress }: GamificationLeaderboardProps) {
@@ -98,50 +109,50 @@ export function GamificationLeaderboard({ progress }: GamificationLeaderboardPro
   return (
     <div className="space-y-8 font-sans">
       {/* Gamification Navigation Tabs */}
-      <div className="flex flex-wrap items-center justify-between gap-4 p-2 rounded-2xl bg-white border border-slate-200 shadow-2xs">
-        <div className="flex space-x-1 sm:space-x-2">
+      <div className="flex flex-wrap items-center justify-between gap-4 p-2 rounded-2xl bg-white border border-emerald-200/80 shadow-2xs">
+        <div className="flex flex-wrap gap-1 sm:gap-2">
           <button
             onClick={() => setActiveTab('leaderboard')}
-            className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center space-x-2 transition ${
+            className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center space-x-2 transition whitespace-nowrap ${
               activeTab === 'leaderboard'
-                ? 'bg-indigo-600 text-white shadow-xs'
-                : 'text-slate-600 hover:bg-slate-100'
+                ? 'bg-[#0f3d2e] text-white shadow-xs'
+                : 'text-slate-600 hover:bg-emerald-50 hover:text-[#0f3d2e]'
             }`}
           >
-            <Trophy className="w-4 h-4" />
-            <span>Leaderboard & Leagues</span>
+            <Trophy className="w-4 h-4 text-amber-400" />
+            <span>Holiday Leaderboard</span>
           </button>
 
           <button
             onClick={() => setActiveTab('badges')}
-            className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center space-x-2 transition ${
+            className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center space-x-2 transition whitespace-nowrap ${
               activeTab === 'badges'
-                ? 'bg-indigo-600 text-white shadow-xs'
-                : 'text-slate-600 hover:bg-slate-100'
+                ? 'bg-red-700 text-white shadow-xs'
+                : 'text-slate-600 hover:bg-red-50 hover:text-red-800'
             }`}
           >
-            <Award className="w-4 h-4" />
-            <span>Badges & Honors ({unlockedCount}/{totalBadgesCount})</span>
+            <Gift className="w-4 h-4" />
+            <span>Christmas Badges ({unlockedCount}/{totalBadgesCount})</span>
           </button>
 
           <button
             onClick={() => setActiveTab('points-guide')}
-            className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center space-x-2 transition ${
+            className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center space-x-2 transition whitespace-nowrap ${
               activeTab === 'points-guide'
-                ? 'bg-indigo-600 text-white shadow-xs'
-                : 'text-slate-600 hover:bg-slate-100'
+                ? 'bg-[#0f3d2e] text-white shadow-xs'
+                : 'text-slate-600 hover:bg-emerald-50 hover:text-[#0f3d2e]'
             }`}
           >
-            <Zap className="w-4 h-4" />
+            <Star className="w-4 h-4 text-amber-400" />
             <span>XP Points Rulebook</span>
           </button>
         </div>
 
         {/* Live League Status Chip */}
-        <div className="px-3 py-1.5 rounded-xl bg-slate-100 border border-slate-200 flex items-center space-x-2 text-xs">
-          <span className="font-bold text-slate-900">{leagueConfig.badge}</span>
-          <span className="text-slate-400">|</span>
-          <span className="font-mono text-indigo-600 font-bold">Rank #{currentUserRank} of {totalParticipants}</span>
+        <div className="px-3 py-1.5 rounded-xl bg-emerald-50 border border-emerald-200 flex items-center space-x-2 text-xs">
+          <span className="font-bold text-[#0f3d2e]">{leagueConfig.badge}</span>
+          <span className="text-emerald-300">|</span>
+          <span className="font-mono text-red-700 font-bold">Rank #{currentUserRank} of {totalParticipants}</span>
         </div>
       </div>
 
@@ -149,18 +160,19 @@ export function GamificationLeaderboard({ progress }: GamificationLeaderboardPro
       {activeTab === 'leaderboard' && (
         <div className="space-y-6">
           {/* League Promotion Header Banner */}
-          <div className="p-6 sm:p-8 rounded-3xl bg-linear-to-r from-slate-900 via-indigo-950 to-slate-900 text-white shadow-sm space-y-4">
-            <div className="flex flex-wrap items-center justify-between gap-4">
+          <div className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-[#0f3d2e] via-[#14532d] to-[#7f1d1d] text-white shadow-md">
+            <ChristmasLightGarland className="pt-0 pb-1 opacity-90" />
+            <div className="p-6 sm:p-8 pt-4 flex flex-wrap items-center justify-between gap-4">
               <div className="space-y-1">
-                <div className="inline-flex items-center space-x-1.5 px-3 py-1 rounded-full bg-white/10 text-indigo-200 text-xs font-bold uppercase tracking-wider">
-                  <Crown className="w-3.5 h-3.5 text-amber-400" />
-                  <span>Weekly Academic Competition</span>
+                <div className="inline-flex items-center space-x-1.5 text-amber-200 text-xs font-bold uppercase tracking-wider">
+                  <ChristmasHollyIcon className="w-4 h-4" />
+                  <span>Christmas Edition · Holiday League</span>
                 </div>
                 <h2 className="text-2xl sm:text-3xl font-extrabold font-['Outfit',sans-serif]">
-                  DanAnty Scholars League
+                  Dan anty004 Christmas Scholars League
                 </h2>
-                <p className="text-xs sm:text-sm text-slate-300">
-                  Earn XP by completing interactive lessons and acing quizzes to climb divisions every week.
+                <p className="text-xs sm:text-sm text-emerald-100">
+                  Earn XP by completing interactive lessons and acing quizzes to unwrap festive badges every week.
                 </p>
               </div>
 
@@ -208,7 +220,7 @@ export function GamificationLeaderboard({ progress }: GamificationLeaderboardPro
                       : isSecond
                       ? 'bg-linear-to-b from-slate-500/10 to-white border-slate-300'
                       : 'bg-linear-to-b from-orange-500/10 to-white border-orange-200'
-                  } ${entry.isCurrentUser ? 'ring-2 ring-indigo-600' : ''}`}
+                  } ${entry.isCurrentUser ? 'ring-2 ring-red-600' : ''}`}
                 >
                   {/* Top Rank Badge */}
                   <div className="absolute top-4 right-4">
@@ -243,7 +255,7 @@ export function GamificationLeaderboard({ progress }: GamificationLeaderboardPro
                       <div className="font-extrabold text-sm text-slate-900 flex items-center justify-center gap-1">
                         <span>{entry.name}</span>
                         {entry.isCurrentUser && (
-                          <span className="text-[10px] bg-indigo-100 text-indigo-800 px-1.5 py-0.5 rounded font-bold">
+                          <span className="text-[10px] bg-red-100 text-red-800 px-1.5 py-0.5 rounded font-bold">
                             You
                           </span>
                         )}
@@ -252,7 +264,7 @@ export function GamificationLeaderboard({ progress }: GamificationLeaderboardPro
                     </div>
 
                     <div className="flex items-center justify-center space-x-3 text-xs pt-1">
-                      <span className="font-extrabold text-indigo-600 font-mono text-sm">
+                      <span className="font-extrabold text-[#0f3d2e] font-mono text-sm">
                         {entry.xp} XP
                       </span>
                       <span className="text-slate-300">|</span>
@@ -284,13 +296,13 @@ export function GamificationLeaderboard({ progress }: GamificationLeaderboardPro
                   <div
                     key={entry.id}
                     className={`py-3.5 px-3 rounded-2xl flex items-center justify-between gap-3 transition-colors ${
-                      isUser ? 'bg-indigo-50/80 border border-indigo-200/80' : 'hover:bg-slate-50'
+                      isUser ? 'bg-red-50/80 border border-red-200/80' : 'hover:bg-emerald-50/40'
                     }`}
                   >
                     <div className="flex items-center space-x-3 sm:space-x-4 min-w-0">
                       <span
                         className={`w-6 text-center font-extrabold font-mono text-xs ${
-                          index < 3 ? 'text-indigo-600' : 'text-slate-400'
+                          index < 3 ? 'text-red-700' : 'text-slate-400'
                         }`}
                       >
                         #{index + 1}
@@ -306,7 +318,7 @@ export function GamificationLeaderboard({ progress }: GamificationLeaderboardPro
                         <div className="font-bold text-xs sm:text-sm text-slate-900 truncate flex items-center gap-1.5">
                           <span>{entry.name}</span>
                           {isUser && (
-                            <span className="text-[10px] bg-indigo-600 text-white px-2 py-0.2 rounded-full font-bold">
+                            <span className="text-[10px] bg-red-700 text-white px-2 py-0.2 rounded-full font-bold">
                               You
                             </span>
                           )}
@@ -325,7 +337,7 @@ export function GamificationLeaderboard({ progress }: GamificationLeaderboardPro
                         Lvl {entry.level}
                       </span>
 
-                      <div className="font-extrabold font-mono text-indigo-700 text-xs sm:text-sm w-20 text-right">
+                      <div className="font-extrabold font-mono text-[#0f3d2e] text-xs sm:text-sm w-20 text-right">
                         {entry.xp} XP
                       </div>
                     </div>
@@ -355,8 +367,8 @@ export function GamificationLeaderboard({ progress }: GamificationLeaderboardPro
                   onClick={() => setBadgeFilter(tab.id as any)}
                   className={`px-3 py-1.5 rounded-xl text-xs font-bold transition ${
                     badgeFilter === tab.id
-                      ? 'bg-slate-900 text-white'
-                      : 'bg-white border border-slate-200 text-slate-600 hover:bg-slate-100'
+                      ? 'bg-[#0f3d2e] text-white'
+                      : 'bg-white border border-emerald-200/80 text-slate-600 hover:bg-emerald-50 hover:text-[#0f3d2e]'
                   }`}
                 >
                   {tab.label}
@@ -365,7 +377,7 @@ export function GamificationLeaderboard({ progress }: GamificationLeaderboardPro
             </div>
 
             <div className="text-xs text-slate-500 font-medium">
-              Click any badge to inspect criteria & point values
+              Click any Christmas badge to inspect criteria &amp; bonus XP
             </div>
           </div>
 
@@ -373,13 +385,13 @@ export function GamificationLeaderboard({ progress }: GamificationLeaderboardPro
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
             {filteredBadges.map((badge) => {
               const isUnlocked = progress.badges.includes(badge.id);
-              const IconComp = BADGE_ICONS[badge.icon] || Award;
+              const IconComp = BADGE_ICONS[badge.icon] || Gift;
 
-              const tierColors: Record<BadgeTier, { border: string; bg: string; text: string }> = {
-                bronze: { border: 'border-amber-600/40', bg: 'bg-amber-50', text: 'text-amber-800' },
-                silver: { border: 'border-slate-400', bg: 'bg-slate-100', text: 'text-slate-800' },
-                gold: { border: 'border-amber-400', bg: 'bg-amber-100', text: 'text-amber-900' },
-                diamond: { border: 'border-cyan-400', bg: 'bg-cyan-100', text: 'text-cyan-900' },
+              const tierColors: Record<BadgeTier, { border: string; bg: string; text: string; iconBg: string }> = {
+                bronze: { border: 'border-red-300/70', bg: 'bg-red-50', text: 'text-red-800', iconBg: 'bg-red-700 text-white' },
+                silver: { border: 'border-emerald-300', bg: 'bg-emerald-50', text: 'text-[#0f3d2e]', iconBg: 'bg-[#0f3d2e] text-amber-200' },
+                gold: { border: 'border-amber-400', bg: 'bg-amber-100', text: 'text-amber-900', iconBg: 'bg-gradient-to-br from-amber-400 to-amber-500 text-slate-950' },
+                diamond: { border: 'border-red-400', bg: 'bg-gradient-to-r from-red-50 to-amber-50', text: 'text-red-900', iconBg: 'bg-gradient-to-br from-[#0f3d2e] to-red-700 text-amber-300' },
               };
 
               const tierStyle = tierColors[badge.tier || 'bronze'];
@@ -389,18 +401,18 @@ export function GamificationLeaderboard({ progress }: GamificationLeaderboardPro
                   key={badge.id}
                   whileHover={{ scale: 1.02 }}
                   onClick={() => handleBadgeClick(badge)}
-                  className={`p-5 rounded-3xl border cursor-pointer transition-all flex flex-col justify-between space-y-4 ${
+                  className={`p-5 rounded-3xl border-2 cursor-pointer transition-all flex flex-col justify-between space-y-4 ${
                     isUnlocked
-                      ? 'bg-white border-slate-300 shadow-2xs hover:shadow-xs'
-                      : 'bg-slate-50/60 border-slate-200 opacity-60 hover:opacity-80'
+                      ? `bg-white ${tierStyle.border} shadow-xs hover:shadow-md`
+                      : 'bg-slate-50/70 border-slate-200 opacity-75 hover:opacity-95'
                   }`}
                 >
                   <div className="flex items-start justify-between">
                     <div
-                      className={`p-3 rounded-2xl ${
+                      className={`p-3 rounded-2xl shadow-xs ${
                         isUnlocked
-                          ? 'bg-indigo-50 text-indigo-600 shadow-xs'
-                          : 'bg-slate-200 text-slate-400'
+                          ? tierStyle.iconBg
+                          : 'bg-emerald-50 border border-emerald-200/70 text-emerald-700/70'
                       }`}
                     >
                       <IconComp className="w-6 h-6" />
@@ -412,7 +424,7 @@ export function GamificationLeaderboard({ progress }: GamificationLeaderboardPro
                       >
                         {badge.tier}
                       </span>
-                      <span className="text-[10px] font-bold font-mono text-emerald-600">
+                      <span className="text-[10px] font-bold font-mono text-emerald-700">
                         +{badge.xpBonus} XP
                       </span>
                     </div>
@@ -459,19 +471,19 @@ export function GamificationLeaderboard({ progress }: GamificationLeaderboardPro
                     ✕
                   </button>
 
-                  <div className="mx-auto w-16 h-16 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center shadow-inner">
-                    {React.createElement(BADGE_ICONS[selectedBadge.icon] || Award, {
+                  <div className="mx-auto w-16 h-16 rounded-2xl bg-gradient-to-br from-[#0f3d2e] to-red-700 text-amber-300 border-2 border-amber-300 flex items-center justify-center shadow-lg">
+                    {React.createElement(BADGE_ICONS[selectedBadge.icon] || Gift, {
                       className: 'w-8 h-8',
                     })}
                   </div>
 
                   <div className="space-y-2">
-                    <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-bold uppercase tracking-wider">
-                      <span>{selectedBadge.tier} Tier</span>
+                    <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-50 text-red-800 border border-red-200 text-xs font-bold uppercase tracking-wider">
+                      <span>{selectedBadge.tier} Christmas Badge</span>
                       <span>•</span>
-                      <span className="text-emerald-700">+{selectedBadge.xpBonus} XP Bonus</span>
+                      <span className="text-[#0f3d2e]">+{selectedBadge.xpBonus} XP</span>
                     </div>
-                    <h3 className="text-xl font-extrabold text-slate-900 font-['Outfit',sans-serif]">
+                    <h3 className="text-xl font-extrabold text-[#0f3d2e] font-['Outfit',sans-serif]">
                       {selectedBadge.title}
                     </h3>
                     <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
@@ -479,19 +491,19 @@ export function GamificationLeaderboard({ progress }: GamificationLeaderboardPro
                     </p>
                   </div>
 
-                  <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200 text-left space-y-1.5">
-                    <div className="text-[10px] font-bold uppercase tracking-wider text-slate-500">
+                  <div className="p-4 rounded-2xl bg-emerald-50/60 border border-emerald-200 text-left space-y-1.5">
+                    <div className="text-[10px] font-bold uppercase tracking-wider text-[#0f3d2e]">
                       Achievement Requirement
                     </div>
                     <div className="text-xs font-bold text-slate-900 flex items-center gap-2">
-                      <CheckCircle2 className="w-4 h-4 text-indigo-600" />
+                      <CheckCircle2 className="w-4 h-4 text-red-700" />
                       <span>{selectedBadge.requirement}</span>
                     </div>
                   </div>
 
                   <button
                     onClick={() => setSelectedBadge(null)}
-                    className="w-full py-3 bg-slate-900 hover:bg-slate-800 text-white rounded-xl text-xs font-bold transition shadow"
+                    className="w-full py-3 bg-[#0f3d2e] hover:bg-red-700 text-white rounded-xl text-xs font-bold transition shadow"
                   >
                     Got It!
                   </button>
@@ -517,7 +529,7 @@ export function GamificationLeaderboard({ progress }: GamificationLeaderboardPro
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {/* Rule 1: Lessons */}
             <div className="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
-              <div className="flex items-center space-x-2 text-indigo-600 font-bold text-xs">
+              <div className="flex items-center space-x-2 text-[#0f3d2e] font-bold text-xs">
                 <BookOpen className="w-4 h-4" />
                 <span>Lesson Completion</span>
               </div>
@@ -587,7 +599,7 @@ export function GamificationLeaderboard({ progress }: GamificationLeaderboardPro
 
             {/* Rule 6: AI Inquiries */}
             <div className="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
-              <div className="flex items-center space-x-2 text-purple-600 font-bold text-xs">
+              <div className="flex items-center space-x-2 text-red-700 font-bold text-xs">
                 <Sparkles className="w-4 h-4" />
                 <span>AI Tutor Consultations</span>
               </div>

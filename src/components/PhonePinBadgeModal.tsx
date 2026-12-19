@@ -141,46 +141,46 @@ export function PhonePinBadgeModal({ isOpen, onClose }: PhonePinBadgeModalProps)
         </div>
 
         {/* Tab Navigation */}
-        <div className="flex border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/60 px-4 pt-2 overflow-x-auto no-scrollbar gap-1">
+        <div className="flex border-b border-emerald-200/80 dark:border-slate-800 bg-emerald-50/40 dark:bg-slate-900/60 px-4 pt-2 overflow-x-auto no-scrollbar gap-1">
           <button
             onClick={() => setActiveTab('webapp')}
             className={`pb-2.5 px-3 text-xs font-bold border-b-2 whitespace-nowrap transition flex items-center gap-1.5 ${
               activeTab === 'webapp'
-                ? 'border-emerald-600 text-emerald-700 dark:text-emerald-400'
-                : 'border-transparent text-slate-500 hover:text-slate-800 dark:text-slate-400'
+                ? 'border-red-700 text-[#0f3d2e] dark:text-amber-300'
+                : 'border-transparent text-slate-500 hover:text-[#0f3d2e] dark:text-slate-400'
             }`}
           >
-            <Globe className="w-4 h-4 text-emerald-600" />
-            🌐 Web App Mode
+            <Globe className="w-4 h-4 text-red-700" />
+            Web App Mode
           </button>
           <button
             onClick={() => setActiveTab('preview')}
             className={`pb-2.5 px-3 text-xs font-bold border-b-2 whitespace-nowrap transition flex items-center gap-1.5 ${
               activeTab === 'preview'
-                ? 'border-emerald-600 text-emerald-700 dark:text-emerald-400'
-                : 'border-transparent text-slate-500 hover:text-slate-800 dark:text-slate-400'
+                ? 'border-red-700 text-[#0f3d2e] dark:text-amber-300'
+                : 'border-transparent text-slate-500 hover:text-[#0f3d2e] dark:text-slate-400'
             }`}
           >
             <Smartphone className="w-4 h-4" />
-            📱 Phone Pin & Badge
+            Christmas Badge &amp; Pin
           </button>
           <button
             onClick={() => setActiveTab('instructions')}
             className={`pb-2.5 px-3 text-xs font-bold border-b-2 whitespace-nowrap transition flex items-center gap-1.5 ${
               activeTab === 'instructions'
-                ? 'border-emerald-600 text-emerald-700 dark:text-emerald-400'
-                : 'border-transparent text-slate-500 hover:text-slate-800 dark:text-slate-400'
+                ? 'border-red-700 text-[#0f3d2e] dark:text-amber-300'
+                : 'border-transparent text-slate-500 hover:text-[#0f3d2e] dark:text-slate-400'
             }`}
           >
             <Download className="w-4 h-4" />
-            Install Instructions
+            Install Guide
           </button>
           <button
             onClick={() => setActiveTab('badging')}
             className={`pb-2.5 px-3 text-xs font-bold border-b-2 whitespace-nowrap transition flex items-center gap-1.5 ${
               activeTab === 'badging'
-                ? 'border-emerald-600 text-emerald-700 dark:text-emerald-400'
-                : 'border-transparent text-slate-500 hover:text-slate-800 dark:text-slate-400'
+                ? 'border-red-700 text-[#0f3d2e] dark:text-amber-300'
+                : 'border-transparent text-slate-500 hover:text-[#0f3d2e] dark:text-slate-400'
             }`}
           >
             <Bell className="w-4 h-4" />
@@ -247,7 +247,7 @@ export function PhonePinBadgeModal({ isOpen, onClose }: PhonePinBadgeModalProps)
                   className="p-3.5 rounded-2xl border border-slate-200 dark:border-slate-800 hover:border-emerald-500 bg-white dark:bg-slate-800/70 text-left transition flex items-center justify-between group shadow-xs"
                 >
                   <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-xl bg-indigo-50 dark:bg-indigo-950/50 border border-indigo-200 dark:border-indigo-800 flex items-center justify-center text-indigo-700 dark:text-indigo-400 group-hover:scale-105 transition">
+                    <div className="w-10 h-10 rounded-xl bg-red-50 dark:bg-red-950/50 border border-red-200 dark:border-red-800 flex items-center justify-center text-red-700 dark:text-red-400 group-hover:scale-105 transition">
                       {copiedLink ? <Check className="w-5 h-5 text-emerald-600" /> : <Share2 className="w-5 h-5" />}
                     </div>
                     <div>
@@ -347,8 +347,8 @@ export function PhonePinBadgeModal({ isOpen, onClose }: PhonePinBadgeModalProps)
                   </div>
                 </div>
 
-                {/* Wallpaper simulation */}
-                <div className="relative rounded-2xl bg-gradient-to-b from-slate-900 via-emerald-950 to-slate-900 p-4 border border-slate-800 min-h-[260px] flex flex-col justify-between">
+                {/* Festive Christmas Wallpaper simulation */}
+                <div className="relative rounded-2xl bg-gradient-to-b from-[#07251b] via-[#0f3d2e] to-[#450a0a] p-4 border border-amber-300/25 min-h-[260px] flex flex-col justify-between">
                   {/* Top phone clock & signals */}
                   <div className="flex justify-between items-center text-[11px] text-slate-300 font-medium px-1">
                     <span>9:41</span>
@@ -388,10 +388,10 @@ export function PhonePinBadgeModal({ isOpen, onClose }: PhonePinBadgeModalProps)
 
                       {/* Neighbor icon 2 */}
                       <div className="flex flex-col items-center gap-1 opacity-40">
-                        <div className="w-13 h-13 rounded-2xl bg-purple-600 flex items-center justify-center text-white text-xs font-bold shadow">
-                          ⏰
+                        <div className="w-13 h-13 rounded-2xl bg-amber-600 flex items-center justify-center text-white text-xs font-bold shadow">
+                          🎄
                         </div>
-                        <span className="text-[10px] text-slate-300">Alarms</span>
+                        <span className="text-[10px] text-amber-100">Holiday</span>
                       </div>
                     </div>
                   </div>
@@ -410,26 +410,27 @@ export function PhonePinBadgeModal({ isOpen, onClose }: PhonePinBadgeModalProps)
                 {isInstallable ? (
                   <button
                     onClick={handleInstallClick}
-                    className="w-full py-2.5 px-4 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl flex items-center justify-center gap-2 shadow-lg shadow-emerald-600/30 transition transform active:scale-95"
+                    className="w-full py-2.5 px-4 bg-[#0f3d2e] hover:bg-red-700 text-white font-bold rounded-xl flex items-center justify-center gap-2 shadow-lg transition transform active:scale-95"
                   >
-                    <Download className="w-4 h-4" />
-                    Install & Pin to Phone Now
+                    <Download className="w-4 h-4 text-amber-300" />
+                    Install Christmas App
                   </button>
                 ) : (
-                  <button
-                    onClick={() => setActiveTab('instructions')}
-                    className="w-full py-2.5 px-4 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl flex items-center justify-center gap-2 shadow-lg shadow-emerald-600/30 transition transform active:scale-95"
+                  <a
+                    href="/icon-1080x1080.png"
+                    download="dan-anty004-christmas-badge-1080x1080.png"
+                    className="w-full py-2.5 px-4 bg-[#0f3d2e] hover:bg-red-700 text-white font-bold rounded-xl flex items-center justify-center gap-2 shadow-lg transition transform active:scale-95"
                   >
-                    <BookmarkPlus className="w-4 h-4" />
-                    View Phone Pin Steps
-                  </button>
+                    <Download className="w-4 h-4 text-amber-300" />
+                    Download 1080px Christmas Badge
+                  </a>
                 )}
 
                 <button
                   onClick={() => setActiveTab('badging')}
-                  className="w-full py-2.5 px-4 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 font-semibold rounded-xl flex items-center justify-center gap-2 transition"
+                  className="w-full py-2.5 px-4 bg-red-50 dark:bg-slate-800 hover:bg-red-100 dark:hover:bg-slate-700 text-red-900 dark:text-slate-200 border border-red-200 dark:border-slate-700 font-semibold rounded-xl flex items-center justify-center gap-2 transition"
                 >
-                  <Bell className="w-4 h-4 text-amber-500" />
+                  <Bell className="w-4 h-4 text-red-700" />
                   Test Live App Badge ({testCount})
                 </button>
               </div>

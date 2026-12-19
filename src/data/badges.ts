@@ -1,12 +1,12 @@
 import { Badge } from '../types';
 
 export const ALL_BADGES: Badge[] = [
-  // Subject Mastery Badges
+  // Subject Mastery — Christmas Edition Badges
   {
     id: 'math-wizard',
-    title: 'Math Wizard',
-    description: 'Mastered foundational and intermediate mathematical concepts.',
-    icon: 'Calculator',
+    title: 'Gingerbread Math Wizard',
+    description: 'Mastered foundational and intermediate mathematical concepts in the Holiday Workshop.',
+    icon: 'TreePine',
     category: 'subject-mastery',
     tier: 'silver',
     requirement: 'Complete 2 Math lessons',
@@ -14,9 +14,9 @@ export const ALL_BADGES: Badge[] = [
   },
   {
     id: 'math-genius',
-    title: 'Calculus & Logic Grandmaster',
-    description: 'Achieved perfection on advanced mathematical and analytical modules.',
-    icon: 'Brain',
+    title: 'North Star Calculus Master',
+    description: 'Shone bright with perfection on advanced mathematical and analytical modules.',
+    icon: 'Star',
     category: 'subject-mastery',
     tier: 'gold',
     requirement: 'Score 100% on Advanced Calculus or Algebra',
@@ -24,9 +24,9 @@ export const ALL_BADGES: Badge[] = [
   },
   {
     id: 'science-pioneer',
-    title: 'Science Pioneer',
-    description: 'Discovered the laws of physics, chemistry, and biological systems.',
-    icon: 'FlaskConical',
+    title: 'Snowflake Lab Pioneer',
+    description: 'Discovered the laws of physics, chemistry, and winter wonder science systems.',
+    icon: 'Snowflake',
     category: 'subject-mastery',
     tier: 'silver',
     requirement: 'Complete 2 Science lessons',
@@ -34,9 +34,9 @@ export const ALL_BADGES: Badge[] = [
   },
   {
     id: 'quantum-mind',
-    title: 'Quantum Explorer',
-    description: 'Simulated atomic models and mastered thermodynamics in Science labs.',
-    icon: 'Atom',
+    title: 'Aurora Quantum Explorer',
+    description: 'Simulated atomic models and mastered thermodynamics beneath the winter lights.',
+    icon: 'Sparkles',
     category: 'subject-mastery',
     tier: 'diamond',
     requirement: 'Complete all Science tracks + Widget sim',
@@ -44,8 +44,8 @@ export const ALL_BADGES: Badge[] = [
   },
   {
     id: 'code-architect',
-    title: 'Code Architect',
-    description: 'Executed algorithms, loops, and data structures in Computer Studies.',
+    title: 'Elf Code Architect',
+    description: 'Built algorithms, loops, and data structures in the Christmas coding workshop.',
     icon: 'Code2',
     category: 'subject-mastery',
     tier: 'silver',
@@ -54,8 +54,8 @@ export const ALL_BADGES: Badge[] = [
   },
   {
     id: 'algorithm-master',
-    title: 'Cyber Specialist',
-    description: 'Engineered web applications and simulated recursive sorting algorithms.',
+    title: 'Toyshop Cyber Specialist',
+    description: 'Engineered web applications and recursive sorting algorithms for the North Pole.',
     icon: 'Terminal',
     category: 'subject-mastery',
     tier: 'gold',
@@ -64,8 +64,8 @@ export const ALL_BADGES: Badge[] = [
   },
   {
     id: 'polyglot',
-    title: 'World Explorer',
-    description: 'Explored multi-language communication, greetings, and pronunciation.',
+    title: 'Sleigh World Explorer',
+    description: 'Explored multi-language greetings and festive pronunciation around the globe.',
     icon: 'Globe2',
     category: 'subject-mastery',
     tier: 'silver',
@@ -74,7 +74,7 @@ export const ALL_BADGES: Badge[] = [
   },
   {
     id: 'global-polyglot',
-    title: 'Diplomatic Polyglot',
+    title: 'Holiday Global Polyglot',
     description: 'Mastered multilingual grammar and phonetics across Spanish, French & German.',
     icon: 'Languages',
     category: 'subject-mastery',
@@ -84,8 +84,8 @@ export const ALL_BADGES: Badge[] = [
   },
   {
     id: 'grammar-laureate',
-    title: 'Grammar Laureate',
-    description: 'Deconstructed complex sentences, active voice, and literary rhetoric.',
+    title: 'Carol & Grammar Laureate',
+    description: 'Crafted clear sentences, active voice, and classic holiday rhetoric.',
     icon: 'BookOpen',
     category: 'subject-mastery',
     tier: 'silver',
@@ -93,12 +93,12 @@ export const ALL_BADGES: Badge[] = [
     xpBonus: 75,
   },
 
-  // Performance & Accuracy Badges
+  // Performance & Accuracy — Christmas Edition Badges
   {
     id: 'first-step',
-    title: 'First Milestone',
-    description: 'Completed your first interactive lesson on DanAnty004.',
-    icon: 'Sparkles',
+    title: 'First Christmas Gift',
+    description: 'Unwrapped your very first interactive lesson on Dan anty004 Christmas Edition.',
+    icon: 'Gift',
     category: 'special-milestones',
     tier: 'bronze',
     requirement: 'Complete 1 lesson',
@@ -106,9 +106,9 @@ export const ALL_BADGES: Badge[] = [
   },
   {
     id: 'quiz-ace',
-    title: 'Quiz Ace',
-    description: 'Scored a perfect 100% on any academic subject quiz.',
-    icon: 'Award',
+    title: 'Jingle Quiz Ace',
+    description: 'Rang the victory bell with a perfect 100% score on any academic quiz.',
+    icon: 'Bell',
     category: 'quiz-performance',
     tier: 'silver',
     requirement: 'Score 100% on any quiz',
@@ -116,9 +116,9 @@ export const ALL_BADGES: Badge[] = [
   },
   {
     id: 'perfectionist',
-    title: 'Academic Perfectionist',
-    description: 'Achieved flawless 100% scores across 3 separate subject quizzes.',
-    icon: 'Medal',
+    title: 'Golden Ornament Champion',
+    description: 'Hung three spotless 100% ornaments across separate subject quizzes.',
+    icon: 'Award',
     category: 'quiz-performance',
     tier: 'gold',
     requirement: 'Score 100% on 3 different quizzes',
@@ -126,8 +126,8 @@ export const ALL_BADGES: Badge[] = [
   },
   {
     id: 'speed-scholar',
-    title: 'Rapid Solver',
-    description: 'Completed a quiz assessment with high accuracy in record time.',
+    title: 'Reindeer Rapid Solver',
+    description: 'Flew through a quiz assessment with high accuracy in record holiday speed.',
     icon: 'Zap',
     category: 'quiz-performance',
     tier: 'silver',
@@ -135,12 +135,12 @@ export const ALL_BADGES: Badge[] = [
     xpBonus: 60,
   },
 
-  // Streak & Dedication Badges
+  // Streak & Dedication — Christmas Edition Badges
   {
     id: 'streak-champion',
-    title: 'Streak Champion',
-    description: 'Maintained an unbroken 3-day active learning habit.',
-    icon: 'Flame',
+    title: 'Evergreen Streak Keeper',
+    description: 'Kept your Christmas learning spirit shining for 3 consecutive days.',
+    icon: 'TreePine',
     category: 'streak-dedication',
     tier: 'silver',
     requirement: 'Maintain a 3-day streak',
@@ -148,8 +148,8 @@ export const ALL_BADGES: Badge[] = [
   },
   {
     id: 'streak-titan',
-    title: 'Habit Titan',
-    description: 'Achieved an extraordinary 7-day continuous daily streak.',
+    title: 'Twelve Days Habit Titan',
+    description: 'Achieved an extraordinary 7-day continuous festive study streak.',
     icon: 'Crown',
     category: 'streak-dedication',
     tier: 'diamond',
@@ -157,12 +157,12 @@ export const ALL_BADGES: Badge[] = [
     xpBonus: 200,
   },
 
-  // Special Milestones & AI Pioneer
+  // Special Milestones — Christmas Edition Badges
   {
     id: 'ai-scholar',
-    title: 'Inquisitive Scholar',
-    description: 'Consulted the DanAnty AI Tutor for deep pedagogical breakdowns.',
-    icon: 'Bot',
+    title: 'Lantern Inquisitive Scholar',
+    description: 'Lit the way by consulting the Dan anty004 AI Tutor for deeper clarity.',
+    icon: 'Sparkles',
     category: 'special-milestones',
     tier: 'bronze',
     requirement: 'Ask the AI Tutor 3 questions',
@@ -170,8 +170,8 @@ export const ALL_BADGES: Badge[] = [
   },
   {
     id: 'curriculum-virtuoso',
-    title: 'Renaissance Scholar',
-    description: 'Completed at least one lesson across all 5 core subjects.',
+    title: 'Grand Christmas Scholar',
+    description: 'Completed at least one lesson across all 5 core academy subjects.',
     icon: 'Trophy',
     category: 'special-milestones',
     tier: 'gold',
@@ -180,13 +180,12 @@ export const ALL_BADGES: Badge[] = [
   },
   {
     id: 'lab-scientist',
-    title: 'Interactive Lab Master',
-    description: 'Experimented with live code playgrounds, math graphers, and simulation widgets.',
-    icon: 'Sliders',
+    title: 'Frost Workshop Master',
+    description: 'Experimented with live code playgrounds, math graphers, and lab widgets.',
+    icon: 'Snowflake',
     category: 'special-milestones',
     tier: 'bronze',
     requirement: 'Interact with 3 interactive lab widgets',
     xpBonus: 50,
   },
 ];
-

@@ -299,19 +299,19 @@ Format your response as a strict JSON object with this exact structure:
     <div className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 bg-slate-950/80 backdrop-blur-sm animate-in fade-in duration-200">
       <div className="bg-white w-full max-w-6xl rounded-3xl border border-slate-200 shadow-2xl overflow-hidden flex flex-col max-h-[94vh]">
         {/* Header */}
-        <div className="bg-gradient-to-r from-slate-950 via-indigo-950 to-slate-900 text-white p-4 sm:p-6 relative border-b border-indigo-900/50 shrink-0">
+        <div className="bg-gradient-to-r from-[#0f3d2e] via-[#14532d] to-[#7f1d1d] text-white p-4 sm:p-6 relative border-b border-amber-300/30 shrink-0">
           <div className="flex items-center justify-between">
             <div className="flex items-center space-x-3">
-              <div className="w-12 h-12 rounded-2xl bg-indigo-500/20 backdrop-blur-xs flex items-center justify-center text-indigo-400 border border-indigo-400/30 shadow-inner">
+              <div className="w-12 h-12 rounded-2xl bg-[#07251b]/70 backdrop-blur-xs flex items-center justify-center text-amber-300 border border-amber-300/40 shadow-inner">
                 <GraduationCap className="w-6 h-6" />
               </div>
               <div>
                 <div className="flex items-center space-x-2">
-                  <span className="px-2.5 py-0.5 rounded-md bg-indigo-500/30 text-indigo-300 text-[10px] font-extrabold uppercase tracking-wider border border-indigo-400/20">
-                    Official Exam & Test Center
+                  <span className="px-2.5 py-0.5 rounded-md bg-red-800/70 text-amber-200 text-[10px] font-extrabold uppercase tracking-wider border border-amber-300/30">
+                    Christmas Edition · Exam Center
                   </span>
-                  <span className="px-2 py-0.5 rounded-md bg-emerald-500/20 text-emerald-300 text-[10px] font-bold">
-                    Primary to SS3 & Global
+                  <span className="px-2 py-0.5 rounded-md bg-emerald-500/20 text-emerald-100 text-[10px] font-bold">
+                    Primary to SS3 &amp; Global
                   </span>
                 </div>
                 <h2 className="text-lg sm:text-2xl font-black font-['Outfit',sans-serif] tracking-tight mt-0.5 text-white">
@@ -367,7 +367,7 @@ Format your response as a strict JSON object with this exact structure:
             /* Catalog & Exam Selector View */
             <div className="space-y-6 max-w-5xl mx-auto">
               {/* Banner & AI Generator Prompt */}
-              <div className="bg-gradient-to-br from-indigo-900 via-indigo-800 to-teal-800 text-white rounded-3xl p-6 shadow-xl relative overflow-hidden">
+              <div className="bg-gradient-to-br from-[#0f3d2e] via-[#14532d] to-[#7f1d1d] text-white rounded-3xl p-6 shadow-xl relative overflow-hidden">
                 <div className="absolute right-0 bottom-0 translate-x-10 translate-y-10 w-64 h-64 bg-white/5 rounded-full blur-2xl pointer-events-none" />
                 <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
                   <div className="space-y-2 max-w-xl">
@@ -700,7 +700,7 @@ Format your response as a strict JSON object with this exact structure:
 
               {/* Scorecard Modal Banner when submitted */}
               {isSubmitted && (
-                <div className="bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 text-white p-6 rounded-3xl shadow-xl border border-indigo-500/30">
+                <div className="bg-gradient-to-r from-[#0f3d2e] via-[#14532d] to-[#7f1d1d] text-white p-6 rounded-3xl shadow-xl border border-amber-300/30">
                   <div className="flex flex-col sm:flex-row items-center justify-between gap-6">
                     <div className="space-y-1 text-center sm:text-left">
                       <span className="text-xs font-bold text-amber-400 uppercase tracking-wider flex items-center justify-center sm:justify-start gap-1">

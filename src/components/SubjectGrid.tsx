@@ -335,24 +335,24 @@ export function SubjectGrid({
         {/* Exam Prep Banner */}
         <div
           onClick={onOpenExamPrep}
-          className="cursor-pointer bg-white p-5 rounded-3xl border-2 border-indigo-100 hover:border-indigo-500 shadow-2xs hover:shadow-md transition flex items-center justify-between group"
+          className="cursor-pointer bg-white p-5 rounded-3xl border-2 border-red-100 hover:border-red-600 shadow-2xs hover:shadow-md transition flex items-center justify-between group"
         >
           <div className="flex items-center space-x-3.5">
-            <div className="w-12 h-12 rounded-2xl bg-indigo-50 border border-indigo-200 flex items-center justify-center text-indigo-600 group-hover:scale-110 transition-transform">
+            <div className="w-12 h-12 rounded-2xl bg-red-50 border border-red-200 flex items-center justify-center text-red-700 group-hover:scale-110 transition-transform">
               <GraduationCap className="w-6 h-6" />
             </div>
             <div>
-              <div className="text-xs font-bold text-indigo-700 uppercase tracking-wider flex items-center gap-1.5">
+              <div className="text-xs font-bold text-red-700 uppercase tracking-wider flex items-center gap-1.5">
                 <span>Exam Prep</span>
-                <span className="px-1.5 py-0.2 bg-indigo-100 text-indigo-900 rounded-md text-[10px] font-black">
+                <span className="px-1.5 py-0.2 bg-red-100 text-red-900 rounded-md text-[10px] font-black">
                   WAEC/JAMB
                 </span>
               </div>
               <h4 className="text-sm font-bold text-slate-900 mt-0.5">Study for Exams</h4>
-              <p className="text-xs text-slate-500">CBT simulation & test grading.</p>
+              <p className="text-xs text-slate-500">CBT simulation &amp; test grading.</p>
             </div>
           </div>
-          <ArrowRight className="w-5 h-5 text-slate-400 group-hover:text-indigo-600 group-hover:translate-x-1 transition-all" />
+          <ArrowRight className="w-5 h-5 text-slate-400 group-hover:text-red-700 group-hover:translate-x-1 transition-all" />
         </div>
 
         {/* Study Alarms Banner */}

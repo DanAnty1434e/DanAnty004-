@@ -134,8 +134,8 @@ export function WelcomeAboutModal({
 
               {/* 4 Pillars of the Web */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <div className="p-3.5 rounded-2xl bg-indigo-50/70 border border-indigo-200/80 space-y-1.5">
-                  <div className="flex items-center space-x-2 text-indigo-700 font-bold text-xs">
+                <div className="p-3.5 rounded-2xl bg-red-50/70 border border-red-200/80 space-y-1.5">
+                  <div className="flex items-center space-x-2 text-red-800 font-bold text-xs">
                     <Coins className="w-4 h-4 text-amber-500" />
                     <span>Study & Earn 20 Coins</span>
                   </div>
@@ -176,7 +176,7 @@ export function WelcomeAboutModal({
               </div>
 
               {/* Creator Card Preview */}
-              <div className="bg-gradient-to-r from-slate-900 to-indigo-950 text-white p-4 rounded-2xl flex items-center justify-between">
+              <div className="bg-gradient-to-r from-[#0f3d2e] to-[#7f1d1d] text-white p-4 rounded-2xl flex items-center justify-between">
                 <div className="flex items-center space-x-3">
                   <div className="w-11 h-11 rounded-xl bg-amber-400 text-slate-950 font-black flex items-center justify-center text-lg shadow-md">
                     AK
@@ -204,37 +204,37 @@ export function WelcomeAboutModal({
           {/* TAB 2: CREATOR & INVENTOR SPOTLIGHT */}
           {activeTab === 'creator' && (
             <div className="space-y-4 animate-in fade-in duration-200">
-              <div className="bg-gradient-to-br from-indigo-50 via-white to-amber-50/40 p-5 rounded-3xl border border-indigo-100 space-y-4">
+              <div className="bg-gradient-to-br from-emerald-50 via-white to-red-50/50 p-5 rounded-3xl border border-emerald-200 space-y-4">
                 <div className="flex items-center space-x-4">
-                  <div className="w-16 h-16 rounded-2xl bg-indigo-600 text-white flex items-center justify-center text-2xl font-black shadow-lg border-2 border-amber-400">
+                  <div className="w-16 h-16 rounded-2xl bg-[#0f3d2e] text-white flex items-center justify-center text-2xl font-black shadow-lg border-2 border-amber-400">
                     AK
                   </div>
 
                   <div>
                     <span className="px-2.5 py-0.5 bg-amber-100 text-amber-900 text-[10px] font-black uppercase tracking-wider rounded-md">
-                      Inventor & Lead Architect
+                      Inventor &amp; Lead Architect
                     </span>
                     <h3 className="text-lg sm:text-xl font-black text-slate-900 font-['Outfit',sans-serif] mt-0.5">
                       Aliyu Kamal Hamid
                     </h3>
                     <p className="text-xs text-slate-500">
-                      Creator & Founder of DanAnty004 Academy
+                      Creator &amp; Founder of Dan anty004 Academy
                     </p>
                   </div>
                 </div>
 
-                <div className="space-y-2 text-xs sm:text-sm text-slate-700 leading-relaxed border-t border-indigo-100 pt-3">
+                <div className="space-y-2 text-xs sm:text-sm text-slate-700 leading-relaxed border-t border-emerald-100 pt-3">
                   <p>
                     <strong>Aliyu Kamal Hamid</strong> is the inventor and developer of this web learning platform. He created DanAnty004 Academy with the mission of democratizing high-quality, modern education across science, mathematics, coding, and languages.
                   </p>
                   <p>
-                    Aliyu engineered the platform to combine <strong>gamified rewards (Coins & Arcade)</strong>, <strong>instant symbolic mathematical solvers with verified method breakdowns</strong>, and <strong>low-data AI tutoring</strong> so every student can excel regardless of device or network speed.
+                    Aliyu engineered the platform to combine <strong>gamified rewards (Coins &amp; Arcade)</strong>, <strong>instant symbolic mathematical solvers with verified method breakdowns</strong>, and <strong>low-data AI tutoring</strong> so every student can excel regardless of device or network speed.
                   </p>
                 </div>
 
                 <div className="grid grid-cols-3 gap-2 pt-1 text-center">
                   <div className="bg-white p-2.5 rounded-xl border border-slate-200 shadow-2xs">
-                    <div className="text-xs font-extrabold text-indigo-600">5 Tracks</div>
+                    <div className="text-xs font-extrabold text-[#0f3d2e]">5 Tracks</div>
                     <div className="text-[10px] text-slate-500">Curricula</div>
                   </div>
                   <div className="bg-white p-2.5 rounded-xl border border-slate-200 shadow-2xs">
@@ -271,8 +271,8 @@ export function WelcomeAboutModal({
                       onClick={() => setSelectedClass(c.id)}
                       className={`p-3.5 rounded-2xl border-2 cursor-pointer transition-all flex items-start space-x-3 ${
                         isSelected
-                          ? 'border-indigo-600 bg-indigo-50/60 shadow-xs'
-                          : 'border-slate-200 hover:border-indigo-300 hover:bg-slate-50'
+                          ? 'border-[#0f3d2e] bg-emerald-50/70 shadow-xs'
+                          : 'border-slate-200 hover:border-red-300 hover:bg-red-50/30'
                       }`}
                     >
                       <span className="text-2xl p-1 bg-white rounded-xl border border-slate-200/80 shadow-2xs">
@@ -281,17 +281,17 @@ export function WelcomeAboutModal({
 
                       <div className="flex-1 min-w-0">
                         <div className="flex items-center justify-between">
-                          <h4 className={`text-xs sm:text-sm font-bold ${isSelected ? 'text-indigo-950' : 'text-slate-900'}`}>
+                          <h4 className={`text-xs sm:text-sm font-bold ${isSelected ? 'text-[#0f3d2e]' : 'text-slate-900'}`}>
                             {c.name}
                           </h4>
                           {isSelected && (
-                            <span className="px-2 py-0.5 bg-indigo-600 text-white text-[10px] font-extrabold rounded-md flex items-center gap-1">
+                            <span className="px-2 py-0.5 bg-red-700 text-white text-[10px] font-extrabold rounded-md flex items-center gap-1">
                               <Check className="w-3 h-3" />
                               Selected
                             </span>
                           )}
                         </div>
-                        <div className="text-[11px] font-semibold text-indigo-600">
+                        <div className="text-[11px] font-semibold text-red-700">
                           {c.gradeRange}
                         </div>
                         <p className="text-[11px] text-slate-500 mt-0.5">
@@ -310,7 +310,7 @@ export function WelcomeAboutModal({
         <div className="p-4 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center space-x-2 text-xs text-slate-600">
             <span>Selected Class:</span>
-            <span className="font-bold text-indigo-700 bg-indigo-50 px-2.5 py-1 rounded-lg border border-indigo-200">
+            <span className="font-bold text-[#0f3d2e] bg-emerald-50 px-2.5 py-1 rounded-lg border border-emerald-200">
               {CLASS_LEVELS.find((c) => c.id === selectedClass)?.shortName || 'SSS (Grades 10-12)'}
             </span>
           </div>
@@ -328,7 +328,7 @@ export function WelcomeAboutModal({
             <button
               id="welcome-get-started-btn"
               onClick={handleSaveAndContinue}
-              className="px-6 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white font-black rounded-xl text-xs transition-all flex items-center space-x-1.5 shadow-md group"
+              className="px-6 py-2.5 bg-gradient-to-r from-[#0f3d2e] to-red-700 hover:from-[#14532d] hover:to-red-800 text-white font-black rounded-xl text-xs transition-all flex items-center space-x-1.5 shadow-md group"
             >
               <span>Start Learning Now</span>
               <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />

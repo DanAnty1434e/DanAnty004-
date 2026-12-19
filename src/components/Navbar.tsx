@@ -153,7 +153,7 @@ export function Navbar({
             >
               <span>{currentClassDef.icon}</span>
               <span className="max-w-[110px] truncate">{currentClassDef.shortName.split('(')[0]}</span>
-              <span className="text-[10px] text-indigo-600 bg-white px-1.5 py-0.2 rounded font-mono font-extrabold border border-indigo-200">
+              <span className="text-[10px] text-[#0f3d2e] bg-white px-1.5 py-0.2 rounded font-mono font-extrabold border border-emerald-200">
                 Class
               </span>
             </button>
@@ -206,12 +206,12 @@ export function Navbar({
                 <button
                   id="nav-exam-prep-btn"
                   onClick={onOpenExamPrep}
-                  className="px-2.5 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 text-indigo-700 hover:text-indigo-900 hover:bg-indigo-50 transition-colors border border-indigo-200/80 bg-indigo-50/40"
+                  className="px-2.5 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 text-red-800 hover:text-red-950 hover:bg-red-50 transition-colors border border-red-200/80 bg-red-50/50"
                   title="Prepare for WAEC, JAMB CBT, NECO, BECE & School Tests"
                 >
-                  <GraduationCap className="w-3.5 h-3.5 text-indigo-600" />
+                  <GraduationCap className="w-3.5 h-3.5 text-red-700" />
                   <span>Exam Prep</span>
-                  <span className="px-1 py-0.2 text-[8px] font-black bg-indigo-600 text-white rounded">
+                  <span className="px-1 py-0.2 text-[8px] font-black bg-red-700 text-white rounded">
                     CBT
                   </span>
                 </button>
@@ -223,15 +223,15 @@ export function Navbar({
                 onClick={() => onNavigate('practicals')}
                 className={`px-2.5 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 transition-colors border ${
                   activeView === 'practicals'
-                    ? 'bg-indigo-600 text-white border-indigo-700 shadow-xs'
-                    : 'text-indigo-700 hover:text-indigo-900 hover:bg-indigo-50 border-indigo-200/80 bg-indigo-50/50'
+                    ? 'bg-[#0f3d2e] text-white border-[#07251b] shadow-xs'
+                    : 'text-[#0f3d2e] hover:text-[#07251b] hover:bg-emerald-50 border-emerald-200/90 bg-emerald-50/60'
                 }`}
                 title="Hands-on Virtual Science Practicals with Illustrated Image Diagrams"
               >
-                <FlaskConical className={`w-3.5 h-3.5 ${activeView === 'practicals' ? 'text-white' : 'text-indigo-600'}`} />
+                <FlaskConical className={`w-3.5 h-3.5 ${activeView === 'practicals' ? 'text-amber-300' : 'text-[#0f3d2e]'}`} />
                 <span>Practical Lab</span>
                 <span className={`px-1 py-0.2 text-[8px] font-black rounded ${
-                  activeView === 'practicals' ? 'bg-indigo-900 text-indigo-100' : 'bg-indigo-600 text-white'
+                  activeView === 'practicals' ? 'bg-amber-400 text-slate-950' : 'bg-[#0f3d2e] text-white'
                 }`}>
                   Diagrams
                 </span>
@@ -287,8 +287,8 @@ export function Navbar({
                 onClick={() => onNavigate('ai-tutor')}
                 className={`px-2.5 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 transition-colors ${
                   activeView === 'ai-tutor'
-                    ? 'bg-indigo-50 text-indigo-600'
-                    : 'text-slate-600 hover:text-indigo-600 hover:bg-indigo-50/50'
+                    ? 'bg-red-50 text-red-800 border border-red-200/80'
+                    : 'text-slate-600 hover:text-[#0f3d2e] hover:bg-emerald-50/70'
                 }`}
               >
                 <Bot className="w-3.5 h-3.5" />
@@ -428,12 +428,12 @@ export function Navbar({
             <button
               id="open-about-creator-btn"
               onClick={onOpenAboutModal}
-              className="flex items-center space-x-1.5 px-2.5 sm:px-3 py-1.5 bg-gradient-to-r from-indigo-50 to-amber-50 hover:from-indigo-100 hover:to-amber-100 border border-indigo-200 text-indigo-950 rounded-xl text-xs font-bold transition shadow-2xs"
+              className="flex items-center space-x-1.5 px-2.5 sm:px-3 py-1.5 bg-gradient-to-r from-red-50 to-amber-50 hover:from-red-100 hover:to-amber-100 border border-red-200 text-[#0f3d2e] rounded-xl text-xs font-bold transition shadow-2xs"
               title="About this platform & Creator: Aliyu Kamal Hamid"
             >
-              <Award className="w-3.5 h-3.5 text-amber-600" />
+              <Award className="w-3.5 h-3.5 text-red-700" />
               <span className="hidden sm:inline">About</span>
-              <span className="text-[10px] hidden xl:inline text-indigo-700 font-normal">
+              <span className="text-[10px] hidden xl:inline text-red-800 font-normal">
                 (Aliyu Kamal Hamid)
               </span>
             </button>
