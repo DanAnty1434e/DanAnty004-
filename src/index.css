@@ -6,10 +6,10 @@
     opacity: 0;
   }
   10% {
-    opacity: var(--snow-opacity, 0.75);
+    opacity: var(--snow-opacity, 0.8);
   }
   85% {
-    opacity: var(--snow-opacity, 0.75);
+    opacity: var(--snow-opacity, 0.8);
   }
   100% {
     transform: translate3d(var(--snow-drift, 24px), 108vh, 0) rotate(360deg);
@@ -24,7 +24,16 @@
   }
   50% {
     opacity: 0.45;
-    transform: scale(0.88);
+    transform: scale(0.86);
+  }
+}
+
+@keyframes christmas-ornament-sway {
+  0%, 100% {
+    transform: rotate(-3.5deg);
+  }
+  50% {
+    transform: rotate(3.5deg);
   }
 }
 
@@ -35,7 +44,7 @@
   user-select: none;
   z-index: 35;
   color: #ffffff;
-  text-shadow: 0 1px 4px rgba(15, 61, 46, 0.35);
+  text-shadow: 0 1px 5px rgba(127, 29, 29, 0.45);
   will-change: transform, opacity;
   animation: christmas-snowfall var(--snow-duration, 12s) linear var(--snow-delay, 0s) infinite;
 }
@@ -45,9 +54,30 @@
   animation: christmas-bulb-twinkle var(--bulb-duration, 2.4s) ease-in-out var(--bulb-delay, 0s) infinite;
 }
 
+.christmas-ornament {
+  transform-origin: top center;
+  will-change: transform;
+  animation: christmas-ornament-sway var(--sway-duration, 4.2s) ease-in-out var(--sway-delay, 0s) infinite;
+}
+
+.christmas-candy-bar {
+  background: repeating-linear-gradient(
+    -45deg,
+    #b91c1c,
+    #b91c1c 12px,
+    #ffffff 12px,
+    #ffffff 20px,
+    #15803d 20px,
+    #15803d 28px,
+    #fef08a 28px,
+    #fef08a 32px
+  );
+}
+
 @media (prefers-reduced-motion: reduce) {
   .christmas-snowflake,
-  .christmas-bulb {
+  .christmas-bulb,
+  .christmas-ornament {
     animation: none !important;
   }
   .christmas-snowflake {

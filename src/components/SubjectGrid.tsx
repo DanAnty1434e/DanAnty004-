@@ -42,7 +42,12 @@ import {
 } from 'lucide-react';
 import { Subject, SubjectId, UserProgress, CLASS_LEVELS } from '../types';
 import { CURRICULUM_DATA } from '../data/curriculum';
-import { ChristmasLightGarland, ChristmasHollyIcon } from './ChristmasDecorations';
+import {
+  ChristmasLightGarland,
+  ChristmasHollyIcon,
+  ChristmasHangingOrnaments,
+  ChristmasCornerHolly,
+} from './ChristmasDecorations';
 
 interface SubjectGridProps {
   progress: UserProgress;
@@ -126,19 +131,24 @@ export function SubjectGrid({
 
   return (
     <div className="space-y-8 pb-12">
-      {/* Hero Welcome & Quick Resume Card — Christmas Edition */}
-      <div className="bg-gradient-to-br from-[#0f3d2e] via-[#14532d] to-[#450a0a] rounded-3xl p-6 sm:p-10 text-white relative overflow-hidden shadow-xl shrink-0 border border-amber-300/35">
+      {/* Hero Welcome & Quick Resume Card — Decorated RED Christmas Edition */}
+      <div className="bg-gradient-to-br from-[#991b1b] via-[#b91c1c] to-[#5c0f0f] rounded-3xl p-6 sm:p-10 text-white relative overflow-hidden shadow-xl shrink-0 border-2 border-amber-300/55">
         {/* Festive Light Garland along the top trim */}
         <div className="absolute top-0 inset-x-0 z-20 pt-0.5">
           <ChristmasLightGarland />
         </div>
-        <div className="absolute top-[-30px] right-[-20px] w-72 h-72 bg-red-600 rounded-full opacity-20 blur-3xl pointer-events-none" />
+        {/* Hanging swaying baubles in top-right */}
+        <ChristmasHangingOrnaments className="z-20" />
+        {/* Pine & holly corner swags */}
+        <ChristmasCornerHolly className="w-16 h-16 absolute -bottom-2 -left-2 rotate-180 opacity-85 pointer-events-none z-0" />
+        <ChristmasCornerHolly className="w-14 h-14 absolute top-2 -left-2 opacity-75 pointer-events-none z-0" />
+        <div className="absolute top-[-30px] right-[-20px] w-72 h-72 bg-amber-400 rounded-full opacity-15 blur-3xl pointer-events-none" />
         <div className="absolute bottom-[-40px] left-12 w-56 h-56 bg-emerald-400 rounded-full opacity-15 blur-3xl pointer-events-none" />
-        <div className="absolute bottom-[-30px] right-24 w-36 h-36 bg-amber-400 rounded-full opacity-15 blur-2xl pointer-events-none" />
+        <div className="absolute bottom-[-30px] right-24 w-44 h-44 bg-rose-300 rounded-full opacity-15 blur-3xl pointer-events-none" />
 
-        <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center pt-2">
+        <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center pt-4">
           <div className="lg:col-span-8 space-y-4">
-            <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs text-emerald-100 font-semibold">
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs text-red-100 font-semibold">
               <span className="inline-flex items-center gap-1.5 text-amber-300 font-bold">
                 <ChristmasHollyIcon className="w-4 h-4" />
                 Christmas Edition
@@ -148,7 +158,7 @@ export function SubjectGrid({
               <span aria-hidden="true" className="text-white/40">·</span>
               <button
                 onClick={onOpenAboutModal}
-                className="inline-flex items-center gap-1 text-emerald-100 hover:text-amber-300 transition-colors"
+                className="inline-flex items-center gap-1 text-red-100 hover:text-amber-300 transition-colors"
                 title="Invented by Aliyu Kamal Hamid"
               >
                 <Award className="w-3.5 h-3.5 text-amber-300" />
@@ -159,10 +169,10 @@ export function SubjectGrid({
                   <span aria-hidden="true" className="text-white/40">·</span>
                   <button
                     onClick={onToggleSnow}
-                    className="inline-flex items-center gap-1 text-white/90 hover:text-amber-300 transition-colors"
+                    className="inline-flex items-center gap-1 text-white/95 hover:text-amber-300 transition-colors"
                     title="Toggle falling snow animation"
                   >
-                    <Snowflake className="w-3.5 h-3.5 text-sky-200" />
+                    <Snowflake className="w-3.5 h-3.5 text-sky-100" />
                     <span>{snowEnabled ? 'Snow On' : 'Snow Off'}</span>
                   </button>
                 </>
@@ -173,14 +183,14 @@ export function SubjectGrid({
               <img
                 src="/icon.svg"
                 alt="Dan anty004 Christmas Edition Icon"
-                className="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl shadow-lg border border-amber-300/60 shrink-0"
+                className="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl shadow-xl border-2 border-amber-300/80 shrink-0"
               />
-              <h1 className="text-2xl sm:text-4xl font-extrabold tracking-tight font-['Outfit',sans-serif] leading-tight [text-wrap:balance]">
+              <h1 className="text-2xl sm:text-4xl font-extrabold tracking-tight font-['Outfit',sans-serif] leading-tight [text-wrap:balance] drop-shadow-xs">
                 All Subjects Round The World &amp; Exam Prep
               </h1>
             </div>
 
-            <p className="text-emerald-50/90 text-xs sm:text-base leading-relaxed max-w-2xl">
+            <p className="text-red-50/95 text-xs sm:text-base leading-relaxed max-w-2xl">
               Season&apos;s greetings from Dan anty004! Master Sciences, Arts, Commercial, and Primary foundations. Practice for <strong className="text-amber-300">WAEC, JAMB CBT, NECO, BECE</strong>, set study alarms, and explore the full academy this holiday season.
             </p>
 
@@ -190,7 +200,7 @@ export function SubjectGrid({
                 <button
                   id="hero-exam-prep-btn"
                   onClick={onOpenExamPrep}
-                  className="bg-red-700 hover:bg-red-600 text-white border border-amber-300/60 px-5 py-3 rounded-xl font-black text-xs sm:text-sm shadow-md transition-all flex items-center space-x-2 group whitespace-nowrap shrink-0"
+                  className="bg-[#5c0f0f] hover:bg-[#450a0a] text-white border border-amber-300/80 px-5 py-3 rounded-xl font-black text-xs sm:text-sm shadow-md transition-all flex items-center space-x-2 group whitespace-nowrap shrink-0"
                 >
                   <GraduationCap className="w-4 h-4 text-amber-300 group-hover:rotate-12 transition-transform" />
                   <span>Study for Exams (WAEC / JAMB)</span>
@@ -201,7 +211,7 @@ export function SubjectGrid({
                 <button
                   id="hero-study-alarm-btn"
                   onClick={onOpenAlarmModal}
-                  className="bg-white/10 hover:bg-white/20 text-white px-4 py-3 rounded-xl font-bold text-xs sm:text-sm border border-white/20 backdrop-blur-xs transition-colors flex items-center space-x-2 group whitespace-nowrap shrink-0"
+                  className="bg-white/15 hover:bg-white/25 text-white px-4 py-3 rounded-xl font-bold text-xs sm:text-sm border border-white/25 backdrop-blur-xs transition-colors flex items-center space-x-2 group whitespace-nowrap shrink-0"
                 >
                   <AlarmClock className="w-4 h-4 text-amber-300 group-hover:rotate-12 transition-transform" />
                   <span>Set Study Alarm</span>
@@ -212,7 +222,7 @@ export function SubjectGrid({
                 <button
                   id="hero-solve-math-btn"
                   onClick={onOpenMathSolver}
-                  className="bg-emerald-700 hover:bg-emerald-600 text-white px-4 py-3 rounded-xl font-bold text-xs sm:text-sm border border-emerald-400/30 shadow-md transition-all flex items-center space-x-2 group whitespace-nowrap shrink-0"
+                  className="bg-[#15803d] hover:bg-[#166534] text-white px-4 py-3 rounded-xl font-bold text-xs sm:text-sm border border-amber-300/40 shadow-md transition-all flex items-center space-x-2 group whitespace-nowrap shrink-0"
                 >
                   <Calculator className="w-4 h-4 text-amber-200" />
                   <span>Math Solver</span>
@@ -223,7 +233,7 @@ export function SubjectGrid({
                 <button
                   id="hero-explore-topics-btn"
                   onClick={onOpenTopics}
-                  className="bg-white/10 hover:bg-white/20 text-white px-4 py-3 rounded-xl font-bold text-xs sm:text-sm border border-white/20 backdrop-blur-xs transition-colors flex items-center space-x-1.5 whitespace-nowrap shrink-0"
+                  className="bg-white/15 hover:bg-white/25 text-white px-4 py-3 rounded-xl font-bold text-xs sm:text-sm border border-white/25 backdrop-blur-xs transition-colors flex items-center space-x-1.5 whitespace-nowrap shrink-0"
                 >
                   <Layers className="w-4 h-4 text-amber-300" />
                   <span>Explore Topics</span>
@@ -235,7 +245,7 @@ export function SubjectGrid({
                 onClick={() => onSelectLesson(inProgressLesson.id)}
                 className="bg-amber-400 text-slate-950 px-4 py-3 rounded-xl font-black text-xs sm:text-sm shadow-md hover:bg-amber-300 transition-colors flex items-center space-x-1.5 whitespace-nowrap shrink-0"
               >
-                <PlayCircle className="w-4 h-4 fill-red-700 text-white" />
+                <PlayCircle className="w-4 h-4 fill-[#991b1b] text-white" />
                 <span>Resume Lesson</span>
               </button>
             </div>
@@ -246,12 +256,12 @@ export function SubjectGrid({
             {/* Class Selector */}
             <div
               onClick={onOpenClassSelector}
-              className="cursor-pointer bg-white/10 hover:bg-white/15 backdrop-blur-sm rounded-2xl p-4 border border-white/20 transition flex items-center justify-between group"
+              className="cursor-pointer bg-black/20 hover:bg-black/30 backdrop-blur-sm rounded-2xl p-4 border border-amber-200/35 transition flex items-center justify-between group"
             >
               <div className="flex items-center space-x-3">
                 <span className="text-2xl p-1 bg-white/15 rounded-xl">{currentClassDef.icon}</span>
                 <div>
-                  <div className="text-[11px] font-semibold text-emerald-200">
+                  <div className="text-[11px] font-semibold text-red-100">
                     Selected Class Level
                   </div>
                   <div className="text-sm font-bold text-white font-['Outfit',sans-serif]">
@@ -263,13 +273,13 @@ export function SubjectGrid({
                 </div>
               </div>
 
-              <span className="text-xs text-emerald-100 group-hover:text-white group-hover:translate-x-1 transition-all whitespace-nowrap shrink-0">
+              <span className="text-xs text-red-100 group-hover:text-white group-hover:translate-x-1 transition-all whitespace-nowrap shrink-0">
                 Switch &rarr;
               </span>
             </div>
 
             {/* Daily XP Target Progress Meter */}
-            <div className="bg-white/10 backdrop-blur-sm rounded-2xl p-5 border border-white/20 space-y-3">
+            <div className="bg-black/20 backdrop-blur-sm rounded-2xl p-5 border border-amber-200/35 space-y-3">
               <div className="flex items-center justify-between text-xs text-white">
                 <span className="font-bold flex items-center gap-1.5">
                   <Trophy className="w-4 h-4 text-amber-300" />
@@ -282,14 +292,14 @@ export function SubjectGrid({
 
               <div className="w-full h-2 bg-black/35 rounded-full overflow-hidden">
                 <div
-                  className="h-full bg-gradient-to-r from-red-500 via-amber-400 to-emerald-400 rounded-full transition-all duration-500"
+                  className="h-full bg-gradient-to-r from-amber-300 via-yellow-400 to-emerald-400 rounded-full transition-all duration-500"
                   style={{
                     width: `${Math.min(100, Math.round((progress.todayXp / progress.dailyGoalXp) * 100))}%`,
                   }}
                 />
               </div>
 
-              <div className="flex justify-between items-center text-xs text-emerald-100 font-medium tabular-nums">
+              <div className="flex justify-between items-center text-xs text-red-100 font-medium tabular-nums">
                 <span>{progress.completedLessons.length} topics mastered</span>
                 <span className="font-bold text-amber-300">{progress.streakDays} day streak</span>
               </div>
@@ -453,8 +463,8 @@ export function SubjectGrid({
               onClick={() => setSelectedCategory(cat.id as any)}
               className={`px-4 py-2 rounded-xl text-xs font-bold whitespace-nowrap shrink-0 transition-colors flex items-center space-x-1.5 ${
                 selectedCategory === cat.id
-                  ? 'bg-[#0f3d2e] text-white shadow-xs border border-amber-300/50'
-                  : 'bg-white text-slate-700 hover:bg-emerald-50 border border-slate-200'
+                  ? 'bg-[#991b1b] text-white shadow-xs border border-amber-300/70'
+                  : 'bg-white text-slate-700 hover:bg-red-50 border border-red-200/70'
               }`}
             >
               <span>{cat.label}</span>
@@ -482,12 +492,12 @@ export function SubjectGrid({
           return (
             <div
               key={subject.id}
-              className="bg-white p-6 rounded-3xl border border-emerald-900/12 shadow-sm flex flex-col justify-between hover:border-red-600/60 hover:shadow-md transition-all group"
+              className="bg-white p-6 rounded-3xl border border-red-900/12 shadow-sm flex flex-col justify-between hover:border-[#991b1b]/70 hover:shadow-md transition-all group"
             >
               {/* Card Top Banner */}
               <div className="space-y-4">
                 <div className="flex items-start justify-between">
-                  <div className="p-3.5 rounded-2xl bg-emerald-50 border border-emerald-100 text-[#0f3d2e] group-hover:scale-105 group-hover:bg-red-50 group-hover:text-red-700 group-hover:border-red-100 transition-all">
+                  <div className="p-3.5 rounded-2xl bg-red-50 border border-red-100 text-[#991b1b] group-hover:scale-105 group-hover:bg-[#991b1b] group-hover:text-amber-200 group-hover:border-amber-300/70 transition-all">
                     {ICONS_MAP[subject.iconName] || <BookOpen className="w-6 h-6" />}
                   </div>
 
@@ -527,9 +537,9 @@ export function SubjectGrid({
                       {completedInSubject}/{totalLessons} Lessons
                     </span>
                   </div>
-                  <div className="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden">
+                  <div className="w-full h-1.5 bg-red-100/70 rounded-full overflow-hidden">
                     <div
-                      className="h-full bg-gradient-to-r from-[#0f3d2e] to-red-700 rounded-full transition-all duration-500"
+                      className="h-full bg-gradient-to-r from-[#991b1b] via-amber-500 to-[#15803d] rounded-full transition-all duration-500"
                       style={{ width: `${progressPercent}%` }}
                     />
                   </div>
@@ -539,7 +549,7 @@ export function SubjectGrid({
                   <button
                     id={`view-curriculum-${subject.id}-btn`}
                     onClick={() => onSelectSubject(subject.id)}
-                    className="flex-1 py-2.5 bg-slate-50 hover:bg-emerald-50 border border-slate-200/80 rounded-xl text-xs font-bold text-slate-700 transition-colors text-center whitespace-nowrap"
+                    className="flex-1 py-2.5 bg-red-50/50 hover:bg-red-100/70 border border-red-200/70 rounded-xl text-xs font-bold text-[#991b1b] transition-colors text-center whitespace-nowrap"
                   >
                     View Track
                   </button>
@@ -554,7 +564,7 @@ export function SubjectGrid({
                         onSelectSubject(subject.id);
                       }
                     }}
-                    className="flex-1 py-2.5 bg-[#0f3d2e] hover:bg-red-700 rounded-xl text-xs font-bold text-white transition-colors text-center shadow-xs flex items-center justify-center space-x-1 whitespace-nowrap"
+                    className="flex-1 py-2.5 bg-[#991b1b] hover:bg-[#15803d] rounded-xl text-xs font-bold text-white transition-colors text-center shadow-xs flex items-center justify-center space-x-1 whitespace-nowrap"
                   >
                     <span>Start Lesson</span>
                     <ArrowRight className="w-3.5 h-3.5" />

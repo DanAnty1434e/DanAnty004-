@@ -111,8 +111,8 @@ export function Navbar({
     } catch {}
   };
   return (
-    <header className="sticky top-0 z-40 w-full bg-white/95 backdrop-blur-md border-b border-emerald-900/15 shadow-2xs">
-      <div className="w-full h-1 bg-gradient-to-r from-[#0f3d2e] via-red-700 to-[#0f3d2e]" aria-hidden="true" />
+    <header className="sticky top-0 z-40 w-full bg-white/95 backdrop-blur-md border-b border-red-200/80 shadow-2xs">
+      <div className="w-full h-1.5 christmas-candy-bar" aria-hidden="true" />
       <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16 gap-2 sm:gap-4">
           
@@ -124,21 +124,21 @@ export function Navbar({
               className="flex items-center space-x-2.5 sm:space-x-3 group text-left focus:outline-hidden whitespace-nowrap shrink-0"
               title="Dan anty004 Christmas Edition - Home"
             >
-              <div className="relative w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-gradient-to-br from-[#14532d] to-[#07251b] border-2 border-red-600/80 flex items-center justify-center p-0.5 text-white shadow-sm group-hover:scale-105 transition-transform overflow-visible">
+              <div className="relative w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-gradient-to-br from-[#dc2626] to-[#7f1d1d] border-2 border-amber-300 flex items-center justify-center p-0.5 text-white shadow-sm group-hover:scale-105 transition-transform overflow-visible">
                 <img src="/icon.svg" alt="Dan anty004 Christmas Icon" className="w-full h-full object-contain drop-shadow" />
                 {badgeCount > 0 && (
-                  <span className="absolute -top-1 -right-1 min-w-[16px] h-4 px-0.5 bg-red-600 border border-white text-white text-[8px] font-black rounded-full flex items-center justify-center shadow">
+                  <span className="absolute -top-1 -right-1 min-w-[16px] h-4 px-0.5 bg-[#15803d] border border-white text-white text-[8px] font-black rounded-full flex items-center justify-center shadow">
                     {badgeCount}
                   </span>
                 )}
               </div>
               <div>
                 <div className="flex items-center gap-1.5">
-                  <span className="font-extrabold text-lg sm:text-xl tracking-tight text-[#0f3d2e] font-['Outfit',sans-serif]">
-                    Dan anty<span className="text-red-700">004</span>
+                  <span className="font-extrabold text-lg sm:text-xl tracking-tight text-[#991b1b] font-['Outfit',sans-serif]">
+                    Dan anty<span className="text-[#15803d]">004</span>
                   </span>
                 </div>
-                <span className="text-[10px] block text-slate-500 font-semibold leading-none mt-0.5">
+                <span className="text-[10px] block text-red-900/70 font-semibold leading-none mt-0.5">
                   Christmas Edition · Academy &amp; Qur'an
                 </span>
               </div>
@@ -153,7 +153,7 @@ export function Navbar({
             >
               <span>{currentClassDef.icon}</span>
               <span className="max-w-[110px] truncate">{currentClassDef.shortName.split('(')[0]}</span>
-              <span className="text-[10px] text-[#0f3d2e] bg-white px-1.5 py-0.2 rounded font-mono font-extrabold border border-emerald-200">
+              <span className="text-[10px] text-[#991b1b] bg-white px-1.5 py-0.2 rounded font-mono font-extrabold border border-red-200">
                 Class
               </span>
             </button>
@@ -165,8 +165,8 @@ export function Navbar({
                 onClick={() => onNavigate('home')}
                 className={`px-2.5 py-2 rounded-xl text-xs font-bold transition-colors whitespace-nowrap shrink-0 ${
                   activeView === 'home' || activeView === 'subject'
-                    ? 'bg-red-50 text-red-800 border border-red-200/80'
-                    : 'text-slate-600 hover:text-[#0f3d2e] hover:bg-emerald-50/70'
+                    ? 'bg-[#991b1b] text-white shadow-xs'
+                    : 'text-slate-700 hover:text-[#991b1b] hover:bg-red-50'
                 }`}
               >
                 Subjects
@@ -177,8 +177,8 @@ export function Navbar({
                 onClick={() => onNavigate('topics')}
                 className={`px-2.5 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 transition-colors whitespace-nowrap shrink-0 ${
                   activeView === 'topics'
-                    ? 'bg-red-50 text-red-800 border border-red-200/80'
-                    : 'text-slate-600 hover:text-[#0f3d2e] hover:bg-emerald-50/70'
+                    ? 'bg-[#991b1b] text-white shadow-xs'
+                    : 'text-slate-700 hover:text-[#991b1b] hover:bg-red-50'
                 }`}
               >
                 <Layers className="w-3.5 h-3.5" />
@@ -223,15 +223,15 @@ export function Navbar({
                 onClick={() => onNavigate('practicals')}
                 className={`px-2.5 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 transition-colors border ${
                   activeView === 'practicals'
-                    ? 'bg-[#0f3d2e] text-white border-[#07251b] shadow-xs'
-                    : 'text-[#0f3d2e] hover:text-[#07251b] hover:bg-emerald-50 border-emerald-200/90 bg-emerald-50/60'
+                    ? 'bg-[#991b1b] text-white border-[#7f1d1d] shadow-xs'
+                    : 'text-[#991b1b] hover:text-[#7f1d1d] hover:bg-red-50 border-red-200/90 bg-red-50/60'
                 }`}
                 title="Hands-on Virtual Science Practicals with Illustrated Image Diagrams"
               >
-                <FlaskConical className={`w-3.5 h-3.5 ${activeView === 'practicals' ? 'text-amber-300' : 'text-[#0f3d2e]'}`} />
+                <FlaskConical className={`w-3.5 h-3.5 ${activeView === 'practicals' ? 'text-amber-300' : 'text-[#991b1b]'}`} />
                 <span>Practical Lab</span>
                 <span className={`px-1 py-0.2 text-[8px] font-black rounded ${
-                  activeView === 'practicals' ? 'bg-amber-400 text-slate-950' : 'bg-[#0f3d2e] text-white'
+                  activeView === 'practicals' ? 'bg-amber-400 text-slate-950' : 'bg-[#991b1b] text-white'
                 }`}>
                   Diagrams
                 </span>
@@ -287,8 +287,8 @@ export function Navbar({
                 onClick={() => onNavigate('ai-tutor')}
                 className={`px-2.5 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 transition-colors ${
                   activeView === 'ai-tutor'
-                    ? 'bg-red-50 text-red-800 border border-red-200/80'
-                    : 'text-slate-600 hover:text-[#0f3d2e] hover:bg-emerald-50/70'
+                    ? 'bg-[#991b1b] text-white shadow-xs'
+                    : 'text-slate-700 hover:text-[#991b1b] hover:bg-red-50'
                 }`}
               >
                 <Bot className="w-3.5 h-3.5" />
@@ -404,7 +404,7 @@ export function Navbar({
               className={`relative flex items-center space-x-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl border text-xs font-bold transition shadow-2xs group whitespace-nowrap shrink-0 ${
                 isInstalled
                   ? 'bg-emerald-50 hover:bg-emerald-100 border-emerald-300 text-emerald-900'
-                  : 'bg-gradient-to-r from-red-700 via-red-700 to-[#0f3d2e] hover:from-red-800 hover:to-[#14532d] text-white border-amber-300/60'
+                  : 'bg-gradient-to-r from-[#dc2626] via-[#b91c1c] to-[#7f1d1d] hover:from-[#b91c1c] hover:to-[#5c0f0f] text-white border-amber-300/80'
               }`}
               title="Dan anty004 Christmas Edition Web Application & Phone Icon"
             >
@@ -418,7 +418,7 @@ export function Navbar({
                 Icon
               </span>
               {badgeCount > 0 && (
-                <span className="absolute -top-1.5 -right-1 min-w-[17px] h-4 px-1 bg-red-600 border border-white text-white text-[8px] font-black rounded-full flex items-center justify-center shadow">
+                <span className="absolute -top-1.5 -right-1 min-w-[17px] h-4 px-1 bg-[#15803d] border border-white text-white text-[8px] font-black rounded-full flex items-center justify-center shadow">
                   {badgeCount}
                 </span>
               )}
@@ -428,10 +428,10 @@ export function Navbar({
             <button
               id="open-about-creator-btn"
               onClick={onOpenAboutModal}
-              className="flex items-center space-x-1.5 px-2.5 sm:px-3 py-1.5 bg-gradient-to-r from-red-50 to-amber-50 hover:from-red-100 hover:to-amber-100 border border-red-200 text-[#0f3d2e] rounded-xl text-xs font-bold transition shadow-2xs"
+              className="flex items-center space-x-1.5 px-2.5 sm:px-3 py-1.5 bg-gradient-to-r from-red-50 to-amber-50 hover:from-red-100 hover:to-amber-100 border border-red-200 text-[#991b1b] rounded-xl text-xs font-bold transition shadow-2xs"
               title="About this platform & Creator: Aliyu Kamal Hamid"
             >
-              <Award className="w-3.5 h-3.5 text-red-700" />
+              <Award className="w-3.5 h-3.5 text-[#991b1b]" />
               <span className="hidden sm:inline">About</span>
               <span className="text-[10px] hidden xl:inline text-red-800 font-normal">
                 (Aliyu Kamal Hamid)
@@ -442,10 +442,10 @@ export function Navbar({
             <button
               id="view-xp-dashboard-btn"
               onClick={() => onNavigate('dashboard')}
-              className="flex items-center space-x-1.5 pl-2 pr-1.5 py-1 bg-slate-50 hover:bg-emerald-50 border border-slate-200 rounded-2xl transition text-left shrink-0"
+              className="flex items-center space-x-1.5 pl-2 pr-1.5 py-1 bg-red-50/60 hover:bg-red-100/70 border border-red-200 rounded-2xl transition text-left shrink-0"
               title="View your Level & XP Breakdown"
             >
-              <div className="w-7 h-7 rounded-full bg-[#0f3d2e] border border-amber-300/70 text-white flex items-center justify-center font-bold text-xs shadow-2xs">
+              <div className="w-7 h-7 rounded-full bg-[#991b1b] border border-amber-300 text-white flex items-center justify-center font-bold text-xs shadow-2xs">
                 L{progress.level}
               </div>
             </button>

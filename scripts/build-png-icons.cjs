@@ -15,7 +15,7 @@ function createPNG(width, height, pixelFn) {
 
   for (let y = 0; y < height; y++) {
     const rowOffset = y * rowSize;
-    rawData[rowOffset] = 0; // Filter type 0 (None)
+    rawData[rowOffset] = 0;
 
     for (let x = 0; x < width; x++) {
       let sumR = 0;
@@ -72,16 +72,13 @@ function createPNG(width, height, pixelFn) {
   function makeChunk(type, data) {
     const len = Buffer.alloc(4);
     len.writeUInt32BE(data.length, 0);
-
     const typeAndData = Buffer.concat([Buffer.from(type, 'ascii'), data]);
     const crc = Buffer.alloc(4);
     crc.writeUInt32BE(crc32(typeAndData), 0);
-
     return Buffer.concat([len, typeAndData, crc]);
   }
 
   const signature = Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]);
-
   const ihdr = Buffer.alloc(13);
   ihdr.writeUInt32BE(width, 0);
   ihdr.writeUInt32BE(height, 4);
@@ -119,13 +116,12 @@ function insideTriangle(px, py, ax, ay, bx, by, cx, cy) {
   return u >= 0 && v >= 0 && u + v <= 1;
 }
 
-// Christmas Edition Badge Drawing
-function christmasBadgePixel(x, y, w, h, isMaskable = false) {
+// Rich Red Christmas Edition Badge with Hanging Ornaments, Snowflakes, Tree, Gifts & Holly
+function christmasRedBadgePixel(x, y, w, h, isMaskable = false) {
   const nx = x / w;
   const ny = y / h;
   const dx = nx - 0.5;
   const dy = ny - 0.5;
-  const dist = Math.sqrt(dx * dx + dy * dy);
 
   // Squircle mask for non-maskable icons
   if (!isMaskable) {
@@ -137,91 +133,111 @@ function christmasBadgePixel(x, y, w, h, isMaskable = false) {
     }
   }
 
-  // Deep evergreen background gradient (#14532d -> #07251b)
-  let r = Math.round(20 + (7 - 20) * ny);
-  let g = Math.round(83 + (37 - 83) * ny);
-  let b = Math.round(45 + (27 - 45) * ny);
+  // Rich velvety Christmas RED background gradient (#dc2626 -> #991b1b -> #5c0f0f)
+  const diag = Math.min(1, Math.max(0, nx * 0.45 + ny * 0.55));
+  let r = Math.round(220 + (92 - 220) * diag);
+  let g = Math.round(38 + (15 - 38) * diag);
+  let b = Math.round(38 + (15 - 38) * diag);
   const a = 255;
 
-  // Outer crimson festive border & inner gold trim
-  const edgeDist = Math.max(Math.abs(dx), Math.abs(dy));
-  if (!isMaskable && edgeDist > 0.445) {
-    return [185, 28, 28, 255]; // #b91c1c crimson
-  }
-  if (!isMaskable && edgeDist > 0.432) {
-    return [245, 158, 11, 255]; // #f59e0b gold
+  // Soft candy-cane sheen stripes near top corners
+  if ((ny < 0.26) && ((nx + ny) * 14 % 2 < 0.55)) {
+    r = Math.min(255, r + 24);
+    g = Math.min(255, g + 22);
+    b = Math.min(255, b + 22);
   }
 
-  // Medallion center at (0.5, 0.45)
+  // Outer gold & inner evergreen pine trim border
+  const edgeDist = Math.max(Math.abs(dx), Math.abs(dy));
+  if (!isMaskable && edgeDist > 0.45) {
+    return [245, 158, 11, 255]; // Gold outer frame
+  }
+  if (!isMaskable && edgeDist > 0.435) {
+    return [21, 128, 61, 255]; // Evergreen pine inner ring
+  }
+
+  // Hanging bauble threads & baubles (left gold, right evergreen)
+  if (Math.abs(nx - 0.155) < 0.004 && ny > 0.05 && ny < 0.25) {
+    return [254, 240, 138, 255];
+  }
+  const leftBauble = Math.hypot(nx - 0.155, ny - 0.29);
+  if (leftBauble < 0.04) {
+    return leftBauble > 0.034 ? [254, 249, 195, 255] : [245, 158, 11, 255];
+  }
+  if (Math.abs(nx - 0.845) < 0.004 && ny > 0.05 && ny < 0.22) {
+    return [254, 240, 138, 255];
+  }
+  const rightBauble = Math.hypot(nx - 0.845, ny - 0.265);
+  if (rightBauble < 0.042) {
+    return rightBauble > 0.036 ? [254, 240, 138, 255] : [21, 128, 61, 255];
+  }
+
+  // Central deep ruby velvet medallion
   const mdx = nx - 0.5;
-  const mdy = ny - 0.45;
+  const mdy = ny - 0.445;
   const mdist = Math.sqrt(mdx * mdx + mdy * mdy);
 
-  if (mdist < 0.31 && mdist > 0.295) {
+  if (mdist < 0.308 && mdist > 0.292) {
     return [245, 158, 11, 255]; // Gold medallion ring
   }
 
-  if (mdist < 0.295) {
-    // Deep pine night inside medallion
-    r = 6;
-    g = 34;
-    b = 25;
+  if (mdist < 0.292) {
+    r = 92;
+    g = 15;
+    b = 15;
 
-    // Subtle crimson dashed ring
-    if (Math.abs(mdist - 0.27) < 0.008) {
+    // Dashed golden inner ring
+    if (Math.abs(mdist - 0.268) < 0.007) {
       const angle = Math.atan2(mdy, mdx);
       if (Math.sin(angle * 14) > 0) {
-        return [220, 38, 38, 255];
+        return [254, 240, 138, 255];
       }
     }
 
-    // Soft snowflakes inside medallion
+    // Snowflakes inside medallion
     const snowPoints = [
       [0.32, 0.29, 0.011],
       [0.68, 0.31, 0.012],
-      [0.27, 0.46, 0.009],
-      [0.72, 0.48, 0.01],
+      [0.27, 0.46, 0.01],
+      [0.73, 0.47, 0.01],
       [0.34, 0.58, 0.008],
       [0.66, 0.56, 0.009],
     ];
     for (const [sx, sy, sr] of snowPoints) {
-      const sd = Math.hypot(nx - sx, ny - sy);
-      if (sd < sr) {
+      if (Math.hypot(nx - sx, ny - sy) < sr) {
         return [255, 255, 255, 255];
       }
     }
 
     // Golden tree-topper star
     const starD = Math.hypot(nx - 0.5, ny - 0.215);
-    if (starD < 0.045) {
+    if (starD < 0.048) {
       const angle = Math.atan2(ny - 0.215, nx - 0.5);
-      const starRad = 0.022 + 0.022 * Math.max(0, Math.cos(angle * 5 - Math.PI / 2));
+      const starRad = 0.024 + 0.024 * Math.max(0, Math.cos(angle * 5 - Math.PI / 2));
       if (starD < starRad) {
         return [254, 240, 138, 255];
       }
     }
 
-    // Three-tier evergreen Christmas tree
+    // Three-tier decorated evergreen Christmas tree
     const inTop = insideTriangle(nx, ny, 0.5, 0.23, 0.39, 0.38, 0.61, 0.38);
     const inMid = insideTriangle(nx, ny, 0.5, 0.29, 0.33, 0.49, 0.67, 0.49);
     const inBot = insideTriangle(nx, ny, 0.5, 0.37, 0.28, 0.60, 0.72, 0.60);
 
     if (inTop || inMid || inBot) {
-      // Brighter emerald green on left, deeper pine on right for crisp shading
       r = nx < 0.5 ? 28 : 16;
-      g = nx < 0.5 ? 148 : 108;
-      b = nx < 0.5 ? 70 : 50;
+      g = nx < 0.5 ? 156 : 114;
+      b = nx < 0.5 ? 72 : 52;
 
-      // Festive ornaments (crimson & gold)
       const ornaments = [
         [0.47, 0.33, 0.015, [239, 68, 68, 255]],
         [0.54, 0.36, 0.014, [254, 240, 138, 255]],
         [0.43, 0.44, 0.017, [245, 158, 11, 255]],
-        [0.51, 0.43, 0.018, [220, 38, 38, 255]],
-        [0.58, 0.45, 0.016, [56, 189, 248, 255]],
-        [0.38, 0.54, 0.019, [220, 38, 38, 255]],
+        [0.51, 0.43, 0.018, [239, 68, 68, 255]],
+        [0.58, 0.45, 0.016, [255, 255, 255, 255]],
+        [0.38, 0.54, 0.019, [239, 68, 68, 255]],
         [0.46, 0.56, 0.017, [254, 240, 138, 255]],
-        [0.54, 0.53, 0.019, [239, 68, 68, 255]],
+        [0.54, 0.53, 0.019, [220, 38, 38, 255]],
         [0.62, 0.55, 0.017, [245, 158, 11, 255]],
       ];
       for (const [ox, oy, or, col] of ornaments) {
@@ -236,43 +252,46 @@ function christmasBadgePixel(x, y, w, h, isMaskable = false) {
       return [120, 53, 15, 255];
     }
 
-    // Gift boxes beside trunk
-    if (nx >= 0.36 && nx <= 0.42 && ny >= 0.61 && ny <= 0.67) {
-      return Math.abs(nx - 0.39) < 0.006 || Math.abs(ny - 0.64) < 0.006
-        ? [251, 191, 36, 255]
-        : [220, 38, 38, 255];
+    // Gift boxes (emerald & gold)
+    if (nx >= 0.355 && nx <= 0.42 && ny >= 0.61 && ny <= 0.67) {
+      return Math.abs(nx - 0.388) < 0.006 || Math.abs(ny - 0.64) < 0.006
+        ? [254, 240, 138, 255]
+        : [21, 128, 61, 255];
     }
-    if (nx >= 0.58 && nx <= 0.64 && ny >= 0.615 && ny <= 0.67) {
-      return Math.abs(nx - 0.61) < 0.006 || Math.abs(ny - 0.642) < 0.006
+    if (nx >= 0.58 && nx <= 0.645 && ny >= 0.615 && ny <= 0.67) {
+      return Math.abs(nx - 0.612) < 0.006 || Math.abs(ny - 0.642) < 0.006
         ? [220, 38, 38, 255]
         : [245, 158, 11, 255];
     }
   }
 
-  // Crimson & gold festive ribbon banner
+  // Evergreen pine & gold ribbon banner (pops boldly on red!)
   if (Math.abs(ny - 0.745) < 0.055 && Math.abs(nx - 0.5) < 0.32) {
     if (Math.abs(ny - 0.745) > 0.047) {
       return [245, 158, 11, 255];
     }
-    return [185, 28, 28, 255];
+    return [21, 128, 61, 255];
   }
 
-  // Corner snowfall accents
+  // Outer falling snowflakes
   const outerSnow = [
-    [0.18, 0.22, 0.014],
-    [0.82, 0.21, 0.015],
-    [0.15, 0.55, 0.012],
-    [0.85, 0.54, 0.012],
+    [0.14, 0.56, 0.014],
+    [0.86, 0.57, 0.014],
+    [0.18, 0.44, 0.01],
+    [0.82, 0.45, 0.01],
   ];
   for (const [sx, sy, sr] of outerSnow) {
     if (Math.hypot(nx - sx, ny - sy) < sr) {
-      return [255, 255, 255, 230];
+      return [255, 255, 255, 245];
     }
   }
 
-  // Holly berries at bottom seal
-  if (Math.hypot(nx - 0.49, ny - 0.895) < 0.014 || Math.hypot(nx - 0.51, ny - 0.895) < 0.014 || Math.hypot(nx - 0.5, ny - 0.908) < 0.014) {
-    return [220, 38, 38, 255];
+  // Holly leaves & gold-accent berries at bottom seal
+  if (Math.hypot(nx - 0.49, ny - 0.90) < 0.014 || Math.hypot(nx - 0.51, ny - 0.90) < 0.014) {
+    return [254, 240, 138, 255];
+  }
+  if (Math.hypot(nx - 0.5, ny - 0.912) < 0.014) {
+    return [21, 128, 61, 255];
   }
 
   return [r, g, b, a];
@@ -280,31 +299,27 @@ function christmasBadgePixel(x, y, w, h, isMaskable = false) {
 
 const publicDir = path.join(__dirname, '..', 'public');
 
-console.log('Generating Christmas Edition PWA icons for Dan anty004...');
+console.log('Generating decorated RED Christmas Edition icons for Dan anty004...');
 
 fs.writeFileSync(
   path.join(publicDir, 'pwa-192x192.png'),
-  createPNG(192, 192, (x, y, w, h) => christmasBadgePixel(x, y, w, h, false))
+  createPNG(192, 192, (x, y, w, h) => christmasRedBadgePixel(x, y, w, h, false))
 );
-
 fs.writeFileSync(
   path.join(publicDir, 'pwa-512x512.png'),
-  createPNG(512, 512, (x, y, w, h) => christmasBadgePixel(x, y, w, h, false))
+  createPNG(512, 512, (x, y, w, h) => christmasRedBadgePixel(x, y, w, h, false))
 );
-
 fs.writeFileSync(
   path.join(publicDir, 'pwa-maskable-512x512.png'),
-  createPNG(512, 512, (x, y, w, h) => christmasBadgePixel(x, y, w, h, true))
+  createPNG(512, 512, (x, y, w, h) => christmasRedBadgePixel(x, y, w, h, true))
 );
-
 fs.writeFileSync(
   path.join(publicDir, 'apple-touch-icon.png'),
-  createPNG(180, 180, (x, y, w, h) => christmasBadgePixel(x, y, w, h, true))
+  createPNG(180, 180, (x, y, w, h) => christmasRedBadgePixel(x, y, w, h, true))
 );
-
 fs.writeFileSync(
   path.join(publicDir, 'icon-1080x1080.png'),
-  createPNG(1080, 1080, (x, y, w, h) => christmasBadgePixel(x, y, w, h, false))
+  createPNG(1080, 1080, (x, y, w, h) => christmasRedBadgePixel(x, y, w, h, false))
 );
 
-console.log('All high-quality Christmas Edition Dan anty004 icons (up to 1080x1080) generated successfully!');
+console.log('All RED decorated Christmas Edition icons (up to 1080x1080) generated successfully!');

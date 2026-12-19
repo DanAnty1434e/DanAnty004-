@@ -413,7 +413,7 @@ export default function App() {
     : null;
 
   return (
-    <div className="min-h-screen bg-[#f6faf7] text-slate-900 flex flex-col font-['Plus_Jakarta_Sans',sans-serif] relative">
+    <div className="min-h-screen bg-[#fff5f5] text-slate-900 flex flex-col font-['Plus_Jakarta_Sans',sans-serif] relative">
       {/* Subtle Christmas Snowfall Overlay (non-interactive, user-toggleable) */}
       <ChristmasSnowfall enabled={snowEnabled} />
 
@@ -467,15 +467,15 @@ export default function App() {
         )}
 
         {toastXp !== null && (
-          <div className="p-3.5 px-4 rounded-2xl bg-[#0f3d2e] text-white shadow-xl border border-red-600/60 font-bold text-xs flex items-center space-x-2 animate-in slide-in-from-bottom-3 duration-300 pointer-events-auto">
-            <Zap className="w-4 h-4 text-amber-400 fill-amber-400" />
+          <div className="p-3.5 px-4 rounded-2xl bg-[#991b1b] text-white shadow-xl border border-amber-300/70 font-bold text-xs flex items-center space-x-2 animate-in slide-in-from-bottom-3 duration-300 pointer-events-auto">
+            <Zap className="w-4 h-4 text-amber-300 fill-amber-300" />
             <span>+{toastXp} XP Earned!</span>
           </div>
         )}
 
         {toastBadge && (
-          <div className="p-4 rounded-2xl bg-[#0f3d2e] text-white shadow-2xl border border-amber-400/60 flex items-center space-x-3 animate-in slide-in-from-bottom-5 duration-300 pointer-events-auto">
-            <div className="p-2 rounded-xl bg-red-700 text-amber-200 border border-amber-300/60">
+          <div className="p-4 rounded-2xl bg-[#991b1b] text-white shadow-2xl border border-amber-300/80 flex items-center space-x-3 animate-in slide-in-from-bottom-5 duration-300 pointer-events-auto">
+            <div className="p-2 rounded-xl bg-[#15803d] text-amber-200 border border-amber-300/70">
               <Trophy className="w-5 h-5" />
             </div>
             <div>
@@ -484,7 +484,7 @@ export default function App() {
             </div>
             <button
               onClick={() => setToastBadge(null)}
-              className="p-1 text-emerald-200 hover:text-white transition"
+              className="p-1 text-red-200 hover:text-white transition"
             >
               <X className="w-4 h-4" />
             </button>
@@ -779,20 +779,20 @@ export default function App() {
       />
 
       {/* Clean Modern Christmas Edition Web Application Footer */}
-      <footer className="w-full bg-white border-t border-emerald-900/10 mt-auto py-8 text-slate-600 text-xs relative z-20">
-        <div className="w-full h-1 bg-gradient-to-r from-[#0f3d2e] via-red-700 to-[#0f3d2e] absolute top-0 left-0" aria-hidden="true" />
+      <footer className="w-full bg-white border-t border-red-900/15 mt-auto py-8 text-slate-600 text-xs relative z-20">
+        <div className="w-full h-1.5 christmas-candy-bar absolute top-0 left-0" aria-hidden="true" />
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="flex items-center space-x-2.5 flex-wrap">
             <img src="/icon.svg" alt="Dan anty004 Christmas Edition Icon" className="w-7 h-7 object-contain rounded-lg shadow-xs" />
-            <span className="font-extrabold text-sm text-[#0f3d2e] font-['Outfit',sans-serif]">
-              Dan anty<span className="text-red-700">004</span>
+            <span className="font-extrabold text-sm text-[#991b1b] font-['Outfit',sans-serif]">
+              Dan anty<span className="text-[#15803d]">004</span>
             </span>
-            <span aria-hidden="true" className="text-slate-300">·</span>
-            <span className="inline-flex items-center gap-1 font-semibold text-[#0f3d2e]">
+            <span aria-hidden="true" className="text-red-200">·</span>
+            <span className="inline-flex items-center gap-1 font-semibold text-[#991b1b]">
               <ChristmasHollyIcon className="w-3.5 h-3.5" />
               Christmas Edition
             </span>
-            <span aria-hidden="true" className="text-slate-300">·</span>
+            <span aria-hidden="true" className="text-red-200">·</span>
             <span>Invented by Aliyu Kamal Hamid</span>
           </div>
 
@@ -801,7 +801,7 @@ export default function App() {
               onClick={handleToggleSnow}
               className={`px-2.5 py-1 rounded-lg border text-xs font-semibold flex items-center gap-1.5 transition whitespace-nowrap shrink-0 ${
                 snowEnabled
-                  ? 'bg-[#0f3d2e] text-white border-[#0f3d2e] hover:bg-[#14532d]'
+                  ? 'bg-[#991b1b] text-white border-[#991b1b] hover:bg-[#b91c1c]'
                   : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'
               }`}
               title="Toggle gentle falling snow effect"
@@ -811,18 +811,18 @@ export default function App() {
             </button>
             <button
               onClick={() => setIsPhonePinModalOpen(true)}
-              className="text-red-700 hover:text-red-900 font-bold transition whitespace-nowrap shrink-0"
+              className="text-[#991b1b] hover:text-red-950 font-bold transition whitespace-nowrap shrink-0"
               title="Dan anty004 Web Application & Standalone Phone Badge"
             >
               App Icon &amp; Install
             </button>
-            <button onClick={() => setActiveView('home')} className="hover:text-[#0f3d2e] transition whitespace-nowrap shrink-0">Subjects</button>
+            <button onClick={() => setActiveView('home')} className="hover:text-[#991b1b] transition whitespace-nowrap shrink-0">Subjects</button>
             <button onClick={() => setActiveView('quran')} className="hover:text-emerald-700 font-bold text-emerald-800 transition whitespace-nowrap shrink-0">Holy Qur'an &amp; Deen</button>
-            <button onClick={() => setActiveView('topics')} className="hover:text-[#0f3d2e] transition whitespace-nowrap shrink-0">Topics</button>
-            <button onClick={() => setActiveView('arcade')} className="hover:text-[#0f3d2e] transition whitespace-nowrap shrink-0">Arcade (15 Games)</button>
-            <button onClick={() => setActiveView('ai-tutor')} className="hover:text-[#0f3d2e] transition whitespace-nowrap shrink-0">AI Tutor</button>
-            <button onClick={() => setActiveView('leaderboard')} className="hover:text-[#0f3d2e] transition whitespace-nowrap shrink-0">Leaderboard</button>
-            <button onClick={() => setActiveView('dashboard')} className="hover:text-[#0f3d2e] transition whitespace-nowrap shrink-0">Dashboard</button>
+            <button onClick={() => setActiveView('topics')} className="hover:text-[#991b1b] transition whitespace-nowrap shrink-0">Topics</button>
+            <button onClick={() => setActiveView('arcade')} className="hover:text-[#991b1b] transition whitespace-nowrap shrink-0">Arcade (15 Games)</button>
+            <button onClick={() => setActiveView('ai-tutor')} className="hover:text-[#991b1b] transition whitespace-nowrap shrink-0">AI Tutor</button>
+            <button onClick={() => setActiveView('leaderboard')} className="hover:text-[#991b1b] transition whitespace-nowrap shrink-0">Leaderboard</button>
+            <button onClick={() => setActiveView('dashboard')} className="hover:text-[#991b1b] transition whitespace-nowrap shrink-0">Dashboard</button>
             <span className="text-slate-300" aria-hidden="true">|</span>
             <button
               onClick={() => {
@@ -832,7 +832,7 @@ export default function App() {
                   document.exitFullscreen().catch(() => {});
                 }
               }}
-              className="hover:text-[#0f3d2e] transition font-mono whitespace-nowrap shrink-0"
+              className="hover:text-[#991b1b] transition font-mono whitespace-nowrap shrink-0"
             >
               Full-Screen (F)
             </button>

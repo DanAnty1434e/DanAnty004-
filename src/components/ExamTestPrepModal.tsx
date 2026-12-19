@@ -38,6 +38,7 @@ import {
 } from '../types';
 import { AUTHENTIC_EXAM_PAPERS, EXAM_TARGETS_META } from '../data/examData';
 import { CURRICULUM_DATA } from '../data/curriculum';
+import { ChristmasLightGarland } from './ChristmasDecorations';
 
 interface ExamTestPrepModalProps {
   isOpen: boolean;
@@ -299,15 +300,18 @@ Format your response as a strict JSON object with this exact structure:
     <div className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 bg-slate-950/80 backdrop-blur-sm animate-in fade-in duration-200">
       <div className="bg-white w-full max-w-6xl rounded-3xl border border-slate-200 shadow-2xl overflow-hidden flex flex-col max-h-[94vh]">
         {/* Header */}
-        <div className="bg-gradient-to-r from-[#0f3d2e] via-[#14532d] to-[#7f1d1d] text-white p-4 sm:p-6 relative border-b border-amber-300/30 shrink-0">
-          <div className="flex items-center justify-between">
+        <div className="bg-gradient-to-r from-[#991b1b] via-[#b91c1c] to-[#5c0f0f] text-white p-4 sm:p-6 pt-6 relative border-b-2 border-amber-300/60 shrink-0 overflow-hidden">
+          <div className="absolute top-0 inset-x-0 z-20 pt-0.5">
+            <ChristmasLightGarland />
+          </div>
+          <div className="relative z-10 flex items-center justify-between">
             <div className="flex items-center space-x-3">
-              <div className="w-12 h-12 rounded-2xl bg-[#07251b]/70 backdrop-blur-xs flex items-center justify-center text-amber-300 border border-amber-300/40 shadow-inner">
+              <div className="w-12 h-12 rounded-2xl bg-[#5c0f0f]/80 backdrop-blur-xs flex items-center justify-center text-amber-300 border border-amber-300/60 shadow-inner">
                 <GraduationCap className="w-6 h-6" />
               </div>
               <div>
                 <div className="flex items-center space-x-2">
-                  <span className="px-2.5 py-0.5 rounded-md bg-red-800/70 text-amber-200 text-[10px] font-extrabold uppercase tracking-wider border border-amber-300/30">
+                  <span className="px-2.5 py-0.5 rounded-md bg-[#15803d]/90 text-amber-200 text-[10px] font-extrabold uppercase tracking-wider border border-amber-300/40">
                     Christmas Edition · Exam Center
                   </span>
                   <span className="px-2 py-0.5 rounded-md bg-emerald-500/20 text-emerald-100 text-[10px] font-bold">
@@ -367,7 +371,7 @@ Format your response as a strict JSON object with this exact structure:
             /* Catalog & Exam Selector View */
             <div className="space-y-6 max-w-5xl mx-auto">
               {/* Banner & AI Generator Prompt */}
-              <div className="bg-gradient-to-br from-[#0f3d2e] via-[#14532d] to-[#7f1d1d] text-white rounded-3xl p-6 shadow-xl relative overflow-hidden">
+              <div className="bg-gradient-to-br from-[#991b1b] via-[#b91c1c] to-[#5c0f0f] text-white rounded-3xl p-6 shadow-xl relative overflow-hidden border border-amber-300/40">
                 <div className="absolute right-0 bottom-0 translate-x-10 translate-y-10 w-64 h-64 bg-white/5 rounded-full blur-2xl pointer-events-none" />
                 <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
                   <div className="space-y-2 max-w-xl">
@@ -700,7 +704,7 @@ Format your response as a strict JSON object with this exact structure:
 
               {/* Scorecard Modal Banner when submitted */}
               {isSubmitted && (
-                <div className="bg-gradient-to-r from-[#0f3d2e] via-[#14532d] to-[#7f1d1d] text-white p-6 rounded-3xl shadow-xl border border-amber-300/30">
+                <div className="bg-gradient-to-r from-[#991b1b] via-[#b91c1c] to-[#5c0f0f] text-white p-6 rounded-3xl shadow-xl border border-amber-300/50">
                   <div className="flex flex-col sm:flex-row items-center justify-between gap-6">
                     <div className="space-y-1 text-center sm:text-left">
                       <span className="text-xs font-bold text-amber-400 uppercase tracking-wider flex items-center justify-center sm:justify-start gap-1">

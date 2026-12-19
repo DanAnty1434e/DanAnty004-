@@ -26,6 +26,7 @@ import {
   Layers,
 } from 'lucide-react';
 import { usePWAInstall } from '../hooks/usePWAInstall';
+import { ChristmasLightGarland, ChristmasCornerHolly } from './ChristmasDecorations';
 
 interface PhonePinBadgeModalProps {
   isOpen: boolean;
@@ -115,9 +116,13 @@ export function PhonePinBadgeModal({ isOpen, onClose }: PhonePinBadgeModalProps)
         aria-labelledby="pin-modal-title"
       >
         {/* Header */}
-        <div className="relative bg-gradient-to-r from-[#0f3d2e] via-[#14532d] to-[#7f1d1d] p-5 text-white flex items-center justify-between shadow-md">
-          <div className="flex items-center gap-3">
-            <div className="w-12 h-12 rounded-2xl bg-[#07251b] border-2 border-amber-300/80 flex items-center justify-center shadow-inner overflow-hidden p-0.5">
+        <div className="relative bg-gradient-to-r from-[#991b1b] via-[#b91c1c] to-[#5c0f0f] p-5 pt-6 text-white flex items-center justify-between shadow-md border-b-2 border-amber-300/60 overflow-hidden">
+          <div className="absolute top-0 inset-x-0 z-20 pt-0.5">
+            <ChristmasLightGarland />
+          </div>
+          <ChristmasCornerHolly className="w-12 h-12 absolute -bottom-2 -right-2 -rotate-90 opacity-75 pointer-events-none" />
+          <div className="relative z-10 flex items-center gap-3">
+            <div className="w-12 h-12 rounded-2xl bg-[#5c0f0f] border-2 border-amber-300/90 flex items-center justify-center shadow-inner overflow-hidden p-0.5">
               <img src="/icon.svg" alt="Dan anty004 Christmas Edition Icon" className="w-full h-full object-contain drop-shadow" />
             </div>
             <div>
@@ -133,7 +138,7 @@ export function PhonePinBadgeModal({ isOpen, onClose }: PhonePinBadgeModalProps)
           </div>
           <button
             onClick={onClose}
-            className="p-2 rounded-xl bg-emerald-950/50 hover:bg-emerald-950/80 text-emerald-100 hover:text-white transition"
+            className="relative z-10 p-2 rounded-xl bg-black/20 hover:bg-black/35 text-red-100 hover:text-white transition"
             aria-label="Close modal"
           >
             <X className="w-5 h-5" />
@@ -141,24 +146,24 @@ export function PhonePinBadgeModal({ isOpen, onClose }: PhonePinBadgeModalProps)
         </div>
 
         {/* Tab Navigation */}
-        <div className="flex border-b border-emerald-200/80 dark:border-slate-800 bg-emerald-50/40 dark:bg-slate-900/60 px-4 pt-2 overflow-x-auto no-scrollbar gap-1">
+        <div className="flex border-b border-red-200/80 dark:border-slate-800 bg-red-50/40 dark:bg-slate-900/60 px-4 pt-2 overflow-x-auto no-scrollbar gap-1">
           <button
             onClick={() => setActiveTab('webapp')}
             className={`pb-2.5 px-3 text-xs font-bold border-b-2 whitespace-nowrap transition flex items-center gap-1.5 ${
               activeTab === 'webapp'
-                ? 'border-red-700 text-[#0f3d2e] dark:text-amber-300'
-                : 'border-transparent text-slate-500 hover:text-[#0f3d2e] dark:text-slate-400'
+                ? 'border-[#991b1b] text-[#991b1b] dark:text-amber-300'
+                : 'border-transparent text-slate-500 hover:text-[#991b1b] dark:text-slate-400'
             }`}
           >
-            <Globe className="w-4 h-4 text-red-700" />
+            <Globe className="w-4 h-4 text-[#991b1b]" />
             Web App Mode
           </button>
           <button
             onClick={() => setActiveTab('preview')}
             className={`pb-2.5 px-3 text-xs font-bold border-b-2 whitespace-nowrap transition flex items-center gap-1.5 ${
               activeTab === 'preview'
-                ? 'border-red-700 text-[#0f3d2e] dark:text-amber-300'
-                : 'border-transparent text-slate-500 hover:text-[#0f3d2e] dark:text-slate-400'
+                ? 'border-[#991b1b] text-[#991b1b] dark:text-amber-300'
+                : 'border-transparent text-slate-500 hover:text-[#991b1b] dark:text-slate-400'
             }`}
           >
             <Smartphone className="w-4 h-4" />
@@ -168,8 +173,8 @@ export function PhonePinBadgeModal({ isOpen, onClose }: PhonePinBadgeModalProps)
             onClick={() => setActiveTab('instructions')}
             className={`pb-2.5 px-3 text-xs font-bold border-b-2 whitespace-nowrap transition flex items-center gap-1.5 ${
               activeTab === 'instructions'
-                ? 'border-red-700 text-[#0f3d2e] dark:text-amber-300'
-                : 'border-transparent text-slate-500 hover:text-[#0f3d2e] dark:text-slate-400'
+                ? 'border-[#991b1b] text-[#991b1b] dark:text-amber-300'
+                : 'border-transparent text-slate-500 hover:text-[#991b1b] dark:text-slate-400'
             }`}
           >
             <Download className="w-4 h-4" />
@@ -179,8 +184,8 @@ export function PhonePinBadgeModal({ isOpen, onClose }: PhonePinBadgeModalProps)
             onClick={() => setActiveTab('badging')}
             className={`pb-2.5 px-3 text-xs font-bold border-b-2 whitespace-nowrap transition flex items-center gap-1.5 ${
               activeTab === 'badging'
-                ? 'border-red-700 text-[#0f3d2e] dark:text-amber-300'
-                : 'border-transparent text-slate-500 hover:text-[#0f3d2e] dark:text-slate-400'
+                ? 'border-[#991b1b] text-[#991b1b] dark:text-amber-300'
+                : 'border-transparent text-slate-500 hover:text-[#991b1b] dark:text-slate-400'
             }`}
           >
             <Bell className="w-4 h-4" />
@@ -348,7 +353,7 @@ export function PhonePinBadgeModal({ isOpen, onClose }: PhonePinBadgeModalProps)
                 </div>
 
                 {/* Festive Christmas Wallpaper simulation */}
-                <div className="relative rounded-2xl bg-gradient-to-b from-[#07251b] via-[#0f3d2e] to-[#450a0a] p-4 border border-amber-300/25 min-h-[260px] flex flex-col justify-between">
+                <div className="relative rounded-2xl bg-gradient-to-b from-[#7f1d1d] via-[#991b1b] to-[#14532d] p-4 border border-amber-300/35 min-h-[260px] flex flex-col justify-between">
                   {/* Top phone clock & signals */}
                   <div className="flex justify-between items-center text-[11px] text-slate-300 font-medium px-1">
                     <span>9:41</span>
@@ -371,7 +376,7 @@ export function PhonePinBadgeModal({ isOpen, onClose }: PhonePinBadgeModalProps)
 
                       {/* CENTER HERO: Dan anty004 Christmas Edition Icon */}
                       <div className="flex flex-col items-center gap-1.5 transform hover:scale-105 transition cursor-pointer">
-                        <div className="relative w-16 h-16 rounded-2xl bg-gradient-to-br from-[#14532d] to-[#07251b] border-2 border-red-600 shadow-xl shadow-black/50 flex items-center justify-center p-0.5 overflow-visible">
+                        <div className="relative w-16 h-16 rounded-2xl bg-gradient-to-br from-[#dc2626] to-[#5c0f0f] border-2 border-amber-300 shadow-xl shadow-black/50 flex items-center justify-center p-0.5 overflow-visible">
                           <img src="/icon.svg" alt="Dan anty004 Christmas Icon" className="w-full h-full object-contain rounded-xl" />
                           
                           {/* Live Dynamic Badge Counter */}
@@ -410,7 +415,7 @@ export function PhonePinBadgeModal({ isOpen, onClose }: PhonePinBadgeModalProps)
                 {isInstallable ? (
                   <button
                     onClick={handleInstallClick}
-                    className="w-full py-2.5 px-4 bg-[#0f3d2e] hover:bg-red-700 text-white font-bold rounded-xl flex items-center justify-center gap-2 shadow-lg transition transform active:scale-95"
+                    className="w-full py-2.5 px-4 bg-[#991b1b] hover:bg-[#15803d] text-white font-bold rounded-xl flex items-center justify-center gap-2 shadow-lg transition transform active:scale-95"
                   >
                     <Download className="w-4 h-4 text-amber-300" />
                     Install Christmas App
@@ -419,7 +424,7 @@ export function PhonePinBadgeModal({ isOpen, onClose }: PhonePinBadgeModalProps)
                   <a
                     href="/icon-1080x1080.png"
                     download="dan-anty004-christmas-badge-1080x1080.png"
-                    className="w-full py-2.5 px-4 bg-[#0f3d2e] hover:bg-red-700 text-white font-bold rounded-xl flex items-center justify-center gap-2 shadow-lg transition transform active:scale-95"
+                    className="w-full py-2.5 px-4 bg-[#991b1b] hover:bg-[#15803d] text-white font-bold rounded-xl flex items-center justify-center gap-2 shadow-lg transition transform active:scale-95"
                   >
                     <Download className="w-4 h-4 text-amber-300" />
                     Download 1080px Christmas Badge
