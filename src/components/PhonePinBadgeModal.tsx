@@ -115,25 +115,19 @@ export function PhonePinBadgeModal({ isOpen, onClose }: PhonePinBadgeModalProps)
         aria-labelledby="pin-modal-title"
       >
         {/* Header */}
-        <div className="relative bg-gradient-to-r from-emerald-900 via-emerald-800 to-teal-900 p-5 text-white flex items-center justify-between shadow-md">
+        <div className="relative bg-gradient-to-r from-[#0f3d2e] via-[#14532d] to-[#7f1d1d] p-5 text-white flex items-center justify-between shadow-md">
           <div className="flex items-center gap-3">
-            <div className="w-12 h-12 rounded-2xl bg-emerald-950/60 border border-amber-400/70 flex items-center justify-center shadow-inner overflow-hidden p-1">
-              <img src="/icon.svg" alt="Dan anty004 Badge" className="w-full h-full object-contain drop-shadow" />
+            <div className="w-12 h-12 rounded-2xl bg-[#07251b] border-2 border-amber-300/80 flex items-center justify-center shadow-inner overflow-hidden p-0.5">
+              <img src="/icon.svg" alt="Dan anty004 Christmas Edition Icon" className="w-full h-full object-contain drop-shadow" />
             </div>
             <div>
               <div className="flex items-center gap-2 flex-wrap">
                 <h2 id="pin-modal-title" className="text-xl font-extrabold tracking-tight text-white flex items-center gap-1.5 font-['Outfit',sans-serif]">
                   Dan anty004
                 </h2>
-                <span className="px-2 py-0.5 text-[10px] font-black uppercase tracking-wider bg-amber-400 text-slate-950 rounded-full shadow-xs">
-                  Web Application
-                </span>
-                <span className="px-2 py-0.5 text-[10px] font-black uppercase tracking-wider bg-emerald-700/80 text-emerald-100 rounded-full border border-emerald-400/40">
-                  Phone Badge Ready
-                </span>
               </div>
-              <p className="text-xs text-emerald-100/90 mt-0.5">
-                Official Web Application & Standalone Phone Launcher Badge
+              <p className="text-xs text-amber-200 mt-0.5">
+                Christmas Edition · Web Application &amp; Phone Launcher Icon
               </p>
             </div>
           </div>
@@ -375,22 +369,17 @@ export function PhonePinBadgeModal({ isOpen, onClose }: PhonePinBadgeModalProps)
                         <span className="text-[10px] text-slate-300">Books</span>
                       </div>
 
-                      {/* CENTER HERO: Dan anty004 */}
+                      {/* CENTER HERO: Dan anty004 Christmas Edition Icon */}
                       <div className="flex flex-col items-center gap-1.5 transform hover:scale-105 transition cursor-pointer">
-                        <div className="relative w-15 h-15 rounded-2xl bg-gradient-to-br from-emerald-800 to-emerald-950 border-2 border-amber-400 shadow-xl shadow-emerald-950/60 flex items-center justify-center p-1 overflow-visible">
-                          <img src="/icon.svg" alt="Dan anty004" className="w-full h-full object-contain" />
+                        <div className="relative w-16 h-16 rounded-2xl bg-gradient-to-br from-[#14532d] to-[#07251b] border-2 border-red-600 shadow-xl shadow-black/50 flex items-center justify-center p-0.5 overflow-visible">
+                          <img src="/icon.svg" alt="Dan anty004 Christmas Icon" className="w-full h-full object-contain rounded-xl" />
                           
                           {/* Live Dynamic Badge Counter */}
                           {testCount > 0 && (
-                            <span className="absolute -top-1.5 -right-1.5 min-w-[20px] h-5 px-1 bg-red-600 border border-white text-white text-[10px] font-black rounded-full flex items-center justify-center shadow-lg animate-pulse">
+                            <span className="absolute -top-1.5 -right-1.5 min-w-[20px] h-5 px-1 bg-red-600 border border-white text-white text-[10px] font-black rounded-full flex items-center justify-center shadow-lg">
                               {testCount}
                             </span>
                           )}
-
-                          {/* Gold Crest Verified Ribbon */}
-                          <div className="absolute -bottom-1 inset-x-1 h-3 bg-amber-400 text-slate-950 text-[7px] font-black tracking-wider uppercase flex items-center justify-center rounded-sm shadow">
-                            004
-                          </div>
                         </div>
                         <span className="text-[11px] font-bold text-white tracking-tight drop-shadow font-['Outfit',sans-serif]">
                           Dan anty004

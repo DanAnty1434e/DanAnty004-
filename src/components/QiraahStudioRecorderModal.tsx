@@ -99,6 +99,8 @@ export function QiraahStudioRecorderModal({
   const [recordingsList, setRecordingsList] = useState<UserRecordedRecitation[]>([]);
   const [playingLibraryId, setPlayingLibraryId] = useState<string | null>(null);
   const [activeVoiceId, setActiveVoiceId] = useState<string | null>(getActiveUserRecordingVoiceId());
+  const [confirmDeleteId, setConfirmDeleteId] = useState<string | null>(null);
+  const [recordedMimeType, setRecordedMimeType] = useState<string>('audio/webm');
 
   // Refs for audio handling
   const mediaRecorderRef = useRef<MediaRecorder | null>(null);
@@ -121,13 +123,24 @@ export function QiraahStudioRecorderModal({
     return () => unsub();
   }, []);
 
+  // Sync props when modal opens
+  useEffect(() => {
+    if (isOpen) {
+      setSelectedQiraah(activeQiraahId);
+      setSelectedRiwayah(activeRiwayahId);
+      setSelectedSurah(initialSurahNumber);
+      setSelectedAyah(initialAyahNumber ? initialAyahNumber.toString() : '');
+      setConfirmDeleteId(null);
+    }
+  }, [isOpen, activeQiraahId, activeRiwayahId, initialSurahNumber, initialAyahNumber]);
+
   // Sync Riwayah when Qiraah changes
   useEffect(() => {
     const qiraah = getQiraahById(selectedQiraah);
     if (!qiraah.riwayatIds.includes(selectedRiwayah)) {
       setSelectedRiwayah(qiraah.riwayatIds[0]);
     }
-  }, [selectedQiraah]);
+  }, [selectedQiraah, selectedRiwayah]);
 
   // Clean up media on unmount
   useEffect(() => {
@@ -165,8 +178,14 @@ export function QiraahStudioRecorderModal({
 
       const canvas = canvasRef.current;
       if (!canvas) return;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const cssWidth = canvas.clientWidth || 640;
+      const cssHeight = canvas.clientHeight || 96;
+      canvas.width = Math.round(cssWidth * dpr);
+      canvas.height = Math.round(cssHeight * dpr);
       const canvasCtx = canvas.getContext('2d');
       if (!canvasCtx) return;
+      canvasCtx.scale(dpr, dpr);
 
       const bufferLength = analyser.frequencyBinCount;
       const dataArray = new Uint8Array(bufferLength);
@@ -175,27 +194,25 @@ export function QiraahStudioRecorderModal({
         animationFrameRef.current = requestAnimationFrame(draw);
         analyser.getByteFrequencyData(dataArray);
 
-        canvasCtx.fillStyle = '#0f172a'; // slate-900
-        canvasCtx.fillRect(0, 0, canvas.width, canvas.height);
+        canvasCtx.fillStyle = '#0f172a';
+        canvasCtx.fillRect(0, 0, cssWidth, cssHeight);
 
-        const barWidth = (canvas.width / bufferLength) * 2;
-        let barHeight: number;
+        const barWidth = (cssWidth / bufferLength) * 0.82;
+        const gap = (cssWidth / bufferLength) * 0.18;
         let x = 0;
 
         for (let i = 0; i < bufferLength; i++) {
-          barHeight = (dataArray[i] / 255) * canvas.height * 0.9;
-
-          // Gradient color from emerald to amber
-          const r = Math.min(255, 16 + (dataArray[i] * 0.8));
-          const g = Math.min(255, 185 + (dataArray[i] * 0.3));
-          const b = Math.min(255, 129 + (dataArray[i] * 0.1));
+          const barHeight = Math.max(4, (dataArray[i] / 255) * cssHeight * 0.88);
+          const r = Math.min(255, Math.round(16 + dataArray[i] * 0.7));
+          const g = Math.min(255, Math.round(185 + dataArray[i] * 0.28));
+          const b = Math.min(255, Math.round(129 + dataArray[i] * 0.12));
           canvasCtx.fillStyle = `rgb(${r}, ${g}, ${b})`;
 
           canvasCtx.beginPath();
-          canvasCtx.roundRect(x, canvas.height - barHeight, barWidth - 2, barHeight, 4);
+          canvasCtx.roundRect(x, cssHeight - barHeight, Math.max(2, barWidth), barHeight, 4);
           canvasCtx.fill();
 
-          x += barWidth + 1;
+          x += barWidth + gap;
         }
       };
 
@@ -217,23 +234,50 @@ export function QiraahStudioRecorderModal({
         return;
       }
 
-      const stream = await navigator.mediaDevices.getUserMedia({
-        audio: {
-          echoCancellation: true,
-          noiseSuppression: true,
-          autoGainControl: true,
-        },
-      });
+      let stream: MediaStream;
+      try {
+        stream = await navigator.mediaDevices.getUserMedia({
+          audio: {
+            sampleRate: { ideal: 48000 },
+            channelCount: { ideal: 1 },
+            echoCancellation: true,
+            noiseSuppression: true,
+            autoGainControl: true,
+          },
+        });
+      } catch {
+        stream = await navigator.mediaDevices.getUserMedia({
+          audio: {
+            echoCancellation: true,
+            noiseSuppression: true,
+            autoGainControl: true,
+          },
+        });
+      }
 
       streamRef.current = stream;
       setMicPermission('granted');
       setupVisualizer(stream);
 
-      // Setup MediaRecorder
+      // Setup high-bitrate studio MediaRecorder (256 kbps)
       const mimeTypes = ['audio/webm;codecs=opus', 'audio/webm', 'audio/ogg;codecs=opus', 'audio/mp4'];
-      const supportedMime = mimeTypes.find((m) => MediaRecorder.isTypeSupported(m)) || '';
+      const supportedMime =
+        typeof MediaRecorder.isTypeSupported === 'function'
+          ? mimeTypes.find((m) => MediaRecorder.isTypeSupported(m)) || ''
+          : '';
 
-      const recorder = new MediaRecorder(stream, supportedMime ? { mimeType: supportedMime } : undefined);
+      let recorder: MediaRecorder;
+      try {
+        recorder = new MediaRecorder(stream, {
+          ...(supportedMime ? { mimeType: supportedMime } : {}),
+          audioBitsPerSecond: 256_000,
+        });
+      } catch {
+        recorder = new MediaRecorder(stream, supportedMime ? { mimeType: supportedMime } : undefined);
+      }
+
+      const finalMime = recorder.mimeType || supportedMime || 'audio/webm';
+      setRecordedMimeType(finalMime);
       mediaRecorderRef.current = recorder;
       audioChunksRef.current = [];
 
@@ -244,10 +288,12 @@ export function QiraahStudioRecorderModal({
       };
 
       recorder.onstop = () => {
-        const audioBlob = new Blob(audioChunksRef.current, {
-          type: supportedMime || 'audio/webm',
-        });
+        const audioBlob = new Blob(audioChunksRef.current, { type: finalMime });
         setRecordedBlob(audioBlob);
+        if (previewAudioRef.current) {
+          previewAudioRef.current.pause();
+          previewAudioRef.current = null;
+        }
 
         const reader = new FileReader();
         reader.onloadend = () => {
@@ -312,10 +358,13 @@ export function QiraahStudioRecorderModal({
     stopTracks();
     if (previewAudioRef.current) {
       previewAudioRef.current.pause();
+      previewAudioRef.current = null;
     }
     setRecordedAudioUrl(null);
     setRecordedBlob(null);
     setIsPlayingPreview(false);
+    setPreviewCurrentTime(0);
+    setPreviewDuration(0);
     setRecordDuration(0);
     setSaveSuccessNotice(null);
   };
@@ -805,22 +854,29 @@ export function QiraahStudioRecorderModal({
                         <span>Save to Library Only</span>
                       </button>
 
-                      {recordedBlob && (
-                        <button
-                          type="button"
-                          onClick={() => {
-                            const link = document.createElement('a');
-                            link.href = recordedAudioUrl;
-                            link.download = `my_qiraah_surah_${selectedSurah}_${selectedRiwayah}.webm`;
-                            link.click();
-                          }}
-                          className="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-750 text-slate-300 border border-slate-700 font-bold transition flex items-center gap-1.5"
-                          title="Download Audio File (.webm)"
-                        >
-                          <Download className="w-3.5 h-3.5" />
-                          <span>Export .webm</span>
-                        </button>
-                      )}
+                      {recordedBlob && (() => {
+                        const ext = recordedMimeType.includes('mp4')
+                          ? 'mp4'
+                          : recordedMimeType.includes('ogg')
+                          ? 'ogg'
+                          : 'webm';
+                        return (
+                          <button
+                            type="button"
+                            onClick={() => {
+                              const link = document.createElement('a');
+                              link.href = recordedAudioUrl;
+                              link.download = `my_qiraah_surah_${selectedSurah}_${selectedRiwayah}.${ext}`;
+                              link.click();
+                            }}
+                            className="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 font-bold transition flex items-center gap-1.5"
+                            title={`Download Audio File (.${ext})`}
+                          >
+                            <Download className="w-3.5 h-3.5" />
+                            <span>Export .{ext}</span>
+                          </button>
+                        );
+                      })()}
                     </div>
                   </div>
                 )}
@@ -944,19 +1000,37 @@ export function QiraahStudioRecorderModal({
                               <Download className="w-3.5 h-3.5" />
                             </button>
 
-                            {/* Delete */}
-                            <button
-                              type="button"
-                              onClick={() => {
-                                if (confirm(`Delete recording "${rec.title}"?`)) {
-                                  deleteUserRecording(rec.id);
-                                }
-                              }}
-                              className="p-1.5 rounded-lg bg-slate-900 hover:bg-rose-950 text-slate-400 hover:text-rose-300 border border-slate-700 transition"
-                              title="Delete Recording"
-                            >
-                              <Trash2 className="w-3.5 h-3.5" />
-                            </button>
+                            {/* Delete (inline two-step confirmation — no blocked browser confirm dialog) */}
+                            {confirmDeleteId === rec.id ? (
+                              <div className="flex items-center gap-1">
+                                <button
+                                  type="button"
+                                  onClick={() => {
+                                    deleteUserRecording(rec.id);
+                                    setConfirmDeleteId(null);
+                                  }}
+                                  className="px-2 py-1 rounded-lg bg-rose-600 hover:bg-rose-500 text-white text-[10px] font-bold transition"
+                                >
+                                  Delete
+                                </button>
+                                <button
+                                  type="button"
+                                  onClick={() => setConfirmDeleteId(null)}
+                                  className="px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-[10px] font-bold transition"
+                                >
+                                  Cancel
+                                </button>
+                              </div>
+                            ) : (
+                              <button
+                                type="button"
+                                onClick={() => setConfirmDeleteId(rec.id)}
+                                className="p-1.5 rounded-lg bg-slate-900 hover:bg-rose-950 text-slate-400 hover:text-rose-300 border border-slate-700 transition"
+                                title="Delete Recording"
+                              >
+                                <Trash2 className="w-3.5 h-3.5" />
+                              </button>
+                            )}
 
                             {/* Apply Button */}
                             <button

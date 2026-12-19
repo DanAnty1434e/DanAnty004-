@@ -111,7 +111,8 @@ export function Navbar({
     } catch {}
   };
   return (
-    <header className="sticky top-0 z-40 w-full bg-white border-b border-slate-200 shadow-2xs">
+    <header className="sticky top-0 z-40 w-full bg-white/95 backdrop-blur-md border-b border-emerald-900/15 shadow-2xs">
+      <div className="w-full h-1 bg-gradient-to-r from-[#0f3d2e] via-red-700 to-[#0f3d2e]" aria-hidden="true" />
       <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16 gap-2 sm:gap-4">
           
@@ -120,11 +121,11 @@ export function Navbar({
             <button
               id="brand-logo-btn"
               onClick={() => onNavigate('home')}
-              className="flex items-center space-x-2.5 sm:space-x-3 group text-left focus:outline-hidden"
-              title="Dan anty004 Web Application - Home"
+              className="flex items-center space-x-2.5 sm:space-x-3 group text-left focus:outline-hidden whitespace-nowrap shrink-0"
+              title="Dan anty004 Christmas Edition - Home"
             >
-              <div className="relative w-9 h-9 sm:w-10 sm:h-10 rounded-2xl bg-gradient-to-br from-emerald-800 to-emerald-950 border border-amber-400/80 flex items-center justify-center p-1 text-white shadow-xs group-hover:scale-105 transition-transform overflow-visible">
-                <img src="/icon.svg" alt="Dan anty004 Badge" className="w-full h-full object-contain drop-shadow" />
+              <div className="relative w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-gradient-to-br from-[#14532d] to-[#07251b] border-2 border-red-600/80 flex items-center justify-center p-0.5 text-white shadow-sm group-hover:scale-105 transition-transform overflow-visible">
+                <img src="/icon.svg" alt="Dan anty004 Christmas Icon" className="w-full h-full object-contain drop-shadow" />
                 {badgeCount > 0 && (
                   <span className="absolute -top-1 -right-1 min-w-[16px] h-4 px-0.5 bg-red-600 border border-white text-white text-[8px] font-black rounded-full flex items-center justify-center shadow">
                     {badgeCount}
@@ -132,19 +133,13 @@ export function Navbar({
                 )}
               </div>
               <div>
-                <div className="flex items-center gap-1.5 flex-wrap">
-                  <span className="font-extrabold text-lg sm:text-xl tracking-tight text-slate-900 font-['Outfit',sans-serif]">
-                    Dan anty<span className="text-emerald-700">004</span>
-                  </span>
-                  <span className="inline-flex items-center px-1.5 py-0.2 text-[8px] font-black uppercase tracking-wider bg-emerald-600 text-white rounded shadow-2xs">
-                    Web App
-                  </span>
-                  <span className="hidden sm:inline-flex items-center px-1.5 py-0.2 text-[8px] font-black uppercase tracking-wider bg-amber-400/90 text-slate-950 rounded shadow-2xs">
-                    Badge
+                <div className="flex items-center gap-1.5">
+                  <span className="font-extrabold text-lg sm:text-xl tracking-tight text-[#0f3d2e] font-['Outfit',sans-serif]">
+                    Dan anty<span className="text-red-700">004</span>
                   </span>
                 </div>
-                <span className="text-[9px] sm:text-[10px] block text-slate-400 font-semibold leading-none mt-0.5">
-                  Universal Academy & Holy Quran Web Application
+                <span className="text-[10px] block text-slate-500 font-semibold leading-none mt-0.5">
+                  Christmas Edition · Academy &amp; Qur'an
                 </span>
               </div>
             </button>
@@ -168,10 +163,10 @@ export function Navbar({
               <button
                 id="nav-home-btn"
                 onClick={() => onNavigate('home')}
-                className={`px-2.5 py-2 rounded-xl text-xs font-bold transition-colors ${
+                className={`px-2.5 py-2 rounded-xl text-xs font-bold transition-colors whitespace-nowrap shrink-0 ${
                   activeView === 'home' || activeView === 'subject'
-                    ? 'bg-indigo-50 text-indigo-600'
-                    : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50'
+                    ? 'bg-red-50 text-red-800 border border-red-200/80'
+                    : 'text-slate-600 hover:text-[#0f3d2e] hover:bg-emerald-50/70'
                 }`}
               >
                 Subjects
@@ -180,10 +175,10 @@ export function Navbar({
               <button
                 id="nav-topics-btn"
                 onClick={() => onNavigate('topics')}
-                className={`px-2.5 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 transition-colors ${
+                className={`px-2.5 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 transition-colors whitespace-nowrap shrink-0 ${
                   activeView === 'topics'
-                    ? 'bg-indigo-50 text-indigo-600'
-                    : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50'
+                    ? 'bg-red-50 text-red-800 border border-red-200/80'
+                    : 'text-slate-600 hover:text-[#0f3d2e] hover:bg-emerald-50/70'
                 }`}
               >
                 <Layers className="w-3.5 h-3.5" />
@@ -406,12 +401,12 @@ export function Navbar({
             <button
               id="open-webapp-badge-btn"
               onClick={onOpenPhonePinModal}
-              className={`relative flex items-center space-x-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl border text-xs font-bold transition shadow-2xs group ${
+              className={`relative flex items-center space-x-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl border text-xs font-bold transition shadow-2xs group whitespace-nowrap shrink-0 ${
                 isInstalled
                   ? 'bg-emerald-50 hover:bg-emerald-100 border-emerald-300 text-emerald-900'
-                  : 'bg-gradient-to-r from-emerald-700 via-emerald-600 to-teal-700 hover:from-emerald-800 hover:to-teal-800 text-white border-emerald-600'
+                  : 'bg-gradient-to-r from-red-700 via-red-700 to-[#0f3d2e] hover:from-red-800 hover:to-[#14532d] text-white border-amber-300/60'
               }`}
-              title="Dan anty004 Web Application & Standalone Phone Launcher Badge"
+              title="Dan anty004 Christmas Edition Web Application & Phone Icon"
             >
               <Globe className={`w-3.5 h-3.5 ${isInstalled ? 'text-emerald-700' : 'text-amber-300'} group-hover:rotate-12 transition-transform`} />
               <span className="hidden sm:inline">
@@ -420,7 +415,7 @@ export function Navbar({
               <span className={`px-1.5 py-0.2 rounded text-[9px] font-black uppercase tracking-wider ${
                 isInstalled ? 'bg-emerald-200 text-emerald-950' : 'bg-amber-400 text-slate-950'
               }`}>
-                Badge
+                Icon
               </span>
               {badgeCount > 0 && (
                 <span className="absolute -top-1.5 -right-1 min-w-[17px] h-4 px-1 bg-red-600 border border-white text-white text-[8px] font-black rounded-full flex items-center justify-center shadow">
@@ -447,10 +442,10 @@ export function Navbar({
             <button
               id="view-xp-dashboard-btn"
               onClick={() => onNavigate('dashboard')}
-              className="flex items-center space-x-1.5 pl-2 pr-1.5 py-1 bg-slate-50 hover:bg-slate-100 border border-slate-200 rounded-2xl transition text-left"
+              className="flex items-center space-x-1.5 pl-2 pr-1.5 py-1 bg-slate-50 hover:bg-emerald-50 border border-slate-200 rounded-2xl transition text-left shrink-0"
               title="View your Level & XP Breakdown"
             >
-              <div className="w-7 h-7 rounded-full bg-indigo-600 text-white flex items-center justify-center font-bold text-xs shadow-2xs">
+              <div className="w-7 h-7 rounded-full bg-[#0f3d2e] border border-amber-300/70 text-white flex items-center justify-center font-bold text-xs shadow-2xs">
                 L{progress.level}
               </div>
             </button>

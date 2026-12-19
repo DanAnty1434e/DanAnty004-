@@ -2,29 +2,56 @@ const fs = require('fs');
 const path = require('path');
 const zlib = require('zlib');
 
-// Minimal PNG generator for solid/gradient/badge icons
+// High-quality PNG generator with 2x2 supersampling anti-aliasing for crisp HD icons
 function createPNG(width, height, pixelFn) {
-  // RGBA buffer with filter byte 0 per scanline
   const rowSize = width * 4 + 1;
   const rawData = Buffer.alloc(height * rowSize);
+  const samples = [
+    [0.25, 0.25],
+    [0.75, 0.25],
+    [0.25, 0.75],
+    [0.75, 0.75],
+  ];
 
   for (let y = 0; y < height; y++) {
     const rowOffset = y * rowSize;
     rawData[rowOffset] = 0; // Filter type 0 (None)
 
     for (let x = 0; x < width; x++) {
-      const [r, g, b, a] = pixelFn(x, y, width, height);
+      let sumR = 0;
+      let sumG = 0;
+      let sumB = 0;
+      let sumA = 0;
+
+      for (let s = 0; s < samples.length; s++) {
+        const [ox, oy] = samples[s];
+        const [sr, sg, sb, sa] = pixelFn(x + ox, y + oy, width, height);
+        const alphaWeight = sa / 255;
+        sumR += sr * alphaWeight;
+        sumG += sg * alphaWeight;
+        sumB += sb * alphaWeight;
+        sumA += sa;
+      }
+
+      const avgA = Math.round(sumA / 4);
       const pxOffset = rowOffset + 1 + x * 4;
-      rawData[pxOffset] = r;
-      rawData[pxOffset + 1] = g;
-      rawData[pxOffset + 2] = b;
-      rawData[pxOffset + 3] = a;
+      if (avgA > 0) {
+        const totalWeight = sumA / 255;
+        rawData[pxOffset] = Math.min(255, Math.round(sumR / totalWeight));
+        rawData[pxOffset + 1] = Math.min(255, Math.round(sumG / totalWeight));
+        rawData[pxOffset + 2] = Math.min(255, Math.round(sumB / totalWeight));
+        rawData[pxOffset + 3] = avgA;
+      } else {
+        rawData[pxOffset] = 0;
+        rawData[pxOffset + 1] = 0;
+        rawData[pxOffset + 2] = 0;
+        rawData[pxOffset + 3] = 0;
+      }
     }
   }
 
   const compressed = zlib.deflateSync(rawData);
 
-  // Helper to calculate CRC32
   const crcTable = [];
   for (let n = 0; n < 256; n++) {
     let c = n;
@@ -53,100 +80,199 @@ function createPNG(width, height, pixelFn) {
     return Buffer.concat([len, typeAndData, crc]);
   }
 
-  // PNG Signature
   const signature = Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]);
 
-  // IHDR Chunk
   const ihdr = Buffer.alloc(13);
   ihdr.writeUInt32BE(width, 0);
   ihdr.writeUInt32BE(height, 4);
-  ihdr[8] = 8; // 8-bit depth
-  ihdr[9] = 6; // RGBA color
-  ihdr[10] = 0; // compression
-  ihdr[11] = 0; // filter
-  ihdr[12] = 0; // interlace
+  ihdr[8] = 8;
+  ihdr[9] = 6;
+  ihdr[10] = 0;
+  ihdr[11] = 0;
+  ihdr[12] = 0;
 
-  const ihdrChunk = makeChunk('IHDR', ihdr);
-  const idatChunk = makeChunk('IDAT', compressed);
-  const iendChunk = makeChunk('IEND', Buffer.alloc(0));
-
-  return Buffer.concat([signature, ihdrChunk, idatChunk, iendChunk]);
+  return Buffer.concat([
+    signature,
+    makeChunk('IHDR', ihdr),
+    makeChunk('IDAT', compressed),
+    makeChunk('IEND', Buffer.alloc(0)),
+  ]);
 }
 
-// Badge drawing function
-function badgePixel(x, y, w, h, isMaskable = false) {
-  const cx = w / 2;
-  const cy = h / 2;
-  const dx = x - cx;
-  const dy = y - cy;
+function insideTriangle(px, py, ax, ay, bx, by, cx, cy) {
+  const v0x = cx - ax;
+  const v0y = cy - ay;
+  const v1x = bx - ax;
+  const v1y = by - ay;
+  const v2x = px - ax;
+  const v2y = py - ay;
+
+  const dot00 = v0x * v0x + v0y * v0y;
+  const dot01 = v0x * v1x + v0y * v1y;
+  const dot02 = v0x * v2x + v0y * v2y;
+  const dot11 = v1x * v1x + v1y * v1y;
+  const dot12 = v1x * v2x + v1y * v2y;
+
+  const invDenom = 1 / (dot00 * dot11 - dot01 * dot01);
+  const u = (dot11 * dot02 - dot01 * dot12) * invDenom;
+  const v = (dot00 * dot12 - dot01 * dot02) * invDenom;
+  return u >= 0 && v >= 0 && u + v <= 1;
+}
+
+// Christmas Edition Badge Drawing
+function christmasBadgePixel(x, y, w, h, isMaskable = false) {
+  const nx = x / w;
+  const ny = y / h;
+  const dx = nx - 0.5;
+  const dy = ny - 0.5;
   const dist = Math.sqrt(dx * dx + dy * dy);
 
-  // Background gradient: Emerald green (#064e3b -> #022c22)
-  const normY = y / h;
-  let r = Math.round(6 + (2 - 6) * normY);
-  let g = Math.round(78 + (44 - 78) * normY);
-  let b = Math.round(59 + (34 - 59) * normY);
-  let a = 255;
-
+  // Squircle mask for non-maskable icons
   if (!isMaskable) {
-    // Rounded squircle corner mask for standard icon
-    const radius = w * 0.22;
-    const qx = Math.max(0, Math.abs(dx) - (w / 2 - radius));
-    const qy = Math.max(0, Math.abs(dy) - (h / 2 - radius));
-    const cornerDist = Math.sqrt(qx * qx + qy * qy);
-    if (cornerDist > radius) {
+    const rad = 0.22;
+    const qx = Math.max(0, Math.abs(dx) - (0.5 - rad));
+    const qy = Math.max(0, Math.abs(dy) - (0.5 - rad));
+    if (Math.sqrt(qx * qx + qy * qy) > rad) {
       return [0, 0, 0, 0];
     }
   }
 
-  // Golden Outer Rim (radius ~ 42% of width)
-  const rimRadius = w * 0.40;
-  if (Math.abs(dist - rimRadius) < w * 0.02) {
-    // Gold gradient
-    return [245, 158, 11, 255]; // #f59e0b
+  // Deep evergreen background gradient (#14532d -> #07251b)
+  let r = Math.round(20 + (7 - 20) * ny);
+  let g = Math.round(83 + (37 - 83) * ny);
+  let b = Math.round(45 + (27 - 45) * ny);
+  const a = 255;
+
+  // Outer crimson festive border & inner gold trim
+  const edgeDist = Math.max(Math.abs(dx), Math.abs(dy));
+  if (!isMaskable && edgeDist > 0.445) {
+    return [185, 28, 28, 255]; // #b91c1c crimson
+  }
+  if (!isMaskable && edgeDist > 0.432) {
+    return [245, 158, 11, 255]; // #f59e0b gold
   }
 
-  // Inner circular emblem fill (radius ~ 36% of width)
-  const innerRadius = w * 0.36;
-  if (dist < innerRadius) {
-    // Dark emerald medallion core (#03261e)
-    r = 3;
-    g = 38;
-    b = 30;
+  // Medallion center at (0.5, 0.45)
+  const mdx = nx - 0.5;
+  const mdy = ny - 0.45;
+  const mdist = Math.sqrt(mdx * mdx + mdy * mdy);
 
-    // Gold inner dashed/dotted ring
-    const ringDist = Math.abs(dist - w * 0.33);
-    if (ringDist < w * 0.008) {
-      const angle = Math.atan2(dy, dx);
-      if (Math.sin(angle * 16) > 0) {
-        return [254, 240, 138, 255]; // Gold dots
+  if (mdist < 0.31 && mdist > 0.295) {
+    return [245, 158, 11, 255]; // Gold medallion ring
+  }
+
+  if (mdist < 0.295) {
+    // Deep pine night inside medallion
+    r = 6;
+    g = 34;
+    b = 25;
+
+    // Subtle crimson dashed ring
+    if (Math.abs(mdist - 0.27) < 0.008) {
+      const angle = Math.atan2(mdy, mdx);
+      if (Math.sin(angle * 14) > 0) {
+        return [220, 38, 38, 255];
       }
     }
 
-    // Top gold star emblem
-    const starDy = dy + innerRadius * 0.55;
-    const starDist = Math.sqrt(dx * dx + starDy * starDy);
-    if (starDist < w * 0.05) {
-      return [251, 191, 36, 255];
-    }
-
-    // Central Open Quran Book silhouette
-    const bookY = dy - innerRadius * 0.08;
-    if (Math.abs(bookY) < w * 0.12 && Math.abs(dx) < w * 0.22) {
-      // White/Parchment book pages
-      if (Math.abs(dx) > w * 0.012) {
-        return [248, 250, 252, 255]; // Pure crisp book page
-      } else {
-        return [217, 119, 6, 255]; // Amber spine
+    // Soft snowflakes inside medallion
+    const snowPoints = [
+      [0.32, 0.29, 0.011],
+      [0.68, 0.31, 0.012],
+      [0.27, 0.46, 0.009],
+      [0.72, 0.48, 0.01],
+      [0.34, 0.58, 0.008],
+      [0.66, 0.56, 0.009],
+    ];
+    for (const [sx, sy, sr] of snowPoints) {
+      const sd = Math.hypot(nx - sx, ny - sy);
+      if (sd < sr) {
+        return [255, 255, 255, 255];
       }
     }
 
-    // Golden Ribbon Banner across lower half
-    const bannerY = dy - innerRadius * 0.45;
-    if (Math.abs(bannerY) < w * 0.09 && Math.abs(dx) < w * 0.34) {
-      // Golden Ribbon
+    // Golden tree-topper star
+    const starD = Math.hypot(nx - 0.5, ny - 0.215);
+    if (starD < 0.045) {
+      const angle = Math.atan2(ny - 0.215, nx - 0.5);
+      const starRad = 0.022 + 0.022 * Math.max(0, Math.cos(angle * 5 - Math.PI / 2));
+      if (starD < starRad) {
+        return [254, 240, 138, 255];
+      }
+    }
+
+    // Three-tier evergreen Christmas tree
+    const inTop = insideTriangle(nx, ny, 0.5, 0.23, 0.39, 0.38, 0.61, 0.38);
+    const inMid = insideTriangle(nx, ny, 0.5, 0.29, 0.33, 0.49, 0.67, 0.49);
+    const inBot = insideTriangle(nx, ny, 0.5, 0.37, 0.28, 0.60, 0.72, 0.60);
+
+    if (inTop || inMid || inBot) {
+      // Brighter emerald green on left, deeper pine on right for crisp shading
+      r = nx < 0.5 ? 28 : 16;
+      g = nx < 0.5 ? 148 : 108;
+      b = nx < 0.5 ? 70 : 50;
+
+      // Festive ornaments (crimson & gold)
+      const ornaments = [
+        [0.47, 0.33, 0.015, [239, 68, 68, 255]],
+        [0.54, 0.36, 0.014, [254, 240, 138, 255]],
+        [0.43, 0.44, 0.017, [245, 158, 11, 255]],
+        [0.51, 0.43, 0.018, [220, 38, 38, 255]],
+        [0.58, 0.45, 0.016, [56, 189, 248, 255]],
+        [0.38, 0.54, 0.019, [220, 38, 38, 255]],
+        [0.46, 0.56, 0.017, [254, 240, 138, 255]],
+        [0.54, 0.53, 0.019, [239, 68, 68, 255]],
+        [0.62, 0.55, 0.017, [245, 158, 11, 255]],
+      ];
+      for (const [ox, oy, or, col] of ornaments) {
+        if (Math.hypot(nx - ox, ny - oy) < or) {
+          return col;
+        }
+      }
+    }
+
+    // Tree trunk
+    if (nx >= 0.46 && nx <= 0.54 && ny >= 0.60 && ny <= 0.67) {
+      return [120, 53, 15, 255];
+    }
+
+    // Gift boxes beside trunk
+    if (nx >= 0.36 && nx <= 0.42 && ny >= 0.61 && ny <= 0.67) {
+      return Math.abs(nx - 0.39) < 0.006 || Math.abs(ny - 0.64) < 0.006
+        ? [251, 191, 36, 255]
+        : [220, 38, 38, 255];
+    }
+    if (nx >= 0.58 && nx <= 0.64 && ny >= 0.615 && ny <= 0.67) {
+      return Math.abs(nx - 0.61) < 0.006 || Math.abs(ny - 0.642) < 0.006
+        ? [220, 38, 38, 255]
+        : [245, 158, 11, 255];
+    }
+  }
+
+  // Crimson & gold festive ribbon banner
+  if (Math.abs(ny - 0.745) < 0.055 && Math.abs(nx - 0.5) < 0.32) {
+    if (Math.abs(ny - 0.745) > 0.047) {
       return [245, 158, 11, 255];
     }
+    return [185, 28, 28, 255];
+  }
+
+  // Corner snowfall accents
+  const outerSnow = [
+    [0.18, 0.22, 0.014],
+    [0.82, 0.21, 0.015],
+    [0.15, 0.55, 0.012],
+    [0.85, 0.54, 0.012],
+  ];
+  for (const [sx, sy, sr] of outerSnow) {
+    if (Math.hypot(nx - sx, ny - sy) < sr) {
+      return [255, 255, 255, 230];
+    }
+  }
+
+  // Holly berries at bottom seal
+  if (Math.hypot(nx - 0.49, ny - 0.895) < 0.014 || Math.hypot(nx - 0.51, ny - 0.895) < 0.014 || Math.hypot(nx - 0.5, ny - 0.908) < 0.014) {
+    return [220, 38, 38, 255];
   }
 
   return [r, g, b, a];
@@ -154,22 +280,31 @@ function badgePixel(x, y, w, h, isMaskable = false) {
 
 const publicDir = path.join(__dirname, '..', 'public');
 
-console.log('Generating PWA icons with Dan anty004 badge...');
+console.log('Generating Christmas Edition PWA icons for Dan anty004...');
 
-// 192x192
-const icon192 = createPNG(192, 192, (x, y, w, h) => badgePixel(x, y, w, h, false));
-fs.writeFileSync(path.join(publicDir, 'pwa-192x192.png'), icon192);
+fs.writeFileSync(
+  path.join(publicDir, 'pwa-192x192.png'),
+  createPNG(192, 192, (x, y, w, h) => christmasBadgePixel(x, y, w, h, false))
+);
 
-// 512x512 standard
-const icon512 = createPNG(512, 512, (x, y, w, h) => badgePixel(x, y, w, h, false));
-fs.writeFileSync(path.join(publicDir, 'pwa-512x512.png'), icon512);
+fs.writeFileSync(
+  path.join(publicDir, 'pwa-512x512.png'),
+  createPNG(512, 512, (x, y, w, h) => christmasBadgePixel(x, y, w, h, false))
+);
 
-// 512x512 maskable (safe-zone full bleed)
-const iconMaskable = createPNG(512, 512, (x, y, w, h) => badgePixel(x, y, w, h, true));
-fs.writeFileSync(path.join(publicDir, 'pwa-maskable-512x512.png'), iconMaskable);
+fs.writeFileSync(
+  path.join(publicDir, 'pwa-maskable-512x512.png'),
+  createPNG(512, 512, (x, y, w, h) => christmasBadgePixel(x, y, w, h, true))
+);
 
-// Apple touch icon 180x180 (no alpha corners for iOS)
-const iconApple = createPNG(180, 180, (x, y, w, h) => badgePixel(x, y, w, h, true));
-fs.writeFileSync(path.join(publicDir, 'apple-touch-icon.png'), iconApple);
+fs.writeFileSync(
+  path.join(publicDir, 'apple-touch-icon.png'),
+  createPNG(180, 180, (x, y, w, h) => christmasBadgePixel(x, y, w, h, true))
+);
 
-console.log('All Dan anty004 icons generated successfully!');
+fs.writeFileSync(
+  path.join(publicDir, 'icon-1080x1080.png'),
+  createPNG(1080, 1080, (x, y, w, h) => christmasBadgePixel(x, y, w, h, false))
+);
+
+console.log('All high-quality Christmas Edition Dan anty004 icons (up to 1080x1080) generated successfully!');

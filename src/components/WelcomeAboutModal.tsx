@@ -50,33 +50,27 @@ export function WelcomeAboutModal({
     <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-950/80 backdrop-blur-md animate-in fade-in duration-300">
       <div className="bg-white w-full max-w-2xl rounded-3xl border border-slate-200 shadow-2xl overflow-hidden flex flex-col max-h-[92vh]">
         {/* Banner Header */}
-        <div className="bg-gradient-to-r from-indigo-900 via-indigo-700 to-blue-600 text-white p-6 sm:p-7 relative overflow-hidden">
+        <div className="bg-gradient-to-r from-[#0f3d2e] via-[#14532d] to-[#7f1d1d] text-white p-6 sm:p-7 relative overflow-hidden">
           {/* Subtle Background Glow */}
-          <div className="absolute -right-12 -top-12 w-48 h-48 bg-white/10 rounded-full blur-2xl pointer-events-none" />
+          <div className="absolute -right-12 -top-12 w-48 h-48 bg-red-500/20 rounded-full blur-2xl pointer-events-none" />
           <div className="absolute -left-12 -bottom-12 w-48 h-48 bg-amber-400/20 rounded-full blur-2xl pointer-events-none" />
 
-          <div className="relative z-10 flex items-start justify-between">
-            <div className="space-y-1.5">
-              <div className="flex items-center gap-2 flex-wrap">
-                <span className="px-3 py-1 bg-white/20 backdrop-blur-xs text-white text-[11px] font-black uppercase tracking-wider rounded-full border border-white/20 flex items-center gap-1.5">
-                  <img src="/icon.svg" alt="" className="w-3.5 h-3.5" />
-                  Dan anty004 Web Application
-                </span>
-                <span className="px-3 py-1 bg-amber-400 text-slate-950 text-[11px] font-black uppercase tracking-wider rounded-full flex items-center gap-1 shadow-xs">
-                  <Sparkles className="w-3 h-3 fill-slate-950" />
-                  Official Phone Badge
-                </span>
+          <div className="relative z-10 flex items-start justify-between gap-4">
+            <div className="space-y-2">
+              <div className="flex items-center gap-2 text-xs text-amber-200 font-semibold">
+                <img src="/icon.svg" alt="Dan anty004 Christmas Icon" className="w-6 h-6 rounded-md shadow-xs" />
+                <span>Dan anty004</span>
+                <span aria-hidden="true" className="text-white/40">·</span>
+                <span>Christmas Edition</span>
               </div>
 
               <h1 className="text-xl sm:text-2xl font-black font-['Outfit',sans-serif] tracking-tight">
-                Dan anty004 — Universal Academy & Holy Quran Web Application
+                Dan anty004 — Universal Academy &amp; Holy Quran Web Application
               </h1>
 
-              <div className="flex items-center gap-2 pt-1 text-xs text-indigo-200 font-medium">
-                <span className="bg-indigo-800/80 px-2.5 py-1 rounded-lg border border-indigo-500/50 text-white font-bold flex items-center gap-1.5">
-                  <Award className="w-3.5 h-3.5 text-amber-300" />
-                  Invented by Aliyu Kamal Hamid
-                </span>
+              <div className="flex items-center gap-2 pt-0.5 text-xs text-emerald-100 font-medium">
+                <Award className="w-3.5 h-3.5 text-amber-300" />
+                <span>Invented by Aliyu Kamal Hamid</span>
               </div>
             </div>
 
@@ -95,7 +89,7 @@ export function WelcomeAboutModal({
               onClick={() => setActiveTab('about')}
               className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all ${
                 activeTab === 'about'
-                  ? 'bg-white text-indigo-900 shadow-sm'
+                  ? 'bg-white text-[#0f3d2e] shadow-sm'
                   : 'bg-white/10 text-white hover:bg-white/20'
               }`}
             >
@@ -105,7 +99,7 @@ export function WelcomeAboutModal({
               onClick={() => setActiveTab('creator')}
               className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all ${
                 activeTab === 'creator'
-                  ? 'bg-white text-indigo-900 shadow-sm'
+                  ? 'bg-white text-[#0f3d2e] shadow-sm'
                   : 'bg-white/10 text-white hover:bg-white/20'
               }`}
             >
@@ -115,7 +109,7 @@ export function WelcomeAboutModal({
               onClick={() => setActiveTab('class')}
               className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all ${
                 activeTab === 'class'
-                  ? 'bg-white text-indigo-900 shadow-sm'
+                  ? 'bg-white text-[#0f3d2e] shadow-sm'
                   : 'bg-white/10 text-white hover:bg-white/20'
               }`}
             >

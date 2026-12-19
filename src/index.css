@@ -1,1 +1,56 @@
 @import "tailwindcss";
+
+@keyframes christmas-snowfall {
+  0% {
+    transform: translate3d(0, -10vh, 0) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: var(--snow-opacity, 0.75);
+  }
+  85% {
+    opacity: var(--snow-opacity, 0.75);
+  }
+  100% {
+    transform: translate3d(var(--snow-drift, 24px), 108vh, 0) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+@keyframes christmas-bulb-twinkle {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(0.88);
+  }
+}
+
+.christmas-snowflake {
+  position: fixed;
+  top: -5vh;
+  pointer-events: none;
+  user-select: none;
+  z-index: 35;
+  color: #ffffff;
+  text-shadow: 0 1px 4px rgba(15, 61, 46, 0.35);
+  will-change: transform, opacity;
+  animation: christmas-snowfall var(--snow-duration, 12s) linear var(--snow-delay, 0s) infinite;
+}
+
+.christmas-bulb {
+  will-change: transform, opacity;
+  animation: christmas-bulb-twinkle var(--bulb-duration, 2.4s) ease-in-out var(--bulb-delay, 0s) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .christmas-snowflake,
+  .christmas-bulb {
+    animation: none !important;
+  }
+  .christmas-snowflake {
+    display: none;
+  }
+}

@@ -47,9 +47,10 @@ import {
   saveAlarms,
   alarmAudio,
 } from './utils/studyAlarmService';
-import { Sparkles, Trophy, X, Zap, WifiOff, Coins } from 'lucide-react';
+import { Sparkles, Trophy, X, Zap, WifiOff, Coins, Snowflake } from 'lucide-react';
 import { getLiveNetworkStatus } from './utils/networkManager';
 import { ExamAttemptRecord } from './types';
+import { ChristmasSnowfall, ChristmasHollyIcon } from './components/ChristmasDecorations';
 
 export default function App() {
   const [progress, setProgress] = useState<UserProgress>(getSavedProgress);
@@ -78,6 +79,24 @@ export default function App() {
   const [toastXp, setToastXp] = useState<number | null>(null);
   const [toastCoins, setToastCoins] = useState<number | null>(null);
   const [isOfflineNotice, setIsOfflineNotice] = useState(!navigator.onLine);
+  const [snowEnabled, setSnowEnabled] = useState<boolean>(() => {
+    try {
+      const saved = localStorage.getItem('dananty_christmas_snow');
+      return saved === null ? true : JSON.parse(saved);
+    } catch {
+      return true;
+    }
+  });
+
+  const handleToggleSnow = () => {
+    setSnowEnabled((prev) => {
+      const next = !prev;
+      try {
+        localStorage.setItem('dananty_christmas_snow', JSON.stringify(next));
+      } catch {}
+      return next;
+    });
+  };
 
   useEffect(() => {
     const handleOnline = () => setIsOfflineNotice(false);
@@ -394,7 +413,10 @@ export default function App() {
     : null;
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900 flex flex-col font-['Plus_Jakarta_Sans',sans-serif]">
+    <div className="min-h-screen bg-[#f6faf7] text-slate-900 flex flex-col font-['Plus_Jakarta_Sans',sans-serif] relative">
+      {/* Subtle Christmas Snowfall Overlay (non-interactive, user-toggleable) */}
+      <ChristmasSnowfall enabled={snowEnabled} />
+
       {/* Top Navigation */}
       <Navbar
         progress={progress}
@@ -440,29 +462,29 @@ export default function App() {
         {toastCoins !== null && (
           <div className="p-3.5 px-4 rounded-2xl bg-amber-400 text-slate-950 shadow-xl border border-amber-300 font-black text-xs flex items-center space-x-2 animate-in slide-in-from-bottom-3 duration-300 pointer-events-auto">
             <Coins className="w-4 h-4 text-slate-950" />
-            <span>+{toastCoins} Coins Earned for Studying! 🪙</span>
+            <span>+{toastCoins} Coins Earned for Studying!</span>
           </div>
         )}
 
         {toastXp !== null && (
-          <div className="p-3.5 px-4 rounded-2xl bg-slate-900 text-white shadow-xl border border-slate-800 font-bold text-xs flex items-center space-x-2 animate-in slide-in-from-bottom-3 duration-300 pointer-events-auto">
+          <div className="p-3.5 px-4 rounded-2xl bg-[#0f3d2e] text-white shadow-xl border border-red-600/60 font-bold text-xs flex items-center space-x-2 animate-in slide-in-from-bottom-3 duration-300 pointer-events-auto">
             <Zap className="w-4 h-4 text-amber-400 fill-amber-400" />
             <span>+{toastXp} XP Earned!</span>
           </div>
         )}
 
         {toastBadge && (
-          <div className="p-4 rounded-2xl bg-slate-900 text-white shadow-2xl border border-amber-400/50 flex items-center space-x-3 animate-in slide-in-from-bottom-5 duration-300 pointer-events-auto">
-            <div className="p-2 rounded-xl bg-amber-400 text-slate-950">
+          <div className="p-4 rounded-2xl bg-[#0f3d2e] text-white shadow-2xl border border-amber-400/60 flex items-center space-x-3 animate-in slide-in-from-bottom-5 duration-300 pointer-events-auto">
+            <div className="p-2 rounded-xl bg-red-700 text-amber-200 border border-amber-300/60">
               <Trophy className="w-5 h-5" />
             </div>
             <div>
-              <div className="text-[10px] font-bold uppercase tracking-wider text-amber-400">Badge Unlocked!</div>
+              <div className="text-[10px] font-bold uppercase tracking-wider text-amber-300">Badge Unlocked</div>
               <div className="text-sm font-bold">{toastBadge}</div>
             </div>
             <button
               onClick={() => setToastBadge(null)}
-              className="p-1 text-slate-400 hover:text-white transition"
+              className="p-1 text-emerald-200 hover:text-white transition"
             >
               <X className="w-4 h-4" />
             </button>
@@ -487,6 +509,8 @@ export default function App() {
             onOpenAlarmModal={() => setIsAlarmModalOpen(true)}
             onOpenExamPrep={() => setIsExamModalOpen(true)}
             onOpenQuran={() => setActiveView('quran')}
+            snowEnabled={snowEnabled}
+            onToggleSnow={handleToggleSnow}
           />
         )}
 
@@ -754,39 +778,52 @@ export default function App() {
         }}
       />
 
-      {/* Clean Modern Web Application Footer */}
-      <footer className="w-full bg-white border-t border-slate-200 mt-auto py-8 text-slate-500 text-xs">
+      {/* Clean Modern Christmas Edition Web Application Footer */}
+      <footer className="w-full bg-white border-t border-emerald-900/10 mt-auto py-8 text-slate-600 text-xs relative z-20">
+        <div className="w-full h-1 bg-gradient-to-r from-[#0f3d2e] via-red-700 to-[#0f3d2e] absolute top-0 left-0" aria-hidden="true" />
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="flex items-center space-x-2.5 flex-wrap">
-            <img src="/icon.svg" alt="Dan anty004 Badge" className="w-6 h-6 object-contain" />
-            <span className="font-extrabold text-sm text-slate-900 font-['Outfit',sans-serif]">
-              Dan anty<span className="text-emerald-700">004</span>
+            <img src="/icon.svg" alt="Dan anty004 Christmas Edition Icon" className="w-7 h-7 object-contain rounded-lg shadow-xs" />
+            <span className="font-extrabold text-sm text-[#0f3d2e] font-['Outfit',sans-serif]">
+              Dan anty<span className="text-red-700">004</span>
             </span>
-            <span className="px-1.5 py-0.5 rounded text-[9px] font-black uppercase tracking-wider bg-emerald-600 text-white">
-              Web App
+            <span aria-hidden="true" className="text-slate-300">·</span>
+            <span className="inline-flex items-center gap-1 font-semibold text-[#0f3d2e]">
+              <ChristmasHollyIcon className="w-3.5 h-3.5" />
+              Christmas Edition
             </span>
-            <span className="px-1.5 py-0.5 rounded text-[9px] font-black uppercase tracking-wider bg-amber-400 text-slate-950">
-              Badge
-            </span>
-            <span>• Invented by Aliyu Kamal Hamid</span>
+            <span aria-hidden="true" className="text-slate-300">·</span>
+            <span>Invented by Aliyu Kamal Hamid</span>
           </div>
 
           <div className="flex items-center flex-wrap gap-x-4 gap-y-2">
             <button
+              onClick={handleToggleSnow}
+              className={`px-2.5 py-1 rounded-lg border text-xs font-semibold flex items-center gap-1.5 transition whitespace-nowrap shrink-0 ${
+                snowEnabled
+                  ? 'bg-[#0f3d2e] text-white border-[#0f3d2e] hover:bg-[#14532d]'
+                  : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'
+              }`}
+              title="Toggle gentle falling snow effect"
+            >
+              <Snowflake className="w-3.5 h-3.5" />
+              <span>{snowEnabled ? 'Snow On' : 'Snow Off'}</span>
+            </button>
+            <button
               onClick={() => setIsPhonePinModalOpen(true)}
-              className="text-emerald-700 hover:text-emerald-900 font-bold flex items-center gap-1 transition"
+              className="text-red-700 hover:text-red-900 font-bold transition whitespace-nowrap shrink-0"
               title="Dan anty004 Web Application & Standalone Phone Badge"
             >
-              🌐 Web App & Phone Badge
+              App Icon &amp; Install
             </button>
-            <button onClick={() => setActiveView('home')} className="hover:text-slate-900 transition">Subjects</button>
-            <button onClick={() => setActiveView('quran')} className="hover:text-emerald-700 font-bold text-emerald-800 transition">Holy Qur'an & Deen</button>
-            <button onClick={() => setActiveView('topics')} className="hover:text-slate-900 transition">Topics (+20 🪙)</button>
-            <button onClick={() => setActiveView('arcade')} className="hover:text-slate-900 transition">Arcade (15 Games)</button>
-            <button onClick={() => setActiveView('ai-tutor')} className="hover:text-slate-900 transition">AI Tutor</button>
-            <button onClick={() => setActiveView('leaderboard')} className="hover:text-slate-900 transition">Leaderboard</button>
-            <button onClick={() => setActiveView('dashboard')} className="hover:text-slate-900 transition">Dashboard</button>
-            <span className="text-slate-300">|</span>
+            <button onClick={() => setActiveView('home')} className="hover:text-[#0f3d2e] transition whitespace-nowrap shrink-0">Subjects</button>
+            <button onClick={() => setActiveView('quran')} className="hover:text-emerald-700 font-bold text-emerald-800 transition whitespace-nowrap shrink-0">Holy Qur'an &amp; Deen</button>
+            <button onClick={() => setActiveView('topics')} className="hover:text-[#0f3d2e] transition whitespace-nowrap shrink-0">Topics</button>
+            <button onClick={() => setActiveView('arcade')} className="hover:text-[#0f3d2e] transition whitespace-nowrap shrink-0">Arcade (15 Games)</button>
+            <button onClick={() => setActiveView('ai-tutor')} className="hover:text-[#0f3d2e] transition whitespace-nowrap shrink-0">AI Tutor</button>
+            <button onClick={() => setActiveView('leaderboard')} className="hover:text-[#0f3d2e] transition whitespace-nowrap shrink-0">Leaderboard</button>
+            <button onClick={() => setActiveView('dashboard')} className="hover:text-[#0f3d2e] transition whitespace-nowrap shrink-0">Dashboard</button>
+            <span className="text-slate-300" aria-hidden="true">|</span>
             <button
               onClick={() => {
                 if (!document.fullscreenElement) {
@@ -795,7 +832,7 @@ export default function App() {
                   document.exitFullscreen().catch(() => {});
                 }
               }}
-              className="hover:text-slate-900 transition font-mono"
+              className="hover:text-[#0f3d2e] transition font-mono whitespace-nowrap shrink-0"
             >
               Full-Screen (F)
             </button>

@@ -72,6 +72,8 @@ export function ExamTestPrepModal({
   const [timeRemainingSeconds, setTimeRemainingSeconds] = useState(0);
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [examStartTime, setExamStartTime] = useState<number>(0);
+  const [confirmExitOpen, setConfirmExitOpen] = useState(false);
+  const [confirmSubmitOpen, setConfirmSubmitOpen] = useState(false);
 
   // AI custom generator state
   const [isGeneratingCustom, setIsGeneratingCustom] = useState(false);
@@ -86,20 +88,21 @@ export function ExamTestPrepModal({
 
   // Timer effect
   useEffect(() => {
-    let interval: NodeJS.Timeout;
+    let interval: ReturnType<typeof setInterval> | undefined;
     if (activePaper && !isSubmitted && examMode === 'timed' && timeRemainingSeconds > 0) {
       interval = setInterval(() => {
-        setTimeRemainingSeconds((prev) => {
-          if (prev <= 1) {
-            handleAutoSubmit();
-            return 0;
-          }
-          return prev - 1;
-        });
+        setTimeRemainingSeconds((prev) => Math.max(0, prev - 1));
       }, 1000);
     }
     return () => clearInterval(interval);
   }, [activePaper, isSubmitted, examMode, timeRemainingSeconds]);
+
+  // Auto-submit safely when timed exam countdown reaches 0
+  useEffect(() => {
+    if (activePaper && !isSubmitted && examMode === 'timed' && examStartTime > 0 && timeRemainingSeconds === 0) {
+      handleAutoSubmit();
+    }
+  }, [timeRemainingSeconds, activePaper, isSubmitted, examMode, examStartTime]);
 
   if (!isOpen) return null;
 
@@ -131,6 +134,8 @@ export function ExamTestPrepModal({
     setFlaggedQuestions({});
     setTimeRemainingSeconds(paper.durationMinutes * 60);
     setIsSubmitted(false);
+    setConfirmExitOpen(false);
+    setConfirmSubmitOpen(false);
     setExamStartTime(Date.now());
   };
 
@@ -315,22 +320,44 @@ Format your response as a strict JSON object with this exact structure:
               </div>
             </div>
 
-            <button
-              onClick={() => {
-                if (activePaper && !isSubmitted) {
-                  if (window.confirm('Are you sure you want to exit this active exam session?')) {
+            {confirmExitOpen ? (
+              <div className="flex items-center gap-2 bg-red-950/80 border border-red-400/40 px-3 py-1.5 rounded-2xl">
+                <span className="text-[11px] font-bold text-red-100 whitespace-nowrap">Exit active exam?</span>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setConfirmExitOpen(false);
+                    setActivePaper(null);
+                    onClose();
+                  }}
+                  className="px-2.5 py-1 rounded-lg bg-red-600 hover:bg-red-500 text-white text-[11px] font-bold transition"
+                >
+                  Exit
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setConfirmExitOpen(false)}
+                  className="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-white text-[11px] font-bold transition"
+                >
+                  Stay
+                </button>
+              </div>
+            ) : (
+              <button
+                onClick={() => {
+                  if (activePaper && !isSubmitted) {
+                    setConfirmExitOpen(true);
+                  } else {
                     setActivePaper(null);
                     onClose();
                   }
-                } else {
-                  setActivePaper(null);
-                  onClose();
-                }
-              }}
-              className="p-2.5 rounded-2xl bg-white/10 hover:bg-white/20 text-white/90 transition-colors"
-            >
-              <X className="w-5 h-5" />
-            </button>
+                }}
+                className="p-2.5 rounded-2xl bg-white/10 hover:bg-white/20 text-white/90 transition-colors"
+                aria-label="Close exam center"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            )}
           </div>
         </div>
 
@@ -630,17 +657,36 @@ Format your response as a strict JSON object with this exact structure:
                   )}
 
                   {!isSubmitted ? (
-                    <button
-                      onClick={() => {
-                        if (window.confirm('Submit this exam paper and view your official scorecard?')) {
-                          handleAutoSubmit();
-                        }
-                      }}
-                      className="px-5 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs rounded-xl shadow-xs transition-transform active:scale-95 flex items-center space-x-1.5"
-                    >
-                      <CheckCircle2 className="w-4 h-4" />
-                      <span>Submit Exam</span>
-                    </button>
+                    confirmSubmitOpen ? (
+                      <div className="flex items-center gap-2 bg-emerald-50 border border-emerald-300 px-3 py-1.5 rounded-xl">
+                        <span className="text-[11px] font-bold text-emerald-900 whitespace-nowrap">Submit now?</span>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setConfirmSubmitOpen(false);
+                            handleAutoSubmit();
+                          }}
+                          className="px-3 py-1 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-[11px] rounded-lg transition"
+                        >
+                          Yes, Submit
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => setConfirmSubmitOpen(false)}
+                          className="px-2.5 py-1 bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 font-bold text-[11px] rounded-lg transition"
+                        >
+                          Cancel
+                        </button>
+                      </div>
+                    ) : (
+                      <button
+                        onClick={() => setConfirmSubmitOpen(true)}
+                        className="px-5 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs rounded-xl shadow-xs transition-transform active:scale-95 flex items-center space-x-1.5"
+                      >
+                        <CheckCircle2 className="w-4 h-4" />
+                        <span>Submit Exam</span>
+                      </button>
+                    )
                   ) : (
                     <button
                       onClick={() => setActivePaper(null)}

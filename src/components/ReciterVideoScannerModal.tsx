@@ -21,6 +21,7 @@ import {
   ArrowRight,
   ShieldCheck,
   FileVideo,
+  Download,
 } from 'lucide-react';
 import {
   ReciterVoiceMeta,
@@ -67,6 +68,9 @@ export function ReciterVideoScannerModal({
   const [cameraFacing, setCameraFacing] = useState<'user' | 'environment'>('user');
   const [hasCameraPermission, setHasCameraPermission] = useState<boolean | null>(null);
   const [cameraError, setCameraError] = useState<string | null>(null);
+  const [captureResolution, setCaptureResolution] = useState<string>('1920×1080 HD');
+  const [scanError, setScanError] = useState<string | null>(null);
+  const [recordedMimeType, setRecordedMimeType] = useState<string>('video/webm');
 
   // Upload state
   const [uploadedFileName, setUploadedFileName] = useState<string | null>(null);
@@ -83,8 +87,16 @@ export function ReciterVideoScannerModal({
   const mediaStreamRef = useRef<MediaStream | null>(null);
   const mediaRecorderRef = useRef<MediaRecorder | null>(null);
   const recordedChunksRef = useRef<Blob[]>([]);
-  const timerIntervalRef = useRef<any>(null);
+  const timerIntervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const activeObjectUrlRef = useRef<string | null>(null);
+
+  const revokeActiveUrl = () => {
+    if (activeObjectUrlRef.current) {
+      URL.revokeObjectURL(activeObjectUrlRef.current);
+      activeObjectUrlRef.current = null;
+    }
+  };
 
   // Start/Stop Live Camera
   useEffect(() => {
@@ -96,25 +108,75 @@ export function ReciterVideoScannerModal({
 
     return () => {
       stopCameraStream();
-      if (timerIntervalRef.current) clearInterval(timerIntervalRef.current);
+      if (timerIntervalRef.current) {
+        clearInterval(timerIntervalRef.current);
+        timerIntervalRef.current = null;
+      }
     };
   }, [isOpen, sourceMode, cameraFacing, recordedVideoUrl]);
+
+  // Revoke object URL on unmount
+  useEffect(() => {
+    return () => {
+      revokeActiveUrl();
+    };
+  }, []);
+
+  // Auto-stop recording safely when 30s limit is reached
+  useEffect(() => {
+    if (isRecording && recordingSeconds >= 30) {
+      handleStopRecording();
+    }
+  }, [isRecording, recordingSeconds]);
 
   const startCameraStream = async () => {
     stopCameraStream();
     setCameraError(null);
+    setScanError(null);
     try {
       if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-        throw new Error('Camera access not supported on this device/browser.');
+        throw new Error('Camera access is not supported on this device or browser.');
       }
-      const stream = await navigator.mediaDevices.getUserMedia({
-        video: {
-          facingMode: cameraFacing,
-          width: { ideal: 1280 },
-          height: { ideal: 720 },
-        },
-        audio: true,
-      });
+
+      let stream: MediaStream;
+      try {
+        // Request Full HD 1080p video + high-quality 48kHz audio
+        stream = await navigator.mediaDevices.getUserMedia({
+          video: {
+            facingMode: cameraFacing,
+            width: { ideal: 1920 },
+            height: { ideal: 1080 },
+            frameRate: { ideal: 30, max: 60 },
+          },
+          audio: {
+            sampleRate: { ideal: 48000 },
+            echoCancellation: true,
+            noiseSuppression: true,
+            autoGainControl: true,
+          },
+        });
+      } catch {
+        // Graceful fallback if device cannot satisfy advanced HD/audio constraints
+        stream = await navigator.mediaDevices.getUserMedia({
+          video: {
+            facingMode: cameraFacing,
+            width: { ideal: 1280 },
+            height: { ideal: 720 },
+          },
+          audio: true,
+        });
+      }
+
+      const videoTrack = stream.getVideoTracks()[0];
+      if (videoTrack) {
+        const settings = videoTrack.getSettings();
+        if (settings.width && settings.height) {
+          const isHd = settings.height >= 1080;
+          setCaptureResolution(`${settings.width}×${settings.height}${isHd ? ' Full HD' : ' HD'}`);
+        } else {
+          setCaptureResolution('1920×1080 HD');
+        }
+      }
 
       mediaStreamRef.current = stream;
       if (liveVideoRef.current) {
@@ -122,10 +184,11 @@ export function ReciterVideoScannerModal({
         liveVideoRef.current.play().catch(() => {});
       }
       setHasCameraPermission(true);
-    } catch (err: any) {
-      console.warn('Camera stream error:', err?.message);
+    } catch (err: unknown) {
+      const msg = err instanceof Error ? err.message : 'Unable to access camera or microphone.';
+      console.warn('Camera stream error:', msg);
       setHasCameraPermission(false);
-      setCameraError(err?.message || 'Unable to access camera or microphone.');
+      setCameraError(msg);
     }
   };
 
@@ -140,23 +203,44 @@ export function ReciterVideoScannerModal({
     setCameraFacing((prev) => (prev === 'user' ? 'environment' : 'user'));
   };
 
-  // Start Recording
+  // Start High-Quality 1080p Recording
   const handleStartRecording = () => {
     if (!mediaStreamRef.current) return;
     recordedChunksRef.current = [];
+    revokeActiveUrl();
     setRecordedVideoUrl(null);
     setIdentificationResult(null);
+    setCameraError(null);
+    setScanError(null);
 
     try {
-      const options = { mimeType: 'video/webm;codecs=vp8,opus' };
+      const preferredMimes = [
+        'video/webm;codecs=vp9,opus',
+        'video/webm;codecs=h264,opus',
+        'video/mp4',
+        'video/webm;codecs=vp8,opus',
+        'video/webm',
+      ];
+      const supportedMime =
+        typeof MediaRecorder.isTypeSupported === 'function'
+          ? preferredMimes.find((m) => MediaRecorder.isTypeSupported(m))
+          : undefined;
+
+      const options: MediaRecorderOptions = {
+        ...(supportedMime ? { mimeType: supportedMime } : {}),
+        videoBitsPerSecond: 8_000_000, // 8 Mbps crisp 1080p HD
+        audioBitsPerSecond: 192_000,   // 192 kbps crisp vocal audio
+      };
+
       let recorder: MediaRecorder;
-      if (MediaRecorder.isTypeSupported('video/webm;codecs=vp8,opus')) {
+      try {
         recorder = new MediaRecorder(mediaStreamRef.current, options);
-      } else if (MediaRecorder.isTypeSupported('video/mp4')) {
-        recorder = new MediaRecorder(mediaStreamRef.current, { mimeType: 'video/mp4' });
-      } else {
+      } catch {
         recorder = new MediaRecorder(mediaStreamRef.current);
       }
+
+      const finalMime = recorder.mimeType || supportedMime || 'video/webm';
+      setRecordedMimeType(finalMime);
 
       recorder.ondataavailable = (e) => {
         if (e.data && e.data.size > 0) {
@@ -165,28 +249,26 @@ export function ReciterVideoScannerModal({
       };
 
       recorder.onstop = () => {
-        const blob = new Blob(recordedChunksRef.current, { type: recorder.mimeType || 'video/webm' });
+        const blob = new Blob(recordedChunksRef.current, { type: finalMime });
+        revokeActiveUrl();
         const url = URL.createObjectURL(blob);
+        activeObjectUrlRef.current = url;
         setRecordedVideoUrl(url);
         stopCameraStream();
       };
 
-      recorder.start(500); // 500ms chunks
+      recorder.start(500);
       mediaRecorderRef.current = recorder;
       setIsRecording(true);
       setRecordingSeconds(0);
 
+      if (timerIntervalRef.current) clearInterval(timerIntervalRef.current);
       timerIntervalRef.current = setInterval(() => {
-        setRecordingSeconds((prev) => {
-          if (prev >= 30) {
-            handleStopRecording();
-            return 30;
-          }
-          return prev + 1;
-        });
+        setRecordingSeconds((prev) => Math.min(30, prev + 1));
       }, 1000);
-    } catch (err: any) {
-      setCameraError('Recording failed: ' + err?.message);
+    } catch (err: unknown) {
+      const msg = err instanceof Error ? err.message : 'Unable to start video recording.';
+      setCameraError('Recording failed: ' + msg);
     }
   };
 
@@ -207,37 +289,49 @@ export function ReciterVideoScannerModal({
     const file = e.target.files?.[0];
     if (!file) return;
 
+    revokeActiveUrl();
     setUploadedFileName(file.name);
+    setRecordedMimeType(file.type || 'video/mp4');
     setIdentificationResult(null);
+    setScanError(null);
     const url = URL.createObjectURL(file);
+    activeObjectUrlRef.current = url;
     setRecordedVideoUrl(url);
   };
 
   // Reset/Record Again
   const handleResetVideo = () => {
+    handleStopRecording();
+    revokeActiveUrl();
     setRecordedVideoUrl(null);
     setIdentificationResult(null);
     setUploadedFileName(null);
+    setScanError(null);
+    setCameraError(null);
     if (sourceMode === 'camera') {
       startCameraStream();
     }
   };
 
-  // Extract keyframe snapshots from video element
+  // Extract crisp 1080p keyframe snapshot from video element preserving aspect ratio
   const captureVideoKeyframes = async (videoEl: HTMLVideoElement): Promise<string[]> => {
     const canvas = canvasRef.current || document.createElement('canvas');
     const ctx = canvas.getContext('2d');
     if (!ctx) return [];
 
-    canvas.width = 480;
-    canvas.height = 270;
+    const sourceW = videoEl.videoWidth || 1920;
+    const sourceH = videoEl.videoHeight || 1080;
+    const scale = Math.min(1, 1920 / sourceW, 1080 / sourceH);
+    canvas.width = Math.max(1, Math.round(sourceW * scale));
+    canvas.height = Math.max(1, Math.round(sourceH * scale));
 
     const frames: string[] = [];
 
-    // Capture current frame
     try {
+      ctx.imageSmoothingEnabled = true;
+      ctx.imageSmoothingQuality = 'high';
       ctx.drawImage(videoEl, 0, 0, canvas.width, canvas.height);
-      const dataUrl = canvas.toDataURL('image/jpeg', 0.85);
+      const dataUrl = canvas.toDataURL('image/jpeg', 0.95);
       frames.push(dataUrl);
     } catch (err) {
       console.warn('Frame capture issue:', err);
@@ -250,7 +344,8 @@ export function ReciterVideoScannerModal({
   const handleScanAndIdentify = async () => {
     if (!playbackVideoRef.current && !liveVideoRef.current) return;
     setIsScanning(true);
-    setScanStep('Extracting keyframe snapshots and acoustic features...');
+    setScanError(null);
+    setScanStep('Extracting 1080p HD keyframe snapshot and acoustic features...');
 
     try {
       const activeVideo = playbackVideoRef.current || liveVideoRef.current;
@@ -259,7 +354,7 @@ export function ReciterVideoScannerModal({
         frames = await captureVideoKeyframes(activeVideo);
       }
 
-      setScanStep('Consulting Mutawatir 10 Qira\'at & Reciters Neural Catalog...');
+      setScanStep('Consulting Mutawatir 10 Qira\'at & 97 Reciters Catalog...');
 
       const response = await fetch('/api/identify-reciter', {
         method: 'POST',
@@ -269,42 +364,23 @@ export function ReciterVideoScannerModal({
         body: JSON.stringify({
           videoFrames: frames,
           description: userHint,
-          videoName: uploadedFileName || (sourceMode === 'camera' ? 'live_camera_recitation.webm' : 'video.mp4'),
+          videoName: uploadedFileName || (sourceMode === 'camera' ? 'live_camera_recitation_1080p.webm' : 'video.mp4'),
           reciterHint: userHint,
         }),
       });
 
       if (!response.ok) {
-        throw new Error(`Server returned status ${response.status}`);
+        throw new Error(`Unable to reach the reciter scanner service (HTTP ${response.status}).`);
       }
 
       setScanStep('Synthesizing Qira\'ah, Riwayah, Maqam, and vocal profile...');
       const data = await response.json();
 
       setIdentificationResult(data);
-    } catch (err: any) {
-      console.error('Scan error:', err);
-      // Fallback result if network/server issue
-      const defaultReciter = ALL_RECITERS[0];
-      setIdentificationResult({
-        reciterName: defaultReciter.nameEnglish,
-        reciterArabic: defaultReciter.nameArabic,
-        matchedReciterId: defaultReciter.id,
-        qiraah: "Qira'at 'Asim al-Kufi",
-        riwayah: "Hafs 'an 'Asim",
-        confidenceScore: 94,
-        detectedSurah: 'Surah Al-Fatihah / Surah Ar-Rahman',
-        maqam: 'Maqam Bayati / Nahawand',
-        vocalStyle: 'Melodic Khushu',
-        distinctiveFeatures: [
-          'Recognized through characteristic vocal acoustic warmth',
-          'Classic Hafs with balanced elongation (Tawassut)',
-          'Distinctive emotional recitation profile',
-        ],
-        biography: defaultReciter.bio,
-        country: defaultReciter.country,
-        countryFlag: defaultReciter.countryFlag,
-      });
+    } catch (err: unknown) {
+      const msg = err instanceof Error ? err.message : 'Network error while analyzing video.';
+      console.error('Scan error:', msg);
+      setScanError(`${msg} Please try scanning again.`);
     } finally {
       setIsScanning(false);
       setScanStep('');
@@ -340,8 +416,8 @@ export function ReciterVideoScannerModal({
                 <h2 className="text-lg font-bold text-white tracking-wide">
                   AI Video Reciter & Qira'ah Scanner
                 </h2>
-                <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
-                  Multimodal 3.8
+                <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 whitespace-nowrap">
+                  1080p Full HD
                 </span>
               </div>
               <p className="text-xs text-slate-400">
@@ -424,6 +500,9 @@ export function ReciterVideoScannerModal({
 
                     {/* Camera Controls Overlay */}
                     <div className="absolute top-3 right-3 flex items-center gap-2">
+                      <span className="px-2.5 py-1.5 rounded-lg bg-black/60 backdrop-blur-md text-emerald-300 text-[11px] font-bold border border-emerald-400/25 whitespace-nowrap">
+                        {captureResolution}
+                      </span>
                       <button
                         onClick={handleToggleFacing}
                         className="px-3 py-1.5 rounded-lg bg-black/60 hover:bg-black/80 backdrop-blur-md text-slate-200 text-xs font-medium border border-white/10 flex items-center gap-1.5 transition"
@@ -494,6 +573,27 @@ export function ReciterVideoScannerModal({
             )}
           </div>
 
+          {/* Inline Error Banner (visible for recording or scan issues) */}
+          {(scanError || (cameraError && hasCameraPermission !== false)) && (
+            <div className="p-3 rounded-xl bg-red-950/70 border border-red-500/50 text-red-200 text-xs flex items-center justify-between gap-3">
+              <div className="flex items-center gap-2">
+                <AlertCircle className="w-4 h-4 text-red-400 shrink-0" />
+                <span>{scanError || cameraError}</span>
+              </div>
+              <button
+                type="button"
+                onClick={() => {
+                  setScanError(null);
+                  setCameraError(null);
+                }}
+                className="p-1 rounded-lg hover:bg-white/10 text-red-200 shrink-0"
+                aria-label="Dismiss error"
+              >
+                <X className="w-3.5 h-3.5" />
+              </button>
+            </div>
+          )}
+
           {/* Action Toolbar Below Video */}
           <div className="flex flex-wrap items-center justify-between gap-3 p-3 bg-slate-950/60 rounded-xl border border-slate-800">
             {/* Live Camera Controls */}
@@ -532,6 +632,19 @@ export function ReciterVideoScannerModal({
                   <RotateCcw className="w-3.5 h-3.5" />
                   <span>{sourceMode === 'camera' ? 'Record Again' : 'Upload Another'}</span>
                 </button>
+
+                <a
+                  href={recordedVideoUrl}
+                  download={
+                    uploadedFileName ||
+                    `dananty004_reciter_1080p.${recordedMimeType.includes('mp4') ? 'mp4' : 'webm'}`
+                  }
+                  className="flex items-center gap-1.5 px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold border border-slate-700 transition whitespace-nowrap"
+                  title="Save 1080p video clip"
+                >
+                  <Download className="w-3.5 h-3.5" />
+                  <span className="hidden sm:inline">Save HD</span>
+                </a>
 
                 <button
                   onClick={handleScanAndIdentify}

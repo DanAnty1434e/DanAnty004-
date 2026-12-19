@@ -11,14 +11,14 @@ export default defineConfig(() => {
       tailwindcss(),
       VitePWA({
         registerType: 'autoUpdate',
-        includeAssets: ['apple-touch-icon.png', 'icon.svg'],
+        includeAssets: ['apple-touch-icon.png', 'icon.svg', 'icon-1080x1080.png'],
         manifest: {
           id: '/',
           name: 'Dan anty004',
           short_name: 'Dan anty004',
           description: 'Dan anty004 Universal Academy & Quran Reader — All Subjects, 10 Canonical Qiraat, Personal Voice Studio, CBT & Exam Prep.',
-          theme_color: '#064e3b',
-          background_color: '#022c22',
+          theme_color: '#0f3d2e',
+          background_color: '#07251b',
           display: 'standalone',
           orientation: 'portrait-primary',
           start_url: '/',
@@ -34,6 +34,12 @@ export default defineConfig(() => {
             {
               src: '/pwa-512x512.png',
               sizes: '512x512',
+              type: 'image/png',
+              purpose: 'any',
+            },
+            {
+              src: '/icon-1080x1080.png',
+              sizes: '1080x1080',
               type: 'image/png',
               purpose: 'any',
             },
